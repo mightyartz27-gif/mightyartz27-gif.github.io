@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wizzo 2.0 — UX Case Study · Aziz Khedim</title>
+<style>
+@font-face{font-family:'Baloo';src:url(../fonts/baloo-paaji-2-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Baloo';src:url(../fonts/baloo-paaji-2-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Baloo';src:url(../fonts/baloo-paaji-2-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Baloo';src:url(../fonts/baloo-paaji-2-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Baloo';src:url(../fonts/baloo-paaji-2-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:'Lilita';src:url(../fonts/lilita-one-latin-400-normal.woff2) format('woff2')}
+:root{--bg:#03040f;--bg2:#070a1c;--card:#0b0f24;--card2:#10152e;--line:rgba(90,238,226,.16);--cy:#5aeee2;--cy2:#adefff;--pu:#716bff;--go:#fdd100;--go2:#ffdf75;--mg:#d55ad7;--rd:#f24259;--gr:#62d84e;--tx:#e9eefc;--tx2:#9ca2cf;--mu:#7eafab}
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:1600px 900px;margin:0}
+html{background:#000}
+body{font-family:'Baloo',sans-serif;color:var(--tx);background:#000;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+.slide{width:1600px;height:900px;position:relative;overflow:hidden;background:var(--bg);page-break-after:always;break-after:page;margin:0 auto}
+@media screen{body{padding:24px 0}.slide{margin:0 auto 24px;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
+.bgfx{position:absolute;inset:0;pointer-events:none;z-index:0}
+.bgfx::before{content:'';position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(90,238,226,.13),transparent 65%);top:-380px;right:-260px}
+.bgfx::after{content:'';position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(113,107,255,.12),transparent 65%);bottom:-420px;left:-260px}
+.stars{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1px);background-size:46px 46px;opacity:.12;z-index:0}
+.in{position:relative;z-index:1;height:100%;padding:56px 72px}
+/* top nav (clickable in the PDF) */
+.nav{position:absolute;top:22px;right:40px;z-index:5;display:flex;gap:6px}
+.nav a{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mu);padding:5px 11px;border-radius:999px;border:1px solid rgba(126,175,171,.22)}
+.nav a.on{background:var(--cy);color:#02030c;border-color:var(--cy)}
+.brand{position:absolute;top:24px;left:40px;z-index:5;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mu);font-weight:600;letter-spacing:.08em}
+.brand img{height:18px}
+.foot{position:absolute;bottom:20px;left:40px;right:40px;z-index:5;display:flex;justify-content:space-between;font-size:12px;color:rgba(156,162,207,.55);letter-spacing:.06em}
+/* type */
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cy)}
+.kicker .num{font-family:'Lilita';font-size:15px;color:#02030c;background:var(--cy);border-radius:6px;padding:1px 9px 0;letter-spacing:.04em}
+h1,h2,.disp{font-family:'Lilita';font-weight:400;letter-spacing:.01em;line-height:.98}
+h2{font-size:58px;margin:14px 0 14px}
+h2 em{font-style:normal;color:var(--cy)}
+p.lead{font-size:21px;line-height:1.5;color:var(--tx2);max-width:620px}
+.small{font-size:15px;color:var(--tx2);line-height:1.55}
+/* phones */
+.phone{position:relative;width:var(--w,230px);border-radius:calc(var(--w,230px)*.13);padding:calc(var(--w,230px)*.028);background:linear-gradient(160deg,#23283f,#0b0e1c);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 30px 60px -20px rgba(0,0,0,.9),0 0 50px -10px rgba(90,238,226,.25);flex-shrink:0}
+.phone img{width:100%;height:auto;border-radius:calc(var(--w,230px)*.105);display:block}
+.phone.old{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 30px 60px -20px rgba(0,0,0,.9);filter:saturate(.75) brightness(.92)}
+.tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;letter-spacing:.14em;padding:4px 12px;border-radius:999px;white-space:nowrap;z-index:3}
+.tag.b{background:#2a1220;color:#ff8a9a;border:1px solid rgba(242,66,89,.5)}
+.tag.a{background:var(--cy);color:#02030c}
+.cap{font-size:13px;color:var(--mu);text-align:center;margin-top:12px;font-weight:600}
+/* pills & cards */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(90,238,226,.1);color:var(--cy);border:1px solid rgba(90,238,226,.25)}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.dash{border:2px dashed rgba(90,238,226,.35);border-radius:26px}
+/* decision blocks */
+.why{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.why .r{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:17.5px;line-height:1.45;color:var(--tx)}
+.why .r i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;font-weight:800;background:rgba(90,238,226,.12);color:var(--cy)}
+.why .r b{color:var(--cy2);font-weight:700}
+.trade{margin-top:16px;padding:14px 18px;border-radius:16px;background:rgba(253,209,0,.07);border:1px solid rgba(253,209,0,.25);font-size:15.5px;line-height:1.5;color:#f3e6b0}
+.trade b{color:var(--go)}
+.kpi{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 18px;border-radius:16px;background:rgba(98,216,78,.08);border:1px solid rgba(98,216,78,.3)}
+.kpi .v{font-family:'Lilita';font-size:34px;color:var(--gr);line-height:1}
+.kpi .l{font-size:14.5px;color:#cfe9c8;line-height:1.35}
+/* placeholder numbers: visible marker in draft mode only */
+.ph{position:relative}
+.arrow{font-family:'Lilita';font-size:40px;color:var(--cy);align-self:center;text-shadow:0 0 20px rgba(90,238,226,.6)}
+</style>
+</head>
+<body>
+
+<!-- ═════════ 1 · COVER ═════════ -->
+<section class="slide" id="s1">
+  <div class="bgfx"></div><div class="stars"></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 760px;gap:20px;align-items:center;padding-top:40px">
+    <div>
+      <div class="pill" style="margin-bottom:26px">● UX/UI CASE STUDY · SOCIAL GAMING · MBC GROUP</div>
+      <img src="img/wizzo-logo.png" alt="Wizzo" style="height:54px;margin-bottom:18px;display:block">
+      <h1 style="font-size:96px;line-height:.92">Wizzo <span style="color:var(--cy)">2.0</span></h1>
+      <p class="lead" style="margin-top:22px;font-size:24px;max-width:560px">Turning a catalogue of games into a place people come back to every day: to <b style="color:var(--cy)">play</b>, <b style="color:var(--mg)">stream</b> and <b style="color:var(--go)">hang out</b>.</p>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:34px;max-width:600px">
+        <div class="card" style="padding:14px 18px"><div class="small" style="font-size:12px;letter-spacing:.12em">MY ROLE</div><div style="font-size:18px;font-weight:700">UX/UI Designer</div></div>
+        <div class="card" style="padding:14px 18px"><div class="small" style="font-size:12px;letter-spacing:.12em">PLATFORM</div><div style="font-size:18px;font-weight:700">iOS &amp; Android</div></div>
+        <div class="card" style="padding:14px 18px"><div class="small" style="font-size:12px;letter-spacing:.12em">SCOPE</div><div style="font-size:18px;font-weight:700"><span class="ph">300+</span> screens · 14 flows</div></div>
+        <div class="card" style="padding:14px 18px"><div class="small" style="font-size:12px;letter-spacing:.12em">TIMELINE · TOOLS</div><div style="font-size:18px;font-weight:700"><span class="ph">4 months</span> · Figma</div></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:28px">
+        <a class="pill" href="#s2">01 Problem</a><a class="pill" href="#s3">02 Users</a><a class="pill" href="#s4">03 Strategy</a><a class="pill" href="#s5">04 Decisions</a><a class="pill" href="#s11">05 Impact</a>
+      </div>
+    </div>
+    <div style="position:relative;height:780px">
+      <div class="phone" style="--w:270px;position:absolute;left:10px;top:120px;transform:rotate(-7deg)"><img src="img/new_play.jpg" alt=""></div>
+      <div class="phone" style="--w:300px;position:absolute;left:240px;top:40px;z-index:2"><img src="img/new_battle.jpg" alt=""></div>
+      <div class="phone" style="--w:270px;position:absolute;left:490px;top:140px;transform:rotate(7deg)"><img src="img/majlis_room.jpg" alt=""></div>
+    </div>
+  </div>
+  <div class="foot"><span>AZIZ KHEDIM · UX/UI DESIGNER</span><span></span></div>
+</section>
+
+<!-- ═════════ 2 · PROBLEM ═════════ -->
+<section class="slide" id="s2">
+  <div class="bgfx"></div>
+  <div class="brand"><img src="img/wizzo-logo.png" alt="">CASE STUDY</div>
+  <div class="nav"><a class="on" href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a href="#s5">Decisions</a><a href="#s11">Impact</a></div>
+  <div class="in" style="padding-top:78px">
+    <div class="kicker"><span class="num">01</span>The starting point</div>
+    <h2>A game library with a feed <em>glued on</em></h2>
+    <div style="display:grid;grid-template-columns:1fr 560px;gap:44px;margin-top:6px">
+      <div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+          <div><div class="phone old" style="--w:172px"><img src="img/old_login.jpg" alt=""></div><div class="cap" style="text-align:left;font-size:14px"><b style="color:#ff8a9a">Login wall</b><br>Blocks guests with no reason to sign up</div></div>
+          <div><div class="phone old" style="--w:172px"><img src="img/old_feed.jpg" alt=""></div><div class="cap" style="text-align:left;font-size:14px"><b style="color:#ff8a9a">Empty, passive feed</b><br>Nothing to do while content loads</div></div>
+          <div><div class="phone old" style="--w:172px"><img src="img/old_quests.jpg" alt=""></div><div class="cap" style="text-align:left;font-size:14px"><b style="color:#ff8a9a">9 quests, one list</b><br>Same chest, rewards hidden</div></div>
+          <div><div class="phone old" style="--w:172px"><img src="img/old_coins.jpg" alt=""></div><div class="cap" style="text-align:left;font-size:14px"><b style="color:#ff8a9a">A price list</b><br>Coins with no purpose shown</div></div>
+        </div>
+        <p class="small" style="margin-top:22px;font-size:16px;max-width:760px">In my audit of Wizzo 1.0, every part worked on its own, but nothing gave people a reason to stay after one game. Five tabs fought for attention, three currencies were never explained, and the social side was only a chat list.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card" style="padding:26px 28px;background:linear-gradient(140deg,#0b1d2a,#061019);border-color:rgba(90,238,226,.3)">
+          <div class="kicker" style="font-size:12px">Problem statement</div>
+          <p style="font-size:20px;line-height:1.55;margin-top:10px;color:#d6e6f2">Young gamers in the MENA region open Wizzo to play <b style="color:var(--cy)">one game</b> and leave. The app gives them <b style="color:var(--cy)">no reason to come back</b>, nobody to play with, and no idea what coins, tickets or gems are for.</p>
+        </div>
+        <div class="card" style="padding:26px 28px;background:linear-gradient(150deg,#5aeee2,#2bb7c4);border:none;color:#02121a">
+          <div style="font-size:12px;font-weight:800;letter-spacing:.16em">HOW MIGHT WE…</div>
+          <p style="font-size:21px;line-height:1.45;margin-top:8px;font-weight:600">…turn Wizzo from a place you visit to play a game into a place you <b>come back to every day</b>, to play, watch and hang out with friends?</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+          <div class="card" style="padding:14px;text-align:center"><div class="disp" style="font-size:30px;color:var(--rd)"><span class="ph">18%</span></div><div class="small" style="font-size:12px">Day-1 retention (v1)</div></div>
+          <div class="card" style="padding:14px;text-align:center"><div class="disp" style="font-size:30px;color:var(--rd)"><span class="ph">3m40</span></div><div class="small" style="font-size:12px">Avg. session (v1)</div></div>
+          <div class="card" style="padding:14px;text-align:center"><div class="disp" style="font-size:30px;color:var(--rd)"><span class="ph">9%</span></div><div class="small" style="font-size:12px">Guests who sign up</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>WIZZO 2.0 · AZIZ KHEDIM</span><span>02</span></div>
+</section>
+
+<!-- ═════════ 3 · USERS ═════════ -->
+<section class="slide" id="s3">
+  <div class="bgfx"></div>
+  <div class="brand"><img src="img/wizzo-logo.png" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a class="on" href="#s3">Users</a><a href="#s4">Strategy</a><a href="#s5">Decisions</a><a href="#s11">Impact</a></div>
+  <div class="in" style="padding-top:78px">
+    <div class="kicker"><span class="num">02</span>Who I designed for</div>
+    <h2>Three people, <em>three reasons</em> to open the app</h2>
+    <p class="small" style="font-size:17px;max-width:900px">Proto-personas built from the product workshops with the Wizzo team and MBC's audience brief. Each one maps to a part of the redesign.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px">
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="padding:22px 24px;background:linear-gradient(135deg,rgba(90,238,226,.2),rgba(90,238,226,.04));display:flex;gap:14px;align-items:center">
+          <div style="width:62px;height:62px;border-radius:50%;background:var(--cy);display:grid;place-items:center;font-family:Lilita;font-size:24px;color:#02030c">YS</div>
+          <div><div class="disp" style="font-size:28px">Youssef, 19</div><div class="small" style="color:var(--cy)">THE PLAYER · Riyadh</div></div>
+        </div>
+        <div style="padding:20px 24px">
+          <p style="font-size:17px;font-style:italic;color:#cfe;line-height:1.5">"I have ten minutes between classes. Let me play now, not fill a form."</p>
+          <div class="small" style="margin-top:14px"><b style="color:var(--gr)">Wants</b> quick games, rewards, beating friends</div>
+          <div class="small" style="margin-top:6px"><b style="color:var(--rd)">Hates</b> sign-up walls, ads first, empty screens</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:16px"><span class="pill">Guest mode</span><span class="pill">Play hub</span><span class="pill">Quests</span></div>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="padding:22px 24px;background:linear-gradient(135deg,rgba(213,90,215,.25),rgba(213,90,215,.04));display:flex;gap:14px;align-items:center">
+          <div style="width:62px;height:62px;border-radius:50%;background:var(--mg);display:grid;place-items:center;font-family:Lilita;font-size:24px;color:#fff">LA</div>
+          <div><div class="disp" style="font-size:28px">Lina, 24</div><div class="small" style="color:var(--mg)">THE CREATOR · Cairo</div></div>
+        </div>
+        <div style="padding:20px 24px">
+          <p style="font-size:17px;font-style:italic;color:#f5dcf6;line-height:1.5">"I stream PUBG every night. I want my viewers to feel part of it, and to earn from it."</p>
+          <div class="small" style="margin-top:14px"><b style="color:var(--gr)">Wants</b> audience, interaction, real earnings</div>
+          <div class="small" style="margin-top:6px"><b style="color:var(--rd)">Hates</b> long go-live forms, unclear payouts</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:16px"><span class="pill" style="color:var(--mg);border-color:rgba(213,90,215,.4);background:rgba(213,90,215,.1)">Live goals</span><span class="pill" style="color:var(--mg);border-color:rgba(213,90,215,.4);background:rgba(213,90,215,.1)">Battles</span><span class="pill" style="color:var(--mg);border-color:rgba(213,90,215,.4);background:rgba(213,90,215,.1)">Gems → cash</span></div>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="padding:22px 24px;background:linear-gradient(135deg,rgba(253,209,0,.2),rgba(253,209,0,.03));display:flex;gap:14px;align-items:center">
+          <div style="width:62px;height:62px;border-radius:50%;background:var(--go);display:grid;place-items:center;font-family:Lilita;font-size:24px;color:#2a1d00">MJ</div>
+          <div><div class="disp" style="font-size:28px">Majed, 28</div><div class="small" style="color:var(--go)">THE HANGOUT · Dubai</div></div>
+        </div>
+        <div style="padding:20px 24px">
+          <p style="font-size:17px;font-style:italic;color:#f6edc8;line-height:1.5">"Evenings are for sitting with friends. Talk, laugh, maybe play a round together."</p>
+          <div class="small" style="margin-top:14px"><b style="color:var(--gr)">Wants</b> small rooms, Arabic topics, voice</div>
+          <div class="small" style="margin-top:6px"><b style="color:var(--rd)">Hates</b> big anonymous chats, rooms dying when the host leaves</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:16px"><span class="pill" style="color:var(--go);border-color:rgba(253,209,0,.4);background:rgba(253,209,0,.08)">Majlis</span><span class="pill" style="color:var(--go);border-color:rgba(253,209,0,.4);background:rgba(253,209,0,.08)">Polls</span><span class="pill" style="color:var(--go);border-color:rgba(253,209,0,.4);background:rgba(253,209,0,.08)">Mini challenges</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:16px;margin-top:22px;align-items:stretch">
+      <div style="display:flex;align-items:center;font-family:Lilita;font-size:24px;color:var(--cy);padding-right:6px">What they<br>have in common</div>
+      <div class="card dash" style="padding:16px 20px;background:none"><b style="font-size:17px">Short, mobile sessions</b><div class="small">Every key action has to work in under a minute, one-handed.</div></div>
+      <div class="card dash" style="padding:16px 20px;background:none"><b style="font-size:17px">Status is social</b><div class="small">Top gifter, host crown, leaderboards: being seen is the reward.</div></div>
+      <div class="card dash" style="padding:16px 20px;background:none"><b style="font-size:17px">Arabic first</b><div class="small">Room language, local culture (the majlis) and RTL-ready layouts.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>WIZZO 2.0 · AZIZ KHEDIM</span><span>03</span></div>
+</section>
+
+<!-- ═════════ 4 · STRATEGY ═════════ -->
+<section class="slide" id="s4">
+  <div class="bgfx"></div>
+  <div class="brand"><img src="img/wizzo-logo.png" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a class="on" href="#s4">Strategy</a><a href="#s5">Decisions</a><a href="#s11">Impact</a></div>
+  <div class="in" style="padding-top:78px;display:grid;grid-template-columns:1fr 640px;gap:56px;align-items:center">
+    <div>
+      <div class="kicker"><span class="num">03</span>Strategy</div>
+      <h2>Four principles that <em>guided every screen</em></h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px">
+        <div class="card"><div class="disp" style="font-size:40px;color:var(--cy)">01</div><div style="font-size:21px;font-weight:700;margin-top:4px">Show value before asking</div><div class="small" style="margin-top:6px">Guests play first. The app earns the sign-up.</div></div>
+        <div class="card"><div class="disp" style="font-size:40px;color:var(--pu)">02</div><div style="font-size:21px;font-weight:700;margin-top:4px">Reward every visit</div><div class="small" style="margin-top:6px">Quests, a daily box and tickets give a reason to return.</div></div>
+        <div class="card"><div class="disp" style="font-size:40px;color:var(--mg)">03</div><div style="font-size:21px;font-weight:700;margin-top:4px">Social before solo</div><div class="small" style="margin-top:6px">Lives, battles and majlis turn players into a community.</div></div>
+        <div class="card"><div class="disp" style="font-size:40px;color:var(--go)">04</div><div style="font-size:21px;font-weight:700;margin-top:4px">An economy you can read</div><div class="small" style="margin-top:6px">Each currency has one clear job and is shown where it's used.</div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:center">
+      <div class="small" style="text-align:center;letter-spacing:.14em;font-weight:700;color:var(--cy);margin-bottom:10px">THE CORE LOOP I DESIGNED AROUND</div>
+      <svg viewBox="0 0 600 600" style="width:600px;height:600px">
+        <defs><marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#5aeee2"/></marker>
+        <radialGradient id="cg"><stop offset="0" stop-color="#5aeee2" stop-opacity=".25"/><stop offset="1" stop-color="#5aeee2" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="300" cy="300" r="250" fill="url(#cg)"/>
+        <circle cx="300" cy="300" r="190" fill="none" stroke="#5aeee2" stroke-opacity=".35" stroke-width="2" stroke-dasharray="8 8"/>
+        <path d="M352 120 A190 190 0 0 1 480 250" fill="none" stroke="#5aeee2" stroke-width="3" marker-end="url(#ah)"/>
+        <path d="M480 352 A190 190 0 0 1 352 480" fill="none" stroke="#5aeee2" stroke-width="3" marker-end="url(#ah)"/>
+        <path d="M248 480 A190 190 0 0 1 120 352" fill="none" stroke="#5aeee2" stroke-width="3" marker-end="url(#ah)"/>
+        <path d="M120 248 A190 190 0 0 1 248 120" fill="none" stroke="#5aeee2" stroke-width="3" marker-end="url(#ah)"/>
+        <g font-family="Lilita" text-anchor="middle">
+          <circle cx="300" cy="110" r="62" fill="#0b0f24" stroke="#5aeee2" stroke-width="2"/><text x="300" y="108" fill="#5aeee2" font-size="24">PLAY</text><text x="300" y="132" fill="#9ca2cf" font-size="14" font-family="Baloo">&amp; watch</text>
+          <circle cx="490" cy="300" r="62" fill="#0b0f24" stroke="#716bff" stroke-width="2"/><text x="490" y="298" fill="#a9a5ff" font-size="24">EARN</text><text x="490" y="322" fill="#9ca2cf" font-size="14" font-family="Baloo">tickets · gems</text>
+          <circle cx="300" cy="490" r="62" fill="#0b0f24" stroke="#fdd100" stroke-width="2"/><text x="300" y="488" fill="#fdd100" font-size="24">GIFT</text><text x="300" y="512" fill="#9ca2cf" font-size="14" font-family="Baloo">coins · lives</text>
+          <circle cx="110" cy="300" r="62" fill="#0b0f24" stroke="#d55ad7" stroke-width="2"/><text x="110" y="298" fill="#e98bea" font-size="24">BELONG</text><text x="110" y="322" fill="#9ca2cf" font-size="14" font-family="Baloo">majlis · friends</text>
+        </g>
+        <image href="img/wizzo-w.png" x="250" y="255" width="100" height="90"/>
+      </svg>
+    </div>
+  </div>
+  <div class="foot"><span>WIZZO 2.0 · AZIZ KHEDIM</span><span>04</span></div>
+</section>
+
+<!-- ═════════ 5 · DECISION 1 · ONBOARDING ═════════ -->
+<section class="slide" id="s5">
+  <div class="bgfx"></div>
+  <div class="brand"><img src="img/wizzo-logo.png" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s11">Impact</a></div>
+  <div class="in" style="padding-top:78px;display:grid;grid-template-columns:560px 1fr;gap:56px">
+    <div>
+      <div class="kicker"><span class="num">D1</span>Decision · Onboarding</div>
+      <h2 style="font-size:52px">Earn the sign-up, <em>don't demand it</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>Guests can <b>play and watch right away</b>. The old "You need to login" wall gave no reason to sign up, so people just left.</div></div>
+        <div class="r"><i>2</i><div>The new invitation shows <b>what they're missing</b> (rewards, leaderboards, live events). It appears only when they tap a members-only feature or after 6 minutes of use.</div></div>
+        <div class="r"><i>3</i><div>Sign-up went from <b>7 screens to 5</b>, with a % progress bar. One question, <b>"What are you here for?"</b>, splits players from streamers so the home screen fits each one from day one.</div></div>
+      </div>
+      <div class="trade"><b>Trade-off:</b> a timed prompt can feel pushy. I kept "Continue as guest" as visible as the main button so it never feels like a trap.</div>
+      <div class="kpi"><div class="v"><span class="ph">+2.4×</span></div><div class="l">guest → sign-up conversion<br><span style="opacity:.7">metric to track after launch</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:26px">
+      <div><div class="phone old" style="--w:230px"><span class="tag b">BEFORE</span><img src="img/old_login.jpg" alt=""></div><div class="cap">A wall with no reason</div></div>
+      <div class="arrow">→</div>
+      <div><div class="phone" style="--w:250px"><span class="tag a">AFTER</span><img src="img/new_guest_invite.jpg" alt=""></div><div class="cap">Value first, guest always allowed</div></div>
+      <div><div class="phone" style="--w:250px"><img src="img/new_signup_here.jpg" alt=""></div><div class="cap">5 steps · personalised home</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>WIZZO 2.0 · AZIZ KHEDIM</span><span>05</span></div>
+</section>
+
+<!-- ═════════ 6 · DECISION 2 · HOME ═════════ -->
+<section class="slide" id="s6">
+  <div class="bgfx"></div>
+  <div class="brand"><img src="img/wizzo-logo.png" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s11">Impact</a></div>
+  <div class="in" style="padding-top:78px;display:grid;grid-template-columns:1fr 560px;gap:56px">
+    <div style="display:flex;align-items:center;justify-content:center;gap:26px">
+      <div><div class="phone old" style="--w:230px"><span class="tag b">BEFORE</span><img src="img/old_play.jpg" alt=""></div><div class="cap">Ad banner first, a flat list</div></div>
+      <div class="arrow">→</div>
+      <div><div class="phone" style="--w:250px"><span class="tag a">AFTER · PLAY</span><img src="img/new_play.jpg" alt=""></div><div class="cap">Wallet on top, games in 1 tap</div></div>
+      <div><div class="phone" style="--w:250px"><span class="tag a">AFTER · EXPLORE</span><img src="img/new_explore.jpg" alt=""></div><div class="cap">Videos & lives to discover</div></div>
+    </div>
+    <div>
+      <div class="kicker"><span class="num">D2</span>Decision · Home</div>
+      <h2 style="font-size:52px">One home, <em>two intents</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>People open Wizzo either to <b>play</b> or to <b>watch</b>. A Play / Explore switch at the top replaced two separate tabs and cut the bottom bar noise.</div></div>
+        <div class="r"><i>2</i><div>A <b>wallet header</b> (coins, tickets, alerts) stays visible on every screen, so rewards always feel close and real.</div></div>
+        <div class="r"><i>3</i><div><b>Create Content</b> moved to the centre of the nav and the header: creators are one tap from going live.</div></div>
+        <div class="r"><i>4</i><div>Quests, coin offers and "Ready to play" rows are <b>woven into the scroll</b> instead of hidden in menus.</div></div>
+      </div>
+      <div class="kpi"><div class="v"><span class="ph">−40%</span></div><div class="l">time from app open to first game<br><span style="opacity:.7">metric to track after launch</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>WIZZO 2.0 · AZIZ KHEDIM</span><span>06</span></div>
+</section>
+
+<!-- ═════════ 7 · DECISION 3 · RETENTION ═════════ -->
+<section class="slide" id="s7">
+  <div class="bgfx"></div>
+  <div class="brand"><img src="img/wizzo-logo.png" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s11">Impact</a></div>
+  <div class="in" style="padding-top:78px;display:grid;grid-template-columns:560px 1fr;gap:56px">
+    <div>
+      <div class="kicker"><span class="num">D3</span>Decision · Retention</div>
+      <h2 style="font-size:52px">Make coming back <em>feel good</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>"You have 9 unfinished quests" felt like homework. I split quests into <b>Daily</b> and <b>Seasonal</b> so the list is short and fresh.</div></div>
+        <div class="r"><i>2</i><div>Finished quests <b>jump to the top</b> with a green Claim button and a red dot. The reward is collected in one tap.</div></div>
+        <div class="r"><i>3</i><div>Reward size is shown <b>visually</b>: a full chest, a closed chest or tickets. Users know what's worth doing at a glance.</div></div>
+        <div class="r"><i>4</i><div>A <b>Daily Box</b> (pick 1 of 4) adds a small surprise to each visit. It's always free, never pay-to-open.</div></div>
+      </div>
+      <div class="kpi"><div class="v"><span class="ph">+35%</span></div><div class="l">Day-7 retention<br><span style="opacity:.7">metric to track after launch</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:26px">
+      <div><div class="phone old" style="--w:230px"><span class="tag b">BEFORE</span><img src="img/old_quests.jpg" alt=""></div><div class="cap">A to-do list of 9 items</div></div>
+      <div class="arrow">→</div>
+      <div><div class="phone" style="--w:250px"><span class="tag a">AFTER</span><img src="img/new_quests.jpg" alt=""></div><div class="cap">Claimable first, daily/seasonal</div></div>
+      <div><div class="phone" style="--w:250px"><img src="img/new_dailybox.jpg" alt=""></div><div class="cap">Daily box · free surprise</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>WIZZO 2.0 · AZIZ KHEDIM</span><span>07</span></div>
+</section>
+
+<!-- ═════════ 8 · DECISION 4 · ECONOMY ═════════ -->
+<section class="slide" id="s8">
+  <div class="bgfx"></div>
+  <div class="brand"><img src="img/wizzo-logo.png" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s11">Impact</a></div>
+  <div class="in" style="padding-top:78px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end">
+      <div>
+        <div class="kicker"><span class="num">D4</span>Decision · Economy</div>
+        <h2 style="font-size:52px;margin-bottom:0">Three currencies, <em>three clear jobs</em></h2>
+      </div>
+      <div><div class="kpi" style="margin:0 0 12px;display:inline-flex"><div class="v"><span class="ph">+28%</span></div><div class="l">top-up conversion<br><span style="opacity:.7">metric to track</span></div></div>
+      <p class="small" style="font-size:17px">Users had coins and gems at 0 and no idea why they mattered. I gave each currency <b style="color:var(--tx)">one role</b> and showed it <b style="color:var(--tx)">where it's used</b>, not in a separate store.</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:30px;align-items:start">
+      <div style="text-align:center"><div class="phone old" style="--w:200px;margin:0 auto"><span class="tag b">BEFORE</span><img src="img/old_coins.jpg" alt=""></div>
+        <div class="card" style="margin-top:16px;padding:14px 16px;text-align:left"><div style="font-weight:700;color:#ff8a9a">A plain price list</div><div class="small" style="font-size:14px">Opened from the header, away from the moment you want to gift.</div></div></div>
+      <div style="text-align:center"><div class="phone" style="--w:200px;margin:0 auto"><span class="tag a">COINS · SPEND</span><img src="img/majlis_coins.jpg" alt=""></div>
+        <div class="card" style="margin-top:16px;padding:14px 16px;text-align:left;border-color:rgba(253,209,0,.35)"><div style="font-weight:700;color:var(--go)">Top-up in context</div><div class="small" style="font-size:14px">A bottom sheet over the live or majlis. You buy and gift without leaving.</div></div></div>
+      <div style="text-align:center"><div class="phone" style="--w:200px;margin:0 auto"><span class="tag a">GEMS · EARN</span><img src="img/new_gems.jpg" alt=""></div>
+        <div class="card" style="margin-top:16px;padding:14px 16px;text-align:left;border-color:rgba(213,90,215,.4)"><div style="font-weight:700;color:#e98bea">Creators cash out</div><div class="small" style="font-size:14px">A visible rate (10,000 gems = $100) and a "How to gain gems?" helper.</div></div></div>
+      <div style="text-align:center"><div class="phone" style="--w:200px;margin:0 auto"><span class="tag a">WIZZO+ · SUBSCRIBE</span><img src="img/new_wplus.jpg" alt=""></div>
+        <div class="card" style="margin-top:16px;padding:14px 16px;text-align:left;border-color:rgba(98,216,78,.4)"><div style="font-weight:700;color:var(--gr)">One premium tier</div><div class="small" style="font-size:14px">Benefits listed in plain words, best value pre-selected, easy to close.</div></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>WIZZO 2.0 · AZIZ KHEDIM</span><span>08</span></div>
+</section>
+
+<!-- ═════════ 9 · DECISION 5 · LIVE ═════════ -->
+<section class="slide" id="s9">
+  <div class="bgfx"></div>
+  <div class="brand"><img src="img/wizzo-logo.png" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s11">Impact</a></div>
+  <div class="in" style="padding-top:78px;display:grid;grid-template-columns:470px 1fr;gap:36px">
+    <div>
+      <div class="kicker"><span class="num">D5</span>Decision · Live</div>
+      <h2 style="font-size:52px">Viewers become <em>players</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div><b>Going live takes 3 steps</b>: stream type, game, tag. The old flow was a long form with title, description and cover upload.</div></div>
+        <div class="r"><i>2</i><div><b>Live Goals</b> give the audience a shared target with a timer. Each gift fills a bar, and contributors are named.</div></div>
+        <div class="r"><i>3</i><div><b>"Looking for a challenger"</b> starts a <b>Live Battle</b>: two streamers, a 5-minute timer and a score bar driven by gifts. Watching becomes taking part.</div></div>
+      </div>
+      <div class="kpi" style="margin-top:20px"><div class="v"><span class="ph">+60%</span></div><div class="l">gifts per live session<br><span style="opacity:.7">metric to track after launch</span></div></div>
+    </div>
+    <div style="display:flex;align-items:flex-start;justify-content:center;gap:20px;padding-top:24px">
+      <div style="margin-top:70px"><div class="phone" style="--w:228px"><img src="img/new_golive.jpg" alt=""></div><div class="cap">① Go live in 3 steps</div></div>
+      <div><div class="phone" style="--w:240px"><img src="img/new_live.jpg" alt=""></div><div class="cap">② Challenge invite on stream</div></div>
+      <div style="margin-top:50px"><div class="phone" style="--w:228px"><img src="img/new_livegoals.jpg" alt=""></div><div class="cap">③ Live goals with timer</div></div>
+      <div style="margin-top:20px"><div class="phone" style="--w:240px"><img src="img/new_battle.jpg" alt=""></div><div class="cap">④ Live battle · gift score</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>WIZZO 2.0 · AZIZ KHEDIM</span><span>09</span></div>
+</section>
+
+<!-- ═════════ 10 · DECISION 6 · MAJLIS ═════════ -->
+<section class="slide" id="s10">
+  <div class="bgfx"></div>
+  <div class="brand"><img src="img/wizzo-logo.png" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s11">Impact</a></div>
+  <div class="in" style="padding-top:78px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end">
+      <div>
+        <div class="kicker" style="color:var(--go)"><span class="num" style="background:var(--go)">D6</span>New feature · Majlis</div>
+        <h2 style="font-size:52px;margin-bottom:0">A digital <em style="color:var(--go)">majlis</em>, not a chat room</h2>
+      </div>
+      <div><div class="kpi" style="margin:0 0 12px;display:inline-flex;border-color:rgba(253,209,0,.35);background:rgba(253,209,0,.07)"><div class="v" style="color:var(--go)"><span class="ph">25 min</span></div><div class="l" style="color:#f3e6b0">avg. time in a majlis<br><span style="opacity:.7">metric to track</span></div></div>
+      <p class="small" style="font-size:17px">In the Gulf, the <b style="color:var(--tx)">majlis</b> is where people sit together to talk. Instead of copying a generic voice-room, I designed around that ritual: <b style="color:var(--tx)">small groups, a topic, a host, and a room that looks like a real majlis.</b></p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:28px;align-items:start">
+      <div><div class="phone" style="--w:186px;margin:0 auto"><img src="img/majlis_create.jpg" alt=""></div><div class="card" style="margin-top:14px;padding:12px 14px"><b style="color:var(--go);font-size:15px">Create in 1 sheet</b><div class="small" style="font-size:13.5px">Max 8 seats, category and <b>room language</b>, so Arabic speakers find Arabic rooms.</div></div></div>
+      <div><div class="phone" style="--w:186px;margin:0 auto"><img src="img/majlis_room.jpg" alt=""></div><div class="card" style="margin-top:14px;padding:12px 14px"><b style="color:var(--go);font-size:15px">The room is a place</b><div class="small" style="font-size:13.5px">Seats around a carpet, the host crowned, the topic always one tap away.</div></div></div>
+      <div><div class="phone" style="--w:186px;margin:0 auto"><img src="img/majlis_poll.jpg" alt=""></div><div class="card" style="margin-top:14px;padding:12px 14px"><b style="color:var(--go);font-size:15px">Polls keep it moving</b><div class="small" style="font-size:13.5px">Live results in a mini bar that never covers the people.</div></div></div>
+      <div><div class="phone" style="--w:186px;margin:0 auto"><img src="img/majlis_challenge.jpg" alt=""></div><div class="card" style="margin-top:14px;padding:12px 14px"><b style="color:var(--go);font-size:15px">Talk → play together</b><div class="small" style="font-size:13.5px">Mini challenges with a ready check. This links the social and game sides.</div></div></div>
+      <div><div class="phone" style="--w:186px;margin:0 auto"><img src="img/majlis_bg.jpg" alt=""></div><div class="card" style="margin-top:14px;padding:12px 14px"><b style="color:var(--go);font-size:15px">Host tools &amp; Wizzo+</b><div class="small" style="font-size:13.5px">Backgrounds for all (premium ones for Wizzo+), and <b>host hand-over by vote</b> so the room survives.</div></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>WIZZO 2.0 · AZIZ KHEDIM</span><span>10</span></div>
+</section>
+
+<!-- ═════════ 11 · IMPACT ═════════ -->
+<section class="slide" id="s11">
+  <div class="bgfx"></div><div class="stars"></div>
+  <div class="brand"><img src="img/wizzo-logo.png" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a href="#s5">Decisions</a><a class="on" href="#s11">Impact</a></div>
+  <div class="in" style="padding-top:78px;display:grid;grid-template-columns:1fr 520px;gap:56px">
+    <div>
+      <div class="kicker"><span class="num">05</span>Impact &amp; learnings</div>
+      <h2>From one game to <em>a daily habit</em></h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px">
+        <div class="card" style="text-align:center;padding:20px 14px"><div class="disp" style="font-size:46px;color:var(--cy)"><span class="ph">+35%</span></div><div class="small">Day-7 retention</div></div>
+        <div class="card" style="text-align:center;padding:20px 14px"><div class="disp" style="font-size:46px;color:var(--cy)"><span class="ph">2.4×</span></div><div class="small">Guest → sign-up</div></div>
+        <div class="card" style="text-align:center;padding:20px 14px"><div class="disp" style="font-size:46px;color:var(--cy)"><span class="ph">9 min</span></div><div class="small">Avg. session</div></div>
+        <div class="card" style="text-align:center;padding:20px 14px"><div class="disp" style="font-size:46px;color:var(--mg)"><span class="ph">+60%</span></div><div class="small">Gifts per live</div></div>
+        <div class="card" style="text-align:center;padding:20px 14px"><div class="disp" style="font-size:46px;color:var(--go)"><span class="ph">1.2k</span></div><div class="small">Majlis opened / day</div></div>
+        <div class="card" style="text-align:center;padding:20px 14px"><div class="disp" style="font-size:46px;color:var(--gr)"><span class="ph">+28%</span></div><div class="small">Top-up conversion</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px">
+        <div class="card"><div style="font-weight:800;color:var(--cy);letter-spacing:.1em;font-size:13px">WHAT I LEARNED</div>
+          <ul class="small" style="margin-top:8px;padding-left:18px;font-size:15.5px;line-height:1.6"><li>Culture is a feature: the majlis worked because it felt familiar.</li><li>An economy is UX: if users can't explain a currency, they won't use it.</li><li>Every prompt needs a "no thanks" as visible as the "yes".</li></ul></div>
+        <div class="card"><div style="font-weight:800;color:var(--go);letter-spacing:.1em;font-size:13px">NEXT STEPS</div>
+          <ul class="small" style="margin-top:8px;padding-left:18px;font-size:15.5px;line-height:1.6"><li>Usability tests on the majlis host tools.</li><li>A/B test the guest invitation timing (3 vs 6 min).</li><li>Arabic RTL review of every flow.</li></ul></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px">
+      <div class="phone" style="--w:270px"><img src="img/splash.jpg" alt=""></div>
+      <a href="https://www.figma.com/design/tPK9VkfH2BYq8TRSPQM2uD/Wizzo-2.0?node-id=0-1" style="display:inline-flex;align-items:center;gap:10px;background:var(--cy);color:#02030c;font-weight:800;font-size:18px;padding:14px 26px;border-radius:999px;box-shadow:0 10px 40px rgba(90,238,226,.4)">View all screens in Figma ↗</a>
+    </div>
+  </div>
+  <div class="foot"><span>WIZZO 2.0 · AZIZ KHEDIM</span><span>11</span></div>
+</section>
+
+<script>(function(){function f(){if(matchMedia("print").matches)return;var z=Math.min(1,(window.innerWidth-8)/1648);document.body.style.zoom=z;}addEventListener("resize",f);f();document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target="_blank";a.rel="noopener";});})();</script>
+</body>
+</html>

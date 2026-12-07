@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlitchRift — UX Case Study · Aziz Khedim</title>
+<style>
+@font-face{font-family:'Oxanium';src:url(../fonts/oxanium-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Oxanium';src:url(../fonts/oxanium-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Oxanium';src:url(../fonts/oxanium-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:'SG';src:url(../fonts/space-grotesk-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'SG';src:url(../fonts/space-grotesk-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'SG';src:url(../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');font-weight:700}
+:root{--bg:#0a0d16;--bg2:#0a0d16;--card:#141a26;--card2:#141a26;--line:#232b3b;--cy:#00e5ff;--pu:#8b5cf6;--pu2:#a78bfa;--mg:#ff5ce1;--li:#7cff3f;--or:#ff5ce1;--rd:#ff3b4e;--tx:#f2f6ff;--tx2:#a6aab3;--mu:#7f828b}
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:1600px 900px;margin:0}
+html{background:#000}
+body{font-family:'SG',sans-serif;color:var(--tx);background:#000;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+.slide{width:1600px;height:900px;position:relative;overflow:hidden;background:var(--bg);page-break-after:always;break-after:page;margin:0 auto}
+@media screen{body{padding:24px 0}.slide{margin:0 auto 24px;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
+.fx,.grid,.scan{display:none!important}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:0}
+.fx::before{content:'';position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(0,229,255,.12),transparent 62%);top:-420px;right:-280px}
+.fx::after{content:'';position:absolute;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.14),transparent 62%);bottom:-440px;left:-260px}
+.scan{position:absolute;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.012) 3px 4px)}
+.grid{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,229,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.05) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 65%);mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 65%)}
+.in{position:relative;z-index:1;height:100%;padding:56px 72px}
+.brand{position:absolute;top:20px;left:40px;z-index:5;display:flex;align-items:center;gap:10px;font:700 12px 'Oxanium';color:var(--mu);letter-spacing:.18em}
+.brand img{height:30px}
+.nav{position:absolute;top:22px;right:40px;z-index:5;display:flex;gap:6px}
+.nav a{font:700 12px 'Oxanium';letter-spacing:.06em;color:var(--tx2);padding:5px 12px;border:1px solid var(--line);clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.nav a.on{background:var(--cy);color:#02060c;border-color:var(--cy)}
+.foot{position:absolute;bottom:20px;left:40px;right:40px;z-index:5;display:flex;justify-content:space-between;font:600 12px 'Oxanium';color:rgba(166,170,179,.5);letter-spacing:.12em}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:800 14px 'Oxanium';letter-spacing:.2em;text-transform:uppercase;color:var(--cy)}
+.kicker .num{color:#02060c;background:var(--cy);padding:2px 10px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+h1,h2{font-family:'Oxanium';font-weight:800;letter-spacing:-.01em;line-height:1}
+h2{font-size:54px;margin:14px 0 14px}
+h2 em{font-style:normal;color:var(--cy)}
+.lead{font-size:20px;line-height:1.55;color:var(--tx2)}
+.small{font-size:15px;color:var(--tx2);line-height:1.55}
+/* chamfered card with border */
+.cc{--c:14px;--b:var(--line);position:relative;padding:1.5px;background:var(--b);clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
+.cc>.ci{background:linear-gradient(180deg,var(--card2),var(--card));padding:20px 22px;height:100%;clip-path:polygon(calc(var(--c) - 1px) 0,100% 0,100% calc(100% - var(--c) + 1px),calc(100% - var(--c) + 1px) 100%,0 100%,0 calc(var(--c) - 1px))}
+.cy{--b:rgba(0,229,255,.55)}.pu{--b:rgba(139,92,246,.7)}.mg{--b:rgba(255,92,225,.6)}.li{--b:rgba(124,255,63,.55)}.or{--b:rgba(255,92,225,.6)}.rd{--b:rgba(255,59,78,.6)}
+.ph{display:block;width:var(--w,240px);height:auto;flex-shrink:0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7)) drop-shadow(0 0 30px rgba(0,229,255,.12))}
+@media print{.ph{filter:none}}
+.cap{font:600 13px 'Oxanium';letter-spacing:.04em;color:var(--mu);text-align:center;margin-top:10px}
+.tag{display:inline-block;font:800 11px 'Oxanium';letter-spacing:.14em;padding:4px 10px;color:#02060c;background:var(--cy);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.why{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.why .r{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:17px;line-height:1.5}
+.why .r i{font:800 14px/30px 'Oxanium';font-style:normal;width:30px;height:30px;text-align:center;background:rgba(0,229,255,.12);color:var(--cy);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.why .r b{color:#fff}
+.trade{margin-top:14px;padding:13px 17px;background:#141a26;border-left:3px solid var(--pu);font-size:15px;line-height:1.5;color:var(--tx2)}
+.trade b{color:var(--pu2)}
+.kpi{display:inline-flex;align-items:center;gap:14px;margin-top:14px;padding:11px 18px;background:#141a26;border:1px solid rgba(124,255,63,.35)}
+.kpi .v{font:800 32px 'Oxanium';color:var(--li);line-height:1}
+.kpi .l{font-size:14px;color:#d6f5c8;line-height:1.35}
+.pill{display:inline-flex;align-items:center;font:700 12.5px 'Oxanium';letter-spacing:.04em;padding:5px 12px;border:1px solid currentColor}
+.ph2{position:relative}
+.arrow{font:800 40px 'Oxanium';color:var(--cy);text-shadow:0 0 20px rgba(0,229,255,.6);align-self:center}
+.chip{display:inline-flex;align-items:center;justify-content:center;font:800 18px 'Oxanium';padding:12px 18px;border:1.5px solid currentColor;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);background:rgba(255,255,255,.02)}
+</style>
+</head>
+<body>
+
+<!-- ═════ 1 · COVER ═════ -->
+<section class="slide" id="s1">
+  <div class="fx"></div><div class="grid"></div><div class="scan"></div>
+  <div class="in" style="display:grid;grid-template-columns:640px 1fr;gap:20px;align-items:center;padding-top:30px">
+    <div>
+      <div style="display:flex;align-items:center;gap:18px;margin-bottom:20px"><img src="img/gr-logo.webp" alt="" style="height:120px;margin:-20px -10px"><span class="pill" style="color:var(--cy)">UX/UI CASE STUDY · AI · SOCIAL GAMING</span></div>
+      <h1 style="font-size:104px;letter-spacing:-.02em">GLITCH<span style="color:var(--cy)">RIFT</span></h1>
+      <p class="lead" style="margin-top:18px;font-size:24px;max-width:580px">Designing a mobile app where anyone can <b style="color:var(--cy)">describe a game in one sentence</b>, play it a minute later, and <b style="color:var(--mg)">earn</b> when others remix it.</p>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px;max-width:600px">
+        <div class="cc"><div class="ci" style="padding:12px 18px"><div class="small" style="font:700 11px 'Oxanium';letter-spacing:.16em">MY ROLE</div><div style="font:700 18px 'Oxanium'">Product &amp; UX/UI Designer</div></div></div>
+        <div class="cc"><div class="ci" style="padding:12px 18px"><div class="small" style="font:700 11px 'Oxanium';letter-spacing:.16em">PLATFORM</div><div style="font:700 18px 'Oxanium'">iOS &amp; Android</div></div></div>
+        <div class="cc"><div class="ci" style="padding:12px 18px"><div class="small" style="font:700 11px 'Oxanium';letter-spacing:.16em">SCOPE</div><div style="font:700 18px 'Oxanium'">156 screens · 93 components</div></div></div>
+        <div class="cc"><div class="ci" style="padding:12px 18px"><div class="small" style="font:700 11px 'Oxanium';letter-spacing:.16em">TIMELINE · TOOLS</div><div style="font:700 18px 'Oxanium'"><span class="phd">3 months</span> · Figma</div></div></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:24px">
+        <a class="pill" style="color:var(--tx2)" href="#s2">01 Problem</a><a class="pill" style="color:var(--tx2)" href="#s3">02 Users</a><a class="pill" style="color:var(--tx2)" href="#s4">03 Strategy</a><a class="pill" style="color:var(--tx2)" href="#s5">04 Decisions</a><a class="pill" style="color:var(--tx2)" href="#s12">05 Impact</a>
+      </div>
+    </div>
+    <div style="position:relative;height:800px">
+      <img class="ph" src="img/gr_prompt.webp" alt="" style="--w:270px;position:absolute;left:0;top:150px;transform:rotate(-7deg)">
+      <img class="ph" src="img/gr_feed.webp" alt="" style="--w:310px;position:absolute;left:240px;top:60px;z-index:2">
+      <img class="ph" src="img/gr_remix.webp" alt="" style="--w:270px;position:absolute;left:520px;top:160px;transform:rotate(7deg)">
+    </div>
+  </div>
+  <div class="foot"><span>AZIZ KHEDIM · UX/UI DESIGNER</span><span></span></div>
+</section>
+
+<!-- ═════ 2 · PROBLEM ═════ -->
+<section class="slide" id="s2">
+  <div class="fx"></div><div class="scan"></div>
+  <div class="brand"><img src="img/gr-logo.webp" alt="">CASE STUDY</div>
+  <div class="nav"><a class="on" href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a href="#s5">Decisions</a><a href="#s12">Impact</a></div>
+  <div class="in" style="padding-top:84px;display:flex;flex-direction:column;justify-content:center;padding-bottom:70px">
+    <div class="kicker"><span class="num">01</span>The opportunity</div>
+    <h2>Making a game is <em>hard</em>. Watching one is <em style="color:var(--mg)">boring</em>.</h2>
+    <p class="lead" style="max-width:1000px">I looked at the three places young people go for games and creativity. Each one does part of the job, and none of them closes the loop between <b style="color:#fff">creating, playing and getting rewarded</b>.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px">
+      <div class="cc cy"><div class="ci"><div style="font:800 26px 'Oxanium';color:var(--cy)">Roblox-style studios</div><div style="font:700 16px 'Oxanium';margin:6px 0 10px;color:#fff">→ need real skill</div><div class="small">Scripting, 3D tools and hours of work before anything is playable. Most people never publish a first game.</div></div></div>
+      <div class="cc mg"><div class="ci"><div style="font:800 26px 'Oxanium';color:var(--mg)">Short-video feeds</div><div style="font:700 16px 'Oxanium';margin:6px 0 10px;color:#fff">→ are passive</div><div class="small">Endless and addictive, but you only watch. Nothing you see can be played, changed or joined.</div></div></div>
+      <div class="cc or"><div class="ci"><div style="font:800 26px 'Oxanium';color:var(--or)">AI generators</div><div style="font:700 16px 'Oxanium';margin:6px 0 10px;color:#fff">→ have no audience</div><div class="small">They can make something in seconds, but it lives in a chat window. Nobody plays it, so there's no reason to make a second one.</div></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:22px">
+      <div class="cc cy"><div class="ci" style="padding:24px 28px;background:linear-gradient(135deg,#06222b,#0b1220)"><div class="kicker" style="font-size:12px">Problem statement</div><p style="font-size:19px;line-height:1.55;margin-top:10px;color:#d8e6f5">People with game ideas have <b style="color:var(--cy)">no fast way to turn them into something playable</b>, and nowhere for that game to be <b style="color:var(--cy)">played, remixed and rewarded</b>, so their ideas stay ideas.</p></div></div>
+      <div style="padding:24px 28px;background:linear-gradient(135deg,var(--cy),#00a3c4);color:#02121a;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)"><div style="font:800 12px 'Oxanium';letter-spacing:.18em">HOW MIGHT WE…</div><p style="font-size:20px;line-height:1.45;margin-top:8px;font-weight:700">…make creating a game as easy as writing a post, and make the feed something you <u>play</u>, not watch?</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>GLITCHRIFT · AZIZ KHEDIM</span><span>02</span></div>
+</section>
+
+<!-- ═════ 3 · USERS ═════ -->
+<section class="slide" id="s3">
+  <div class="fx"></div><div class="scan"></div>
+  <div class="brand"><img src="img/gr-logo.webp" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a class="on" href="#s3">Users</a><a href="#s4">Strategy</a><a href="#s5">Decisions</a><a href="#s12">Impact</a></div>
+  <div class="in" style="padding-top:84px;display:flex;flex-direction:column;justify-content:center;padding-bottom:70px">
+    <div class="kicker"><span class="num">02</span>Who I designed for</div>
+    <h2>Three ways to <em>live in the rift</em></h2>
+    <p class="small" style="font-size:17px;max-width:980px">Proto-personas built from the product brief and from how people use gaming, streaming and AI apps today. Every big feature maps to one of them, and the loop only works if all three are served.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px">
+      <div class="cc cy"><div class="ci" style="padding:0">
+        <div style="padding:18px 22px;background:linear-gradient(135deg,rgba(0,229,255,.2),transparent);display:flex;gap:14px;align-items:center"><div style="width:58px;height:58px;display:grid;place-items:center;background:var(--cy);color:#02060c;font:800 22px 'Oxanium';clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)">RA</div><div><div style="font:800 24px 'Oxanium'">Rami, 19</div><div style="font:700 12px 'Oxanium';letter-spacing:.14em;color:var(--cy)">THE PLAYER</div></div></div>
+        <div style="padding:16px 22px 20px"><p style="font-size:16px;font-style:italic;line-height:1.5;color:#d4f6fb">"I don't want to download a 4 GB game. Give me something new to play in my break, right now."</p>
+        <div class="small" style="margin-top:12px"><b style="color:var(--li)">Wants</b> instant fun, novelty, beating friends</div><div class="small" style="margin-top:4px"><b style="color:var(--rd)">Hates</b> downloads, lobbies, long tutorials</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><span class="pill" style="color:var(--cy)">Playable feed</span><span class="pill" style="color:var(--cy)">Challenges</span></div></div></div></div>
+      <div class="cc pu"><div class="ci" style="padding:0">
+        <div style="padding:18px 22px;background:linear-gradient(135deg,rgba(139,92,246,.25),transparent);display:flex;gap:14px;align-items:center"><div style="width:58px;height:58px;display:grid;place-items:center;background:var(--pu);color:#fff;font:800 22px 'Oxanium';clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)">IN</div><div><div style="font:800 24px 'Oxanium'">Inès, 22</div><div style="font:700 12px 'Oxanium';letter-spacing:.14em;color:var(--pu2)">THE CREATOR</div></div></div>
+        <div style="padding:16px 22px 20px"><p style="font-size:16px;font-style:italic;line-height:1.5;color:#e7defe">"I have a notebook full of game ideas. I just can't code, and I want people to actually play them."</p>
+        <div class="small" style="margin-top:12px"><b style="color:var(--li)">Wants</b> control without code, an audience, income</div><div class="small" style="margin-top:4px"><b style="color:var(--rd)">Hates</b> blank canvases, unclear AI costs, losing work</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><span class="pill" style="color:var(--pu2)">4 creation modes</span><span class="pill" style="color:var(--pu2)">Vaults</span></div></div></div></div>
+      <div class="cc mg"><div class="ci" style="padding:0">
+        <div style="padding:18px 22px;background:linear-gradient(135deg,rgba(255,92,225,.22),transparent);display:flex;gap:14px;align-items:center"><div style="width:58px;height:58px;display:grid;place-items:center;background:var(--mg);color:#22001d;font:800 22px 'Oxanium';clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)">TH</div><div><div style="font:800 24px 'Oxanium'">Théo, 25</div><div style="font:700 12px 'Oxanium';letter-spacing:.14em;color:var(--mg)">THE STREAMER</div></div></div>
+        <div style="padding:16px 22px 20px"><p style="font-size:16px;font-style:italic;line-height:1.5;color:#fde0f8">"My viewers want to play with me, not just watch. And I want fresh content every night."</p>
+        <div class="small" style="margin-top:12px"><b style="color:var(--li)">Wants</b> interactive streams, gifts, a loyal room</div><div class="small" style="margin-top:4px"><b style="color:var(--rd)">Hates</b> running out of content, passive chat</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><span class="pill" style="color:var(--mg)">Go Live</span><span class="pill" style="color:var(--mg)">Gift goals</span><span class="pill" style="color:var(--mg)">Rooms</span></div></div></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>GLITCHRIFT · AZIZ KHEDIM</span><span>03</span></div>
+</section>
+
+<!-- ═════ 4 · STRATEGY ═════ -->
+<section class="slide" id="s4">
+  <div class="fx"></div><div class="grid"></div><div class="scan"></div>
+  <div class="brand"><img src="img/gr-logo.webp" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a class="on" href="#s4">Strategy</a><a href="#s5">Decisions</a><a href="#s12">Impact</a></div>
+  <div class="in" style="padding-top:84px;display:grid;grid-template-columns:1fr 380px;gap:50px;align-items:center">
+    <div>
+      <div class="kicker"><span class="num">03</span>Strategy</div>
+      <h2>Every step <em>feeds the next one</em></h2>
+      <p class="small" style="font-size:17px;max-width:820px">Before drawing a screen I mapped the loop the whole product had to support. If any link breaks (nothing to play, no reason to remix, no reward for creators), the app empties out.</p>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px">
+        <span class="chip" style="color:var(--cy)">Discover</span><span class="arrow" style="font-size:24px">→</span><span class="chip" style="color:var(--cy)">Play</span><span class="arrow" style="font-size:24px">→</span><span class="chip" style="color:var(--pu2)">Remix</span><span class="arrow" style="font-size:24px">→</span><span class="chip" style="color:var(--pu2)">Publish</span><span class="arrow" style="font-size:24px">→</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <span class="chip" style="color:var(--mg)">Followers</span><span class="arrow" style="font-size:24px">→</span><span class="chip" style="color:var(--mg)">Gifts</span><span class="arrow" style="font-size:24px">→</span><span class="chip" style="color:var(--or)">Vaults</span><span class="arrow" style="font-size:24px">→</span><span class="chip" style="color:var(--or)">Real money</span><span class="arrow" style="font-size:24px;color:var(--li)">↺</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px">
+        <div class="cc"><div class="ci" style="padding:16px 18px"><div style="font:800 28px 'Oxanium';color:var(--cy)">01</div><b style="font-size:16px">Value before account</b><div class="small" style="font-size:14px;margin-top:4px">Create and play first. Ask only when there's something to keep.</div></div></div>
+        <div class="cc"><div class="ci" style="padding:16px 18px"><div style="font:800 28px 'Oxanium';color:var(--pu2)">02</div><b style="font-size:16px">No blank pages</b><div class="small" style="font-size:14px;margin-top:4px">Every creation starts from a sentence, a template or someone's game.</div></div></div>
+        <div class="cc"><div class="ci" style="padding:16px 18px"><div style="font:800 28px 'Oxanium';color:var(--mg)">03</div><b style="font-size:16px">A person, not a feature</b><div class="small" style="font-size:14px;margin-top:4px">The reason to come back tomorrow is a friend or a rival.</div></div></div>
+        <div class="cc"><div class="ci" style="padding:16px 18px"><div style="font:800 28px 'Oxanium';color:var(--or)">04</div><b style="font-size:16px">Costs always visible</b><div class="small" style="font-size:14px;margin-top:4px">Every AI action shows its price and its limit before you tap.</div></div></div>
+      </div>
+    </div>
+    <div style="text-align:center"><img class="ph" src="img/gr_home.webp" alt="" style="--w:330px;margin:0 auto"><div class="cap">Home · a command center that sends you into the loop</div></div>
+  </div>
+  <div class="foot"><span>GLITCHRIFT · AZIZ KHEDIM</span><span>04</span></div>
+</section>
+
+<!-- ═════ 5 · D1 ONBOARDING ═════ -->
+<section class="slide" id="s5">
+  <div class="fx"></div><div class="scan"></div>
+  <div class="brand"><img src="img/gr-logo.webp" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s12">Impact</a></div>
+  <div class="in" style="padding-top:84px;display:grid;grid-template-columns:540px 1fr;gap:40px">
+    <div>
+      <div class="kicker"><span class="num">D1</span>Decision · Onboarding</div>
+      <h2 style="font-size:48px">Three free creations <em>before we ask</em> for anything</h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>The magic moment is <b>seeing your own idea become a game</b>. A sign-up form before that moment would block the one thing that sells the product.</div></div>
+        <div class="r"><i>2</i><div>Guests get <b>3 free AI creations</b>, no card, no account. A clear checklist shows what's free and what needs an account.</div></div>
+        <div class="r"><i>3</i><div>The account request comes at the <b>publish step</b>, when users finally have something worth keeping. It's framed around what they gain: players, likes and real money.</div></div>
+      </div>
+      <div class="trade"><b>Trade-off:</b> guests cost AI credits without guaranteed sign-ups. Capping it at 3 creations and keeping "Keep it private for now" as an exit keeps it fair for both sides.</div>
+      <div class="kpi"><div class="v"><span class="phd">42%</span></div><div class="l">guests who create an account after their first game<br><span style="opacity:.7">metric to track after launch</span></div></div>
+    </div>
+    <div style="display:flex;align-items:flex-start;justify-content:center;gap:22px;padding-top:10px">
+      <div style="margin-top:60px"><img class="ph" src="img/gr_splash.webp" alt="" style="--w:220px"><div class="cap">① First impression</div></div>
+      <div><img class="ph" src="img/gr_free.webp" alt="" style="--w:250px"><div class="cap">② 3 free creations, on us</div></div>
+      <div style="margin-top:40px"><img class="ph" src="img/gr_publishgate.webp" alt="" style="--w:240px"><div class="cap">③ Sign-up at publish, not before</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>GLITCHRIFT · AZIZ KHEDIM</span><span>05</span></div>
+</section>
+
+<!-- ═════ 6 · D2 CREATION ═════ -->
+<section class="slide" id="s6">
+  <div class="fx"></div><div class="scan"></div>
+  <div class="brand"><img src="img/gr-logo.webp" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s12">Impact</a></div>
+  <div class="in" style="padding-top:84px;display:grid;grid-template-columns:1fr 520px;gap:40px">
+    <div style="display:flex;align-items:flex-start;justify-content:center;gap:20px;padding-top:10px">
+      <div><img class="ph" src="img/gr_create.webp" alt="" style="--w:240px"><div class="cap">Create hub · 4 modes</div></div>
+      <div style="margin-top:50px"><img class="ph" src="img/gr_prompt.webp" alt="" style="--w:240px"><div class="cap">Prompt · one sentence</div></div>
+      <div style="margin-top:20px"><img class="ph" src="img/gr_guided.webp" alt="" style="--w:228px"><div class="cap">Guided · 8 steps</div></div>
+    </div>
+    <div>
+      <div class="kicker"><span class="num">D2</span>Decision · Creation</div>
+      <h2 style="font-size:48px">One studio, <em>four levels</em> of control</h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>Rami wants speed; Inès wants control. Instead of one complex editor, the Create tab offers <b>4 modes ranked by effort</b>: Prompt (fastest), Guided Builder (full control), Remix and Duplicate a template.</div></div>
+        <div class="r"><i>2</i><div>Each mode shows its <b>cost in Cores</b> and the <b>cooldown counter (3/5)</b> on the card. AI spending is never a surprise.</div></div>
+        <div class="r"><i>3</i><div>The Guided Builder has <b>8 short steps</b> with a progress bar, a "Skip" on every step, and sensible defaults already filled in.</div></div>
+        <div class="r"><i>4</i><div><b>Drafts sit right under the modes</b> with their % complete, so nothing is ever lost.</div></div>
+      </div>
+      <div class="kpi"><div class="v"><span class="phd">68s</span></div><div class="l">median time from prompt to first playtest<br><span style="opacity:.7">metric to track</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>GLITCHRIFT · AZIZ KHEDIM</span><span>06</span></div>
+</section>
+
+<!-- ═════ 7 · D3 REMIX ═════ -->
+<section class="slide" id="s7">
+  <div class="fx"></div><div class="scan"></div>
+  <div class="brand"><img src="img/gr-logo.webp" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s12">Impact</a></div>
+  <div class="in" style="padding-top:84px;display:grid;grid-template-columns:520px 1fr;gap:40px">
+    <div>
+      <div class="kicker" style="color:var(--pu2)"><span class="num" style="background:var(--pu2)">D3</span>Decision · Remix</div>
+      <h2 style="font-size:48px">Growth <em style="color:var(--pu2)">without blank pages</em></h2>
+      <div class="why">
+        <div class="r"><i style="background:rgba(139,92,246,.15);color:var(--pu2)">1</i><div>Most people are better at <b>changing</b> something than inventing it. Remix lets them start from a game that already works and change one thing.</div></div>
+        <div class="r"><i style="background:rgba(139,92,246,.15);color:var(--pu2)">2</i><div>The setup is <b>toggles, not prompts</b>: theme, difficulty, and exactly what to regenerate (characters, backgrounds, sound, rules). Low effort, clear result.</div></div>
+        <div class="r"><i style="background:rgba(139,92,246,.15);color:var(--pu2)">3</i><div><b>A 30% royalty</b> to the original creator is shown three times before publishing. Creators feel safe being remixed, and remixers know the rules.</div></div>
+        <div class="r"><i style="background:rgba(139,92,246,.15);color:var(--pu2)">4</i><div>Generation shows <b>real steps</b> ("Generating new characters… Done") and says you can leave: waiting feels like progress, not a spinner.</div></div>
+      </div>
+      <div class="kpi"><div class="v"><span class="phd">1 in 3</span></div><div class="l">published games that start as a remix<br><span style="opacity:.7">metric to track</span></div></div>
+    </div>
+    <div style="display:flex;align-items:flex-start;justify-content:center;gap:22px;padding-top:10px">
+      <div style="margin-top:40px"><img class="ph" src="img/gr_template.webp" alt="" style="--w:230px"><div class="cap">① Pick a template</div></div>
+      <div><img class="ph" src="img/gr_remix.webp" alt="" style="--w:250px"><div class="cap">② Toggle what changes · royalty shown</div></div>
+      <div style="margin-top:60px"><img class="ph" src="img/gr_generating.webp" alt="" style="--w:230px"><div class="cap">③ Transparent progress</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>GLITCHRIFT · AZIZ KHEDIM</span><span>07</span></div>
+</section>
+
+<!-- ═════ 8 · D4 FEED & LIVE ═════ -->
+<section class="slide" id="s8">
+  <div class="fx"></div><div class="scan"></div>
+  <div class="brand"><img src="img/gr-logo.webp" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s12">Impact</a></div>
+  <div class="in" style="padding-top:84px;display:grid;grid-template-columns:1fr 500px;gap:40px">
+    <div style="display:flex;align-items:flex-start;justify-content:center;gap:20px;padding-top:10px">
+      <div><img class="ph" src="img/gr_feed.webp" alt="" style="--w:250px"><div class="cap">For You · Play is the hero</div></div>
+      <div style="margin-top:50px"><img class="ph" src="img/gr_live.webp" alt="" style="--w:240px"><div class="cap">Live · gift goal on stream</div></div>
+      <div style="margin-top:20px"><img class="ph" src="img/gr_gift.webp" alt="" style="--w:230px"><div class="cap">Gift picker over the game</div></div>
+    </div>
+    <div>
+      <div class="kicker"><span class="num">D4</span>Decision · Feed &amp; Live</div>
+      <h2 style="font-size:48px">A feed you <em>play</em>, not watch</h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>The familiar vertical feed, with one big change: the main button is <b>Play Now</b>. One tap and you're inside the game: no download, no lobby, about 2 minutes a game.</div></div>
+        <div class="r"><i>2</i><div><b>Remix</b> and <b>Challenge</b> sit right next to Play. Every game you see is an invitation to make your own version or beat a friend.</div></div>
+        <div class="r"><i>3</i><div>Tags show <b>genre, difficulty and length</b> before you play, so people choose fast.</div></div>
+        <div class="r"><i>4</i><div>In Live, a <b>gift goal</b> gives the room a shared target, and "Join Live" lets viewers play with the streamer, which is exactly what Théo asked for.</div></div>
+      </div>
+      <div class="kpi"><div class="v"><span class="phd">6.5</span></div><div class="l">games played per session<br><span style="opacity:.7">metric to track</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>GLITCHRIFT · AZIZ KHEDIM</span><span>08</span></div>
+</section>
+
+<!-- ═════ 9 · D5 SOCIAL ═════ -->
+<section class="slide" id="s9">
+  <div class="fx"></div><div class="scan"></div>
+  <div class="brand"><img src="img/gr-logo.webp" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s12">Impact</a></div>
+  <div class="in" style="padding-top:84px;display:grid;grid-template-columns:500px 1fr;gap:40px">
+    <div>
+      <div class="kicker" style="color:var(--li)"><span class="num" style="background:var(--li)">D5</span>Decision · Social</div>
+      <h2 style="font-size:48px">Creation acquires. <em style="color:var(--li)">Social retains.</em></h2>
+      <div class="why">
+        <div class="r"><i style="background:rgba(124,255,63,.12);color:var(--li)">1</i><div>The social home is <b>"Your Circle"</b>: what friends played, made or won. Every card ends with an action (<b>Play, Challenge, Join Live, Join Room</b>), never just a like.</div></div>
+        <div class="r"><i style="background:rgba(124,255,63,.12);color:var(--li)">2</i><div><b>Challenges</b> take 2 steps: pick a game, then configure type, rounds, time and an optional <b>Spark stake</b>. The prize is shown before you start.</div></div>
+        <div class="r"><i style="background:rgba(124,255,63,.12);color:var(--li)">3</i><div><b>Rooms</b> keep small groups together. A shared game becomes a playable card in the chat.</div></div>
+      </div>
+      <div class="trade"><b>Trade-off:</b> stakes can feel like gambling. They use Sparks only (earned in-app, never Vaults), are capped at 50, and "Free" is always the default.</div>
+      <div class="kpi"><div class="v"><span class="phd">+30%</span></div><div class="l">Day-30 retention for users with 3+ friends<br><span style="opacity:.7">metric to track</span></div></div>
+    </div>
+    <div style="display:flex;align-items:flex-start;justify-content:center;gap:20px;padding-top:10px">
+      <div><img class="ph" src="img/gr_social.webp" alt="" style="--w:250px"><div class="cap">Your Circle · every card has an action</div></div>
+      <div style="margin-top:50px"><img class="ph" src="img/gr_challenge.webp" alt="" style="--w:236px"><div class="cap">Challenge with a stake</div></div>
+      <div style="margin-top:20px"><img class="ph" src="img/gr_room.webp" alt="" style="--w:230px"><div class="cap">Rooms · playable shares</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>GLITCHRIFT · AZIZ KHEDIM</span><span>09</span></div>
+</section>
+
+<!-- ═════ 10 · D6 PROGRESSION ═════ -->
+<section class="slide" id="s10">
+  <div class="fx"></div><div class="scan"></div>
+  <div class="brand"><img src="img/gr-logo.webp" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s12">Impact</a></div>
+  <div class="in" style="padding-top:84px;display:grid;grid-template-columns:1fr 500px;gap:40px">
+    <div style="display:flex;align-items:flex-start;justify-content:center;gap:20px;padding-top:10px">
+      <div style="margin-top:30px"><img class="ph" src="img/gr_quests.webp" alt="" style="--w:236px"><div class="cap">Streak + one-session quests</div></div>
+      <div><img class="ph" src="img/gr_profile.webp" alt="" style="--w:250px"><div class="cap">Profile · level names its reward</div></div>
+      <div style="margin-top:50px"><img class="ph" src="img/gr_leader.webp" alt="" style="--w:236px"><div class="cap">"340 plays to reach #23"</div></div>
+    </div>
+    <div>
+      <div class="kicker" style="color:var(--or)"><span class="num" style="background:var(--or)">D6</span>Decision · Progression</div>
+      <h2 style="font-size:48px">Built around the <em style="color:var(--or)">next unlock</em>, not the number</h2>
+      <div class="why">
+        <div class="r"><i style="background:rgba(255,92,225,.14);color:var(--or)">1</i><div>A <b>7-day streak</b> with a 1.5× XP bonus is worth protecting. "Play 3 games to keep it alive" tells you exactly how.</div></div>
+        <div class="r"><i style="background:rgba(255,92,225,.14);color:var(--or)">2</i><div>Quests are sized to <b>one session</b>, and the claimable one is highlighted. Quests also push the loop: remix a game, challenge a friend.</div></div>
+        <div class="r"><i style="background:rgba(255,92,225,.14);color:var(--or)">3</i><div>A level never stands alone: <b>"Level 48 · 350 XP to Elite · unlocks Elite frame + title"</b>. Leaderboards show the gap to the next rank, not just your position.</div></div>
+      </div>
+      <div class="kpi"><div class="v"><span class="phd">+25%</span></div><div class="l">users who return 5+ days a week<br><span style="opacity:.7">metric to track</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>GLITCHRIFT · AZIZ KHEDIM</span><span>10</span></div>
+</section>
+
+<!-- ═════ 11 · D7 ECONOMY ═════ -->
+<section class="slide" id="s11">
+  <div class="fx"></div><div class="scan"></div>
+  <div class="brand"><img src="img/gr-logo.webp" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s12">Impact</a></div>
+  <div class="in" style="padding-top:84px;display:grid;grid-template-columns:1fr 560px;gap:40px">
+    <div>
+      <div class="kicker" style="color:var(--mg)"><span class="num" style="background:var(--mg)">D7</span>Decision · Economy</div>
+      <h2 style="font-size:48px">Three currencies, <em style="color:var(--mg)">one job each</em></h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px">
+        <div class="cc cy"><div class="ci" style="padding:16px 18px"><div style="font:800 22px 'Oxanium';color:var(--cy)">Sparks</div><div class="small" style="font-size:14px;margin-top:4px">Earned constantly, spent constantly: quests, stakes, small items.</div></div></div>
+        <div class="cc or"><div class="ci" style="padding:16px 18px"><div style="font:800 22px 'Oxanium';color:var(--or)">Cores</div><div class="small" style="font-size:14px;margin-top:4px">Premium: AI generation, gifts and cosmetics.</div></div></div>
+        <div class="cc pu"><div class="ci" style="padding:16px 18px"><div style="font:800 22px 'Oxanium';color:var(--pu2)">Vaults</div><div class="small" style="font-size:14px;margin-top:4px">Creator earnings. <b style="color:#fff">Never purchasable</b>, so they can't be faked.</div></div></div>
+      </div>
+      <div class="why" style="margin-top:20px">
+        <div class="r"><i style="background:rgba(255,92,225,.14);color:var(--mg)">1</i><div>The shop is <b>a ladder, not a wall</b>: bundles from $1.99 to $49.99, each with bonus Cores, plus a time-limited deal on top.</div></div>
+        <div class="r"><i style="background:rgba(255,92,225,.14);color:var(--mg)">2</i><div><b>Premium ($7.99/mo) removes limits</b> (no cooldowns, HD generation, PRO identity) but <b>never buys a gameplay advantage</b>.</div></div>
+        <div class="r"><i style="background:rgba(255,92,225,.14);color:var(--mg)">3</i><div>The <b>Creator Hub</b> turns plays into money people can read: Vault balance in USD, next payout date, top-earning games. It also says clearly that earnings aren't guaranteed.</div></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:flex-start;justify-content:center;gap:22px;padding-top:10px">
+      <div><img class="ph" src="img/gr_shop.webp" alt="" style="--w:250px"><div class="cap">Shop · a price ladder</div></div>
+      <div style="margin-top:60px"><img class="ph" src="img/gr_hub.webp" alt="" style="--w:250px"><div class="cap">Creator Hub · Vaults → payout</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>GLITCHRIFT · AZIZ KHEDIM</span><span>11</span></div>
+</section>
+
+<!-- ═════ 12 · IMPACT ═════ -->
+<section class="slide" id="s12">
+  <div class="fx"></div><div class="grid"></div><div class="scan"></div>
+  <div class="brand"><img src="img/gr-logo.webp" alt="">CASE STUDY</div>
+  <div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a href="#s5">Decisions</a><a class="on" href="#s12">Impact</a></div>
+  <div class="in" style="padding-top:84px;display:grid;grid-template-columns:1fr 470px;gap:50px">
+    <div>
+      <div class="kicker"><span class="num">05</span>Impact &amp; learnings</div>
+      <h2>Play what <em>doesn't exist yet</em></h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px">
+        <div class="cc cy"><div class="ci" style="text-align:center;padding:18px"><div style="font:800 42px 'Oxanium';color:var(--cy)"><span class="phd">42%</span></div><div class="small">guest → account</div></div></div>
+        <div class="cc cy"><div class="ci" style="text-align:center;padding:18px"><div style="font:800 42px 'Oxanium';color:var(--cy)"><span class="phd">68s</span></div><div class="small">prompt → first playtest</div></div></div>
+        <div class="cc pu"><div class="ci" style="text-align:center;padding:18px"><div style="font:800 42px 'Oxanium';color:var(--pu2)"><span class="phd">1 in 3</span></div><div class="small">games start as remixes</div></div></div>
+        <div class="cc mg"><div class="ci" style="text-align:center;padding:18px"><div style="font:800 42px 'Oxanium';color:var(--mg)"><span class="phd">6.5</span></div><div class="small">games per session</div></div></div>
+        <div class="cc li"><div class="ci" style="text-align:center;padding:18px"><div style="font:800 42px 'Oxanium';color:var(--li)"><span class="phd">+30%</span></div><div class="small">D30 retention with friends</div></div></div>
+        <div class="cc or"><div class="ci" style="text-align:center;padding:18px"><div style="font:800 42px 'Oxanium';color:var(--or)"><span class="phd">+25%</span></div><div class="small">5+ days a week</div></div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">
+        <div class="cc"><div class="ci"><div style="font:800 13px 'Oxanium';letter-spacing:.14em;color:var(--cy)">WHAT I LEARNED</div><ul class="small" style="margin-top:8px;padding-left:18px;font-size:15px;line-height:1.6"><li>With AI, the UX challenge moves from "how to build" to "how much it costs and how long it takes": show both.</li><li>Remix is the bridge between players and creators.</li><li>An economy must say what money can't buy.</li></ul></div></div>
+        <div class="cc"><div class="ci"><div style="font:800 13px 'Oxanium';letter-spacing:.14em;color:var(--or)">NEXT STEPS</div><ul class="small" style="margin-top:8px;padding-left:18px;font-size:15px;line-height:1.6"><li>Usability tests of prompt vs guided creation.</li><li>Moderation flows for AI-generated content.</li><li>A/B test the guest credit amount (3 vs 5).</li></ul></div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px">
+      <img src="img/gr-logo.webp" alt="" style="width:300px;filter:drop-shadow(0 0 40px rgba(0,229,255,.35))">
+      <div style="display:flex;gap:28px;font-family:'Oxanium'"><div style="text-align:center"><div style="font:800 40px 'Oxanium';color:var(--cy)">156</div><div class="small">screens</div></div><div style="text-align:center"><div style="font:800 40px 'Oxanium';color:var(--cy)">93</div><div class="small">components</div></div><div style="text-align:center"><div style="font:800 40px 'Oxanium';color:var(--cy)">1</div><div class="small">design system</div></div></div>
+      <a href="https://www.figma.com/design/7DeUTFx3a2HfS9WOueFGD4/GlitchRift?node-id=0-1" style="display:inline-flex;align-items:center;gap:10px;background:var(--cy);color:#02060c;font:800 18px 'Oxanium';padding:15px 28px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);box-shadow:0 0 40px rgba(0,229,255,.4)">DISCOVER ALL SCREENS ↗</a>
+    </div>
+  </div>
+  <div class="foot"><span>GLITCHRIFT · AZIZ KHEDIM</span><span>12</span></div>
+</section>
+
+<script>(function(){function f(){if(matchMedia("print").matches)return;var z=Math.min(1,(window.innerWidth-8)/1648);document.body.style.zoom=z;}addEventListener("resize",f);f();document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target="_blank";a.rel="noopener";});})();</script>
+</body>
+</html>

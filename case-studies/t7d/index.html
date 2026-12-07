@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T7D — UX Case Study · Aziz Khedim</title>
+<style>
+@font-face{font-family:'Lilita';src:url(../fonts/lilita-one-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Baloo';src:url(../fonts/baloo-paaji-2-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Baloo';src:url(../fonts/baloo-paaji-2-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Baloo';src:url(../fonts/baloo-paaji-2-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Baloo';src:url(../fonts/baloo-paaji-2-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Baloo';src:url(../fonts/baloo-paaji-2-latin-800-normal.woff2) format('woff2');font-weight:800}
+:root{--bg:#010734;--bg2:#0F1443;--card:#121450;--card2:#1b1f63;--line:#2c3285;--rd:#F24259;--cy:#40E7F5;--pu:#8b3fd9;--pu2:#b58cff;--go:#FFDF75;--gr:#84EF7B;--tx:#ffffff;--tx2:#c5c9e5;--mu:#9ca2cf}
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:1600px 900px;margin:0}
+html,body{background:#00031a}
+body{font-family:'Baloo',sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+.slide{width:1600px;height:900px;position:relative;overflow:hidden;background:radial-gradient(1100px 700px at 85% -10%,#1a1a6e 0%,transparent 60%),radial-gradient(900px 600px at 0% 110%,#2a0f5a 0%,transparent 60%),var(--bg);page-break-after:always;break-after:page;margin:0 auto}
+@media screen{body{padding:24px 0}.slide{margin:0 auto 24px;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.55) 50%,transparent 51%),radial-gradient(1px 1px at 34% 72%,rgba(255,255,255,.4) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 28%,rgba(255,255,255,.5) 50%,transparent 51%),radial-gradient(1px 1px at 76% 84%,rgba(255,255,255,.45) 50%,transparent 51%),radial-gradient(1px 1px at 91% 46%,rgba(255,255,255,.5) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 22% 92%,rgba(255,255,255,.35) 50%,transparent 51%),radial-gradient(1px 1px at 48% 8%,rgba(255,255,255,.4) 50%,transparent 51%),radial-gradient(1px 1px at 67% 61%,rgba(255,255,255,.3) 50%,transparent 51%)}
+.in{position:relative;z-index:1;height:100%;padding:70px 72px 64px}
+.top{position:absolute;top:22px;left:44px;right:44px;z-index:5;display:flex;justify-content:space-between;align-items:center}
+.top img{height:26px}
+.nav{display:flex;gap:6px}
+.nav a{font:600 13px 'Baloo';color:var(--mu);padding:4px 14px;border-radius:999px;background:rgba(18,20,80,.8);border:1px solid var(--line)}
+.nav a.on{background:var(--cy);color:#04103a;border-color:var(--cy)}
+.foot{position:absolute;bottom:20px;left:44px;right:44px;z-index:5;display:flex;justify-content:space-between;font:600 12px 'Baloo';color:rgba(197,201,229,.45);letter-spacing:.1em}
+.kick{display:inline-flex;align-items:center;gap:10px;font:700 14px 'Baloo';letter-spacing:.16em;text-transform:uppercase;color:var(--cy)}
+.kick .n{font-family:'Lilita';letter-spacing:.04em;background:var(--rd);color:#fff;border-radius:10px;padding:2px 11px 0}
+h1,h2{font-family:'Lilita';font-weight:400;line-height:1.02;letter-spacing:.005em;text-transform:uppercase}
+h2{font-size:50px;margin:12px 0 12px}
+h2 em,h1 em{font-style:normal;color:var(--cy)}
+h2 .r{color:var(--rd)}
+.lead{font-size:20px;line-height:1.55;color:var(--tx2)}
+.small{font-size:15.5px;line-height:1.5;color:var(--tx2)}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:20px 22px}
+.card.pu{background:linear-gradient(160deg,#3a1777,#1b1f63);border-color:#6a3fc0}
+.card.cy{border-color:rgba(64,231,245,.6)}
+.card.rd{border-color:rgba(242,66,89,.65)}
+.ph{display:block;width:var(--w,230px);height:auto;flex-shrink:0}
+@media screen{.ph{filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}}
+.cap{font:600 14px 'Baloo';color:var(--mu);text-align:center;margin-top:10px}
+.tag{display:inline-block;font:400 13px 'Lilita';letter-spacing:.06em;padding:5px 12px 3px;border-radius:999px;margin-bottom:10px}
+.tag.v{background:var(--card2);color:var(--tx2);border:1px solid var(--line)}.tag.a{background:var(--rd);color:#fff}
+.why{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+.why .r{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;font-size:17px;line-height:1.45;color:var(--tx2)}
+.why .r i{font:400 16px/34px 'Lilita';font-style:normal;width:32px;height:32px;text-align:center;border-radius:10px;background:rgba(64,231,245,.14);color:var(--cy)}
+.why .r b{color:#fff;font-weight:700}
+.trade{margin-top:14px;padding:12px 18px;background:rgba(18,20,80,.9);border:1px solid var(--line);border-left:3px solid var(--rd);border-radius:0 14px 14px 0;font-size:15px;line-height:1.45;color:var(--tx2)}
+.trade b{color:var(--rd)}
+.kpi{display:inline-flex;align-items:center;gap:14px;margin-top:14px;padding:10px 20px;border-radius:16px;background:rgba(18,20,80,.9);border:1px solid rgba(64,231,245,.5)}
+.kpi .v{font:400 32px 'Lilita';color:var(--cy);line-height:1}
+.kpi .l{font-size:14px;color:var(--tx2);line-height:1.3}
+.pill{display:inline-flex;font:600 13px 'Baloo';padding:5px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--tx2)}
+.row{display:flex;align-items:flex-start;justify-content:center;gap:20px}
+.chip{display:inline-flex;align-items:center;font:400 18px 'Lilita';letter-spacing:.03em;padding:9px 16px 7px;border-radius:14px;border:1.5px solid currentColor;background:rgba(18,20,80,.8)}
+.arw{font:400 22px 'Lilita';color:var(--mu);align-self:center}
+</style>
+</head>
+<body>
+
+<!-- 1 · COVER -->
+<section class="slide" id="s1">
+  <div class="stars"></div>
+  <div class="in" style="display:grid;grid-template-columns:640px 1fr;gap:10px;align-items:center;padding-top:40px">
+    <div>
+      <img src="img/t7d-logo.png" alt="T7D" style="height:110px">
+      <div style="font:400 22px 'Lilita';letter-spacing:.18em;color:var(--cy);margin-top:18px">PLAY. WIN. EARN.</div>
+      <p class="lead" style="margin-top:14px;max-width:580px">Designing a gaming app where short gameplay clips lead straight into play, seasons give players a reason to come back, and friends turn every game into a rivalry.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;max-width:580px">
+        <div class="card" style="padding:12px 18px"><div style="font:700 11px 'Baloo';letter-spacing:.16em;color:var(--mu)">MY ROLE</div><div style="font:700 18px 'Baloo'">UX/UI Designer</div></div>
+        <div class="card" style="padding:12px 18px"><div style="font:700 11px 'Baloo';letter-spacing:.16em;color:var(--mu)">PLATFORM</div><div style="font:700 18px 'Baloo'">iOS &amp; Android</div></div>
+        <div class="card" style="padding:12px 18px"><div style="font:700 11px 'Baloo';letter-spacing:.16em;color:var(--mu)">SCOPE</div><div style="font:700 18px 'Baloo'">160+ screens · 13 flows</div></div>
+        <div class="card" style="padding:12px 18px"><div style="font:700 11px 'Baloo';letter-spacing:.16em;color:var(--mu)">TIMELINE · TOOLS</div><div style="font:700 18px 'Baloo'">4 months · Figma</div></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:20px">
+        <a class="pill" href="#s2">01 Problem</a><a class="pill" href="#s3">02 Players</a><a class="pill" href="#s4">03 Strategy</a><a class="pill" href="#s5">04 Decisions</a><a class="pill" href="#s12">05 Impact</a>
+      </div>
+    </div>
+    <div style="position:relative;height:790px">
+      <img class="ph" src="img/home.webp" alt="" style="--w:260px;position:absolute;left:30px;top:120px;transform:rotate(-6deg)">
+      <img class="ph" src="img/feed2.webp" alt="" style="--w:290px;position:absolute;left:265px;top:40px;z-index:2">
+      <img class="ph" src="img/season.webp" alt="" style="--w:260px;position:absolute;left:530px;top:120px;transform:rotate(6deg)">
+    </div>
+  </div>
+  <div class="foot"><span>AZIZ KHEDIM · UX/UI DESIGNER</span><span></span></div>
+</section>
+
+<!-- 2 · PROBLEM -->
+<section class="slide" id="s2">
+  <div class="stars"></div>
+  <div class="top"><img src="img/t7d-logo.png" alt=""><div class="nav"><a class="on">Problem</a><a>Players</a><a>Strategy</a><a>Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="padding-top:90px;display:flex;flex-direction:column;justify-content:center">
+    <div class="kick"><span class="n">01</span>The opportunity</div>
+    <h2>Mobile players <em>juggle too many apps</em> <span class="r">to play one game</span></h2>
+    <p class="lead" style="max-width:1100px">They discover games in video apps, download them from a store, chat somewhere else and lose their progress every time they switch. Nothing connects watching, playing, competing and earning.</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px">
+      <div class="card"><div style="font:400 24px 'Lilita';color:var(--cy)">WATCH</div><div class="small" style="margin-top:6px">Clips make you want a game, but there's no "play" button at the end of a video.</div></div>
+      <div class="card"><div style="font:400 24px 'Lilita';color:var(--pu2)">DOWNLOAD</div><div class="small" style="margin-top:6px">Every new game is a store page, an install and a sign-up before the first tap.</div></div>
+      <div class="card"><div style="font:400 24px 'Lilita';color:var(--rd)">PLAY ALONE</div><div class="small" style="margin-top:6px">Friends are in another app. Beating them means sending a screenshot.</div></div>
+      <div class="card"><div style="font:400 24px 'Lilita';color:var(--go)">START OVER</div><div class="small" style="margin-top:6px">Levels, rewards and items stay inside each game. Nothing follows you.</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+      <div class="card"><div style="font:700 12px 'Baloo';letter-spacing:.16em;color:var(--mu)">PROBLEM STATEMENT</div><div style="font-size:19px;line-height:1.45;margin-top:6px">Casual players need one place where finding a game, playing it, beating friends and getting rewarded happens <b style="color:var(--cy)">in a single loop</b>, without installs or switching apps.</div></div>
+      <div class="card cy" style="background:linear-gradient(160deg,rgba(64,231,245,.18),rgba(18,20,80,.9))"><div style="font:700 12px 'Baloo';letter-spacing:.16em;color:var(--cy)">HOW MIGHT WE…</div><div style="font-size:21px;line-height:1.4;margin-top:6px;font-weight:600">…make the jump from "that looks fun" to "I'm playing it" a single tap, and give every game played a reason to come back tomorrow?</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>T7D · AZIZ KHEDIM</span><span>02</span></div>
+</section>
+
+<!-- 3 · PLAYERS -->
+<section class="slide" id="s3">
+  <div class="stars"></div>
+  <div class="top"><img src="img/t7d-logo.png" alt=""><div class="nav"><a>Problem</a><a class="on">Players</a><a>Strategy</a><a>Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="padding-top:90px;display:flex;flex-direction:column;justify-content:center">
+    <div class="kick"><span class="n">02</span>Who I designed for</div>
+    <h2>Three players, <em>one app</em></h2>
+    <p class="lead" style="max-width:1050px">Proto-personas that guided the product. Each one pulls the app in a different direction, so every flow had to serve at least two of them.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px">
+      <div class="card cy">
+        <div style="display:flex;align-items:center;gap:14px"><div style="width:56px;height:56px;border-radius:16px;background:var(--cy);color:#04103a;font:400 24px/58px 'Lilita';text-align:center">A</div><div><div style="font:700 22px 'Baloo';line-height:1.1">Adam, 21</div><div style="font:400 14px 'Lilita';letter-spacing:.1em;color:var(--cy)">THE SNACKER</div></div></div>
+        <p class="small" style="margin-top:14px;font-style:italic;color:#fff">"I've got five minutes on the bus. Show me something fun and let me play it now."</p>
+        <p class="small" style="margin-top:10px"><b style="color:var(--cy)">Wants</b> instant play, no installs, variety<br><b style="color:var(--cy)">Hates</b> sign-up walls, loading, long tutorials</p>
+        <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><span class="pill">Feed</span><span class="pill">Guest mode</span></div>
+      </div>
+      <div class="card rd">
+        <div style="display:flex;align-items:center;gap:14px"><div style="width:56px;height:56px;border-radius:16px;background:var(--rd);color:#fff;font:400 24px/58px 'Lilita';text-align:center">S</div><div><div style="font:700 22px 'Baloo';line-height:1.1">Sara, 24</div><div style="font:400 14px 'Lilita';letter-spacing:.1em;color:var(--rd)">THE RIVAL</div></div></div>
+        <p class="small" style="margin-top:14px;font-style:italic;color:#fff">"Winning is fine. Beating my friends is what I actually care about."</p>
+        <p class="small" style="margin-top:10px"><b style="color:var(--rd)">Wants</b> rooms, 1v1s, leaderboards, bragging rights<br><b style="color:var(--rd)">Hates</b> playing at the same time as everyone</p>
+        <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><span class="pill">Rooms</span><span class="pill">Challenge Arena</span></div>
+      </div>
+      <div class="card pu">
+        <div style="display:flex;align-items:center;gap:14px"><div style="width:56px;height:56px;border-radius:16px;background:var(--go);color:#3a1a00;font:400 24px/58px 'Lilita';text-align:center">Y</div><div><div style="font:700 22px 'Baloo';line-height:1.1">Yanis, 28</div><div style="font:400 14px 'Lilita';letter-spacing:.1em;color:var(--go)">THE COLLECTOR</div></div></div>
+        <p class="small" style="margin-top:14px;font-style:italic;color:#fff">"If I grind a season, I want something to show for it: a frame, a title, a reward."</p>
+        <p class="small" style="margin-top:10px"><b style="color:var(--go)">Wants</b> seasons, cosmetics, a visible profile<br><b style="color:var(--go)">Hates</b> unclear prices and hidden costs</p>
+        <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><span class="pill">Season pass</span><span class="pill">Store &amp; Wallet</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>T7D · AZIZ KHEDIM</span><span>03</span></div>
+</section>
+
+<!-- 4 · STRATEGY -->
+<section class="slide" id="s4">
+  <div class="stars"></div>
+  <div class="top"><img src="img/t7d-logo.png" alt=""><div class="nav"><a>Problem</a><a>Players</a><a class="on">Strategy</a><a>Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 330px;gap:50px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">03</span>Strategy</div>
+      <h2>Play sits <em>in the middle</em> of everything</h2>
+      <p class="lead" style="max-width:880px">I organised the app around one loop and built the navigation from it. Games sit in the center of the bottom bar, and every other tab leads back to playing.</p>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px">
+        <span class="chip" style="color:var(--cy)">WATCH</span><span class="arw">→</span><span class="chip" style="color:var(--rd)">PLAY</span><span class="arw">→</span><span class="chip" style="color:var(--pu2)">COMPETE</span><span class="arw">→</span><span class="chip" style="color:var(--go)">EARN</span><span class="arw">→</span><span class="chip" style="color:var(--gr)">SHOW OFF</span><span class="arw">↺</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px">
+        <div class="card" style="padding:16px 18px"><div style="font:400 26px 'Lilita';color:var(--rd)">01</div><b style="font-size:17px">Play is one tap away</b><div class="small" style="font-size:14px;margin-top:4px">A center Games button on every screen.</div></div>
+        <div class="card" style="padding:16px 18px"><div style="font:400 26px 'Lilita';color:var(--rd)">02</div><b style="font-size:17px">Play before sign-up</b><div class="small" style="font-size:14px;margin-top:4px">Guests can play before making an account.</div></div>
+        <div class="card" style="padding:16px 18px"><div style="font:400 26px 'Lilita';color:var(--rd)">03</div><b style="font-size:17px">One top bar</b><div class="small" style="font-size:14px;margin-top:4px">Level, premium crown and alerts, always in the same place.</div></div>
+        <div class="card" style="padding:16px 18px"><div style="font:400 26px 'Lilita';color:var(--rd)">04</div><b style="font-size:17px">Prices up front</b><div class="small" style="font-size:14px;margin-top:4px">GD and SD balances shown wherever you can spend them.</div></div>
+      </div>
+      <div class="card" style="margin-top:12px;display:flex;align-items:center;gap:18px;padding:14px 20px">
+        <div style="font:700 12px 'Baloo';letter-spacing:.16em;color:var(--mu);white-space:nowrap">BOTTOM BAR</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill">Events</span><span class="pill">Social</span><span class="pill" style="background:var(--rd);color:#fff;border-color:var(--rd)">● Games</span><span class="pill">Store</span><span class="pill">Wallet</span><span class="small" style="font-size:14px;margin-left:6px">+ Profile from your avatar</span></div>
+      </div>
+    </div>
+    <div><img class="ph" src="img/profile.webp" alt="" style="--w:300px"><div class="cap">Profile · balances, invites and level in one place</div></div>
+  </div>
+  <div class="foot"><span>T7D · AZIZ KHEDIM</span><span>04</span></div>
+</section>
+
+<!-- 5 · D1 FIRST MINUTES -->
+<section class="slide" id="s5">
+  <div class="stars"></div>
+  <div class="top"><img src="img/t7d-logo.png" alt=""><div class="nav"><a>Problem</a><a>Players</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:600px 1fr;gap:50px;align-items:center;padding-top:80px">
+    <div class="row" style="gap:22px">
+      <div style="margin-top:50px"><img class="ph" src="img/splash.webp" alt="" style="--w:250px"><div class="cap">① 3-second branded splash</div></div>
+      <div><img class="ph" src="img/reminder.webp" alt="" style="--w:270px"><div class="cap">② The gentle sign-up nudge</div></div>
+    </div>
+    <div>
+      <div class="kick"><span class="n">D1</span>Decision · First minutes</div>
+      <h2>Play first, <em>sign up later</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>The splash lasts <b>about 3 seconds</b>: the 7 pulses, T and D slide in, and "Play. Win. Earn." fades in and out. Long enough to feel the brand, short enough not to annoy.</div></div>
+        <div class="r"><i>2</i><div><b>Guests can play right away.</b> Adam gets up to 3 games before any account is needed.</div></div>
+        <div class="r"><i>3</i><div>The sign-up nudge only appears at <b>meaningful moments</b>: opening Wallet, Store, Profile or Social, after 3 games, or after 2–3 minutes of exploring.</div></div>
+        <div class="r"><i>4</i><div>It says <b>what you're missing</b>, not "create an account": Store, Social, Wallet, Profile, and "It's quick and free!"</div></div>
+      </div>
+      <div class="trade"><b>Trade-off:</b> letting guests in costs some early sign-ups. Capping play at 3 games keeps the value visible while still giving a clear reason to register.</div>
+      <div class="kpi"><div class="v">38%</div><div class="l">guests who create an account<br>metric to track</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>T7D · AZIZ KHEDIM</span><span>05</span></div>
+</section>
+
+<!-- 6 · D2 FEED -->
+<section class="slide" id="s6">
+  <div class="stars"></div>
+  <div class="top"><img src="img/t7d-logo.png" alt=""><div class="nav"><a>Problem</a><a>Players</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 820px;gap:40px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">D2</span>Decision · The feed</div>
+      <h2>A feed you <span class="r">play</span>, <em>not just watch</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>The home of the app is a <b>vertical feed of short gameplay clips</b>. You can like, comment, share, save and filter, all in a gesture people already know.</div></div>
+        <div class="r"><i>2</i><div>I explored <b>four versions</b>. The simplest one <b>merges Play into the bottom bar</b>, so the biggest button on screen always launches the game you're watching, with less clutter.</div></div>
+        <div class="r"><i>3</i><div>The expanded version lets players <b>share games they've created</b>, turning the feed into a space for creators too.</div></div>
+        <div class="r"><i>4</i><div>A <b>Feed / Home toggle</b> at the top keeps a classic, browsable home for people who prefer to search and filter.</div></div>
+      </div>
+      <div class="kpi"><div class="v">+35%</div><div class="l">clip views that turn into a play<br>metric to track</div></div>
+    </div>
+    <div class="row" style="gap:16px">
+      <div style="margin-top:60px"><span class="tag v">V1 · PLAY ON CARD</span><img class="ph" src="img/feed.webp" alt="" style="--w:240px"></div>
+      <div><span class="tag a">V2 · PLAY IN THE BAR</span><img class="ph" src="img/feed2.webp" alt="" style="--w:260px"></div>
+      <div style="margin-top:60px"><span class="tag v">V3 · CREATORS</span><img class="ph" src="img/feed3.webp" alt="" style="--w:240px"></div>
+    </div>
+  </div>
+  <div class="foot"><span>T7D · AZIZ KHEDIM</span><span>06</span></div>
+</section>
+
+<!-- 7 · D3 SEASON -->
+<section class="slide" id="s7">
+  <div class="stars"></div>
+  <div class="top"><img src="img/t7d-logo.png" alt=""><div class="nav"><a>Problem</a><a>Players</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:900px 1fr;gap:36px;align-items:center;padding-top:80px">
+    <div class="row" style="gap:14px">
+      <div style="margin-top:40px"><img class="ph" src="img/seasoninfo.webp" alt="" style="--w:210px"><div class="cap">① What's at stake</div></div>
+      <div><img class="ph" src="img/season.webp" alt="" style="--w:210px"><div class="cap">② Progress at the top</div></div>
+      <div style="margin-top:40px"><img class="ph" src="img/lvlup.webp" alt="" style="--w:210px"><div class="cap">③ Level up</div></div>
+      <div style="margin-top:80px"><img class="ph" src="img/rewprem.webp" alt="" style="--w:210px"><div class="cap">④ Free vs Premium pass</div></div>
+    </div>
+    <div>
+      <div class="kick"><span class="n">D3</span>Decision · Seasons</div>
+      <h2>A season <em>you can see</em> <span class="r">filling up</span></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>The first visit opens a <b>season pop-up</b> with the end date, challenges and rewards. It's always one tap away again through Info.</div></div>
+        <div class="r"><i>2</i><div>Quests fill a <b>progress gauge at the top</b>. When it's full, the chest opens, and a <b>red dot</b> tells you rewards are waiting.</div></div>
+        <div class="r"><i>3</i><div>Leveling up shows a <b>celebration</b> that can take you straight to your rewards, or you can dismiss it and claim them later.</div></div>
+        <div class="r"><i>4</i><div><b>Everyone gets the free pass.</b> Premium is shown side by side with one unlock button, never hidden.</div></div>
+      </div>
+      <div class="kpi"><div class="v">+25%</div><div class="l">Day-30 retention<br>metric to track</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>T7D · AZIZ KHEDIM</span><span>07</span></div>
+</section>
+
+<!-- 8 · D4 DAILY -->
+<section class="slide" id="s8">
+  <div class="stars"></div>
+  <div class="top"><img src="img/t7d-logo.png" alt=""><div class="nav"><a>Problem</a><a>Players</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 560px;gap:50px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">D4</span>Decision · Daily habit &amp; themes</div>
+      <h2>A reason to open it <em>every day</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>Quests come in <b>four rhythms</b>: Daily, Weekly, Event and Special. Every card shows its reward (GD, tickets, XP) and a progress bar before you start.</div></div>
+        <div class="r"><i>2</i><div>A finished quest turns into a <b>glowing Claim button</b>; claimed ones fade out so the list always shows what's left to do.</div></div>
+        <div class="r"><i>3</i><div>The classic Home brings quests, the season banner, tournaments and recommended games together for players who like to browse.</div></div>
+        <div class="r"><i>4</i><div>Events are built so <b>AI can re-theme each season</b> (colors, fonts, cards), while the <b>top bar and bottom bar stay locked</b>. Fresh every season, never disorienting.</div></div>
+      </div>
+      <div class="trade"><b>Trade-off:</b> full theming freedom would make each season feel new but break navigation. Locking two bars is the line between "fresh" and "lost".</div>
+      <div class="kpi"><div class="v">4.2</div><div class="l">sessions per player per day<br>metric to track</div></div>
+    </div>
+    <div class="row" style="gap:20px">
+      <div><img class="ph" src="img/quests.webp" alt="" style="--w:250px"><div class="cap">Quests · four rhythms</div></div>
+      <div style="margin-top:60px"><img class="ph" src="img/home.webp" alt="" style="--w:250px"><div class="cap">Classic Home</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>T7D · AZIZ KHEDIM</span><span>08</span></div>
+</section>
+
+<!-- 9 · D5 ROOMS -->
+<section class="slide" id="s9">
+  <div class="stars"></div>
+  <div class="top"><img src="img/t7d-logo.png" alt=""><div class="nav"><a>Problem</a><a>Players</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:900px 1fr;gap:36px;align-items:center;padding-top:80px">
+    <div class="row" style="gap:14px">
+      <div><img class="ph" src="img/rooms.webp" alt="" style="--w:210px"><div class="cap">① Join or watch</div></div>
+      <div style="margin-top:50px"><img class="ph" src="img/roomstep.webp" alt="" style="--w:210px"><div class="cap">② Create in 3 steps</div></div>
+      <div style="margin-top:20px"><img class="ph" src="img/ingame.webp" alt="" style="--w:210px"><div class="cap">③ Live leaderboard in game</div></div>
+      <div style="margin-top:70px"><img class="ph" src="img/room.webp" alt="" style="--w:210px"><div class="cap">④ End of the party</div></div>
+    </div>
+    <div>
+      <div class="kick"><span class="n">D5</span>Decision · Rooms</div>
+      <h2>Game night, <em>built in</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>Each room card answers the questions people ask before joining: <b>which game, who's in (4/5), and when it closes</b>.</div></div>
+        <div class="r"><i>2</i><div>A full room isn't a dead end: the button turns into <b>Watch</b>, so Sara can still follow her friends.</div></div>
+        <div class="r"><i>3</i><div>Creating a room is a <b>3-step stepper</b> (game, details, confirm), with "Join with code" for private groups.</div></div>
+        <div class="r"><i>4</i><div>Every party ends on a <b>podium</b> with scores and titles, and one big <b>New Party</b> button to play again.</div></div>
+      </div>
+      <div class="kpi"><div class="v">3.1</div><div class="l">parties played per room<br>metric to track</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>T7D · AZIZ KHEDIM</span><span>09</span></div>
+</section>
+
+<!-- 10 · D6 ARENA -->
+<section class="slide" id="s10">
+  <div class="stars"></div>
+  <div class="top"><img src="img/t7d-logo.png" alt=""><div class="nav"><a>Problem</a><a>Players</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 580px;gap:50px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">D6</span>Decision · Challenge Arena</div>
+      <h2>1v1, <em>on your own time</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>Challenges are <b>async</b>: each player plays at their own pace before a deadline, and the highest score wins. Sara doesn't need her friend online.</div></div>
+        <div class="r"><i>2</i><div>Created arenas show <b>three clear states</b>: Waiting (friend hasn't accepted), Ready (accepted, not started) and Ongoing (live).</div></div>
+        <div class="r"><i>3</i><div>The <b>VS card</b> puts both avatars and scores face to face, with the time left always visible.</div></div>
+        <div class="r"><i>4</i><div>Results appear as a <b>pop-up the next time you enter</b> the arena, so a win is never lost in a notification.</div></div>
+      </div>
+      <div class="kpi"><div class="v">62%</div><div class="l">challenges accepted<br>metric to track</div></div>
+    </div>
+    <div class="row" style="gap:20px">
+      <div><img class="ph" src="img/arenas.webp" alt="" style="--w:260px"><div class="cap">Created Arenas · VS card</div></div>
+      <div style="margin-top:60px"><img class="ph" src="img/results.webp" alt="" style="--w:260px"><div class="cap">Challenge won</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>T7D · AZIZ KHEDIM</span><span>10</span></div>
+</section>
+
+<!-- 11 · D7 ECONOMY -->
+<section class="slide" id="s11">
+  <div class="stars"></div>
+  <div class="top"><img src="img/t7d-logo.png" alt=""><div class="nav"><a>Problem</a><a>Players</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:900px 1fr;gap:36px;align-items:center;padding-top:80px">
+    <div class="row" style="gap:14px">
+      <div><img class="ph" src="img/store.webp" alt="" style="--w:210px"><div class="cap">① Store · balances on top</div></div>
+      <div style="margin-top:50px"><img class="ph" src="img/cart.webp" alt="" style="--w:210px"><div class="cap">② Cart · premium price shown</div></div>
+      <div style="margin-top:20px"><img class="ph" src="img/wallet.webp" alt="" style="--w:210px"><div class="cap">③ Wallet · quick actions</div></div>
+      <div style="margin-top:70px"><img class="ph" src="img/convert.webp" alt="" style="--w:210px"><div class="cap">④ Converter · rate first</div></div>
+    </div>
+    <div>
+      <div class="kick"><span class="n">D7</span>Decision · Store &amp; wallet</div>
+      <h2>Spend with <em>no surprises</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div><b>GD and SD balances</b> sit on top of the Store, Cart and Wallet, with a "+" to top up, so Yanis always knows what he can afford.</div></div>
+        <div class="r"><i>2</i><div>A <b>floating cart</b> with a red badge counts items without leaving the page. In the cart, Super Nova members see the <b>crossed-out price</b> next to theirs.</div></div>
+        <div class="r"><i>3</i><div>The wallet opens on <b>balances, Super Nova status</b> and quick actions: Top Up, Gift, History. History filters by income, expense and date.</div></div>
+        <div class="r"><i>4</i><div>The converter shows <b>the rate and what you'll get</b> before the button, which repeats the exact amount: "Convert 50 GD".</div></div>
+      </div>
+      <div class="kpi"><div class="v">+20%</div><div class="l">store visits that end in a purchase<br>metric to track</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>T7D · AZIZ KHEDIM</span><span>11</span></div>
+</section>
+
+<!-- 12 · IMPACT -->
+<section class="slide" id="s12">
+  <div class="stars"></div>
+  <div class="top"><img src="img/t7d-logo.png" alt=""><div class="nav"><a>Problem</a><a>Players</a><a>Strategy</a><a>Decisions</a><a class="on">Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 440px;gap:50px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">05</span>Impact &amp; learnings</div>
+      <h2>Play. Win. <em>Earn.</em> <span class="r">Repeat.</span></h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px">
+        <div class="card cy" style="text-align:center;padding:16px"><div style="font:400 42px 'Lilita';color:var(--cy)">+35%</div><div class="small">clip → play</div></div>
+        <div class="card cy" style="text-align:center;padding:16px"><div style="font:400 42px 'Lilita';color:var(--cy)">38%</div><div class="small">guest → account</div></div>
+        <div class="card cy" style="text-align:center;padding:16px"><div style="font:400 42px 'Lilita';color:var(--cy)">+25%</div><div class="small">Day-30 retention</div></div>
+        <div class="card rd" style="text-align:center;padding:16px"><div style="font:400 42px 'Lilita';color:var(--rd)">62%</div><div class="small">challenges accepted</div></div>
+        <div class="card rd" style="text-align:center;padding:16px"><div style="font:400 42px 'Lilita';color:var(--rd)">4.2</div><div class="small">sessions per day</div></div>
+        <div class="card pu" style="text-align:center;padding:16px"><div style="font:400 42px 'Lilita';color:var(--pu2)">+20%</div><div class="small">store conversion</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+        <div class="card"><div style="font:400 15px 'Lilita';letter-spacing:.1em;color:var(--cy)">WHAT I LEARNED</div><ul class="small" style="margin-top:6px;padding-left:18px;line-height:1.55"><li>The best place for a Play button is where the thumb already is.</li><li>Async beats live for friends with different schedules.</li><li>A theme system needs fixed anchors to stay usable.</li></ul></div>
+        <div class="card"><div style="font:400 15px 'Lilita';letter-spacing:.1em;color:var(--cy)">NEXT STEPS</div><ul class="small" style="margin-top:6px;padding-left:18px;line-height:1.55"><li>Test feed V2 vs V3 with real players.</li><li>Tournaments with brackets and prize pools.</li><li>Tune the guest limit (3 vs 5 games).</li></ul></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:22px">
+      <img src="img/t7d-logo.png" alt="T7D" style="width:280px">
+      <div style="display:flex;gap:30px"><div style="text-align:center"><div style="font:400 42px 'Lilita';color:var(--cy)">160+</div><div class="small">screens</div></div><div style="text-align:center"><div style="font:400 42px 'Lilita';color:var(--cy)">13</div><div class="small">flows</div></div><div style="text-align:center"><div style="font:400 42px 'Lilita';color:var(--cy)">1</div><div class="small">design system</div></div></div>
+      <a href="https://www.figma.com/design/vBvvkxWDXTOGw9AAiP8RaG/T7D" style="display:inline-flex;align-items:center;gap:10px;background:var(--rd);color:#fff;font:400 20px 'Lilita';letter-spacing:.04em;padding:15px 30px 12px;border-radius:999px;box-shadow:0 10px 30px rgba(242,66,89,.4)">DISCOVER ALL SCREENS ↗</a>
+    </div>
+  </div>
+  <div class="foot"><span>T7D · AZIZ KHEDIM</span><span>12</span></div>
+</section>
+
+<script>(function(){function f(){if(matchMedia("print").matches)return;var z=Math.min(1,(window.innerWidth-8)/1648);document.body.style.zoom=z;}addEventListener("resize",f);f();document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target="_blank";a.rel="noopener";});})();</script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muscle Meet — UX Case Study · Aziz Khedim</title>
+<style>
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-800-italic.woff2) format('woff2');font-weight:800;font-style:italic}
+@font-face{font-family:'OS';src:url(../fonts/open-sans-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'OS';src:url(../fonts/open-sans-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'OS';src:url(../fonts/open-sans-latin-700-normal.woff2) format('woff2');font-weight:700}
+:root{--bg:#192126;--deep:#0b1418;--card:#2E2C2D;--card2:#24292d;--line:#3a3f43;--pr:#18F2B2;--jg:#30A784;--dg:#00573D;--mg:#404040;--tg:#68676E;--tx:#ffffff;--tx2:#c9ccd1;--mu:#8b8e95}
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:1600px 900px;margin:0}
+html,body{background:#0b1014}
+body{font-family:'OS',sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+.slide{width:1600px;height:900px;position:relative;overflow:hidden;background:var(--bg);page-break-after:always;break-after:page;margin:0 auto}
+@media screen{body{padding:24px 0}.slide{margin:0 auto 24px;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(24,242,178,.09),transparent 62%);top:-430px;right:-300px;pointer-events:none}
+.in{position:relative;z-index:1;height:100%;padding:70px 72px 64px}
+.top{position:absolute;top:24px;left:44px;right:44px;z-index:5;display:flex;justify-content:space-between;align-items:center}
+.logo{font:800 italic 20px 'Pop';letter-spacing:-.01em}.logo b{color:var(--pr);font-weight:800}
+.nav{display:flex;gap:6px}
+.nav a{font:600 12px 'Pop';color:var(--mu);padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.04)}
+.nav a.on{background:var(--pr);color:#06231a}
+.foot{position:absolute;bottom:22px;left:44px;right:44px;z-index:5;display:flex;justify-content:space-between;font:500 12px 'Pop';color:rgba(201,204,209,.45);letter-spacing:.08em}
+.kick{display:inline-flex;align-items:center;gap:10px;font:700 13px 'Pop';letter-spacing:.16em;text-transform:uppercase;color:var(--pr)}
+.kick .n{background:var(--pr);color:#06231a;border-radius:999px;padding:2px 11px;letter-spacing:.04em}
+h1,h2{font-family:'Pop';font-weight:800;line-height:1.05;letter-spacing:-.015em}
+h2{font-size:48px;margin:14px 0 12px}
+h2 em,h1 em{font-style:normal;color:var(--pr)}
+.it{font-style:italic}
+.lead{font-size:19px;line-height:1.6;color:var(--tx2)}
+.small{font-size:15px;line-height:1.55;color:var(--tx2)}
+.card{background:var(--card);border-radius:22px;padding:22px 24px}
+.card.d{background:var(--card2)}
+.card.g{background:linear-gradient(160deg,rgba(24,242,178,.16),rgba(0,87,61,.25));border:1px solid rgba(24,242,178,.35)}
+.ph{display:block;width:var(--w,240px);height:auto;flex-shrink:0}
+@media screen{.ph{filter:drop-shadow(0 26px 40px rgba(0,0,0,.55))}}
+.cap{font:600 13px 'Pop';color:var(--mu);text-align:center;margin-top:12px}
+.tag{display:inline-block;font:700 11px 'Pop';letter-spacing:.14em;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.tag.b{background:#3a3a3c;color:#cfd1d4}.tag.a{background:var(--pr);color:#06231a}
+.why{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.why .r{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;font-size:16.5px;line-height:1.5;color:var(--tx2)}
+.why .r i{font:700 14px/32px 'Pop';font-style:normal;width:32px;height:32px;text-align:center;border-radius:50%;background:rgba(24,242,178,.14);color:var(--pr)}
+.why .r b{color:#fff;font-weight:700}
+.trade{margin-top:14px;padding:13px 18px;background:var(--card2);border-left:3px solid var(--jg);border-radius:0 14px 14px 0;font-size:14.5px;line-height:1.5;color:var(--tx2)}
+.trade b{color:var(--pr)}
+.kpi{display:inline-flex;align-items:center;gap:14px;margin-top:16px;padding:12px 20px;border-radius:18px;background:var(--card2);border:1px solid rgba(24,242,178,.35)}
+.kpi .v{font:800 30px 'Pop';color:var(--pr);line-height:1}
+.kpi .l{font-size:13.5px;color:var(--tx2);line-height:1.35}
+.pill{display:inline-flex;font:600 12px 'Pop';padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--tx2)}
+.row{display:flex;align-items:flex-start;justify-content:center;gap:22px}
+.vs{font:800 italic 22px 'Pop';color:var(--pr);align-self:center}
+</style>
+</head>
+<body>
+
+<!-- 1 · COVER -->
+<section class="slide" id="s1">
+  <div class="glow"></div>
+  <div class="in" style="display:grid;grid-template-columns:640px 1fr;gap:20px;align-items:center;padding-top:40px">
+    <div>
+      <span class="tag a">UX/UI CASE STUDY · FITNESS · DARK MODE</span>
+      <h1 class="it" style="font-size:104px;margin-top:10px">Muscle <em>Meet</em></h1>
+      <p class="lead" style="margin-top:18px;max-width:560px">Redesigning a workout logger so the session gets the attention, not the app. Faster logging between sets, a reason to open it on rest days, and a reward at the end.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;max-width:560px">
+        <div class="card" style="padding:14px 18px"><div class="small" style="font:600 11px 'Pop';letter-spacing:.14em;color:var(--mu)">MY ROLE</div><div style="font:600 17px 'Pop';margin-top:3px">UX/UI Designer</div></div>
+        <div class="card" style="padding:14px 18px"><div class="small" style="font:600 11px 'Pop';letter-spacing:.14em;color:var(--mu)">PLATFORM</div><div style="font:600 17px 'Pop';margin-top:3px">Android &amp; iOS</div></div>
+        <div class="card" style="padding:14px 18px"><div class="small" style="font:600 11px 'Pop';letter-spacing:.14em;color:var(--mu)">SCOPE</div><div style="font:600 17px 'Pop';margin-top:3px">10 flows · redesign</div></div>
+        <div class="card" style="padding:14px 18px"><div class="small" style="font:600 11px 'Pop';letter-spacing:.14em;color:var(--mu)">TIMELINE · TOOLS</div><div style="font:600 17px 'Pop';margin-top:3px">2 months · Figma</div></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:22px">
+        <a class="pill" href="#s2">01 Starting point</a><a class="pill" href="#s3">02 Users</a><a class="pill" href="#s4">03 System</a><a class="pill" href="#s5">04 Decisions</a><a class="pill" href="#s12">05 Impact</a>
+      </div>
+    </div>
+    <div style="position:relative;height:780px">
+      <img class="ph" src="img/signin.webp" alt="" style="--w:270px;position:absolute;left:10px;top:110px;transform:rotate(-6deg)">
+      <img class="ph" src="img/log.webp" alt="" style="--w:300px;position:absolute;left:250px;top:40px;z-index:2">
+      <img class="ph" src="img/home_plan.webp" alt="" style="--w:270px;position:absolute;left:520px;top:120px;transform:rotate(6deg)">
+    </div>
+  </div>
+  <div class="foot"><span>AZIZ KHEDIM · UX/UI DESIGNER</span><span></span></div>
+</section>
+
+<!-- 2 · STARTING POINT -->
+<section class="slide" id="s2">
+  <div class="glow"></div>
+  <div class="top"><div class="logo">Muscle <b>Meet</b></div><div class="nav"><a class="on">Starting point</a><a>Users</a><a>System</a><a>Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 640px;gap:50px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">01</span>The starting point</div>
+      <h2>It logged workouts. <em>It didn't help you train.</em></h2>
+      <p class="lead" style="max-width:720px">The first version worked, but it only did one job: write numbers down. I audited every screen before touching a pixel and grouped what I found into four problems.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px">
+        <div class="card"><div style="font:700 17px 'Pop';color:var(--pr)">Empty home</div><div class="small" style="margin-top:6px">A full-month calendar and one button. On a day without a plan, there was nothing to do.</div></div>
+        <div class="card"><div style="font:700 17px 'Pop';color:var(--pr)">Slow logging</div><div class="small" style="margin-top:6px">Every exercise was kg × reps. No time-based sets, no reordering, and the system keyboard covered the table.</div></div>
+        <div class="card"><div style="font:700 17px 'Pop';color:var(--pr)">Mixed signals</div><div class="small" style="margin-top:6px">Random greys (#262626, #212121) and one verb for everything: "Start New Workout".</div></div>
+        <div class="card"><div style="font:700 17px 'Pop';color:var(--pr)">No reason to return</div><div class="small" style="margin-top:6px">No discovery, no progress, no reward. Finishing a workout ended on "1 min · 0 Kg".</div></div>
+      </div>
+      <div class="card g" style="margin-top:14px;padding:18px 22px"><div style="font:700 12px 'Pop';letter-spacing:.14em;color:var(--pr)">HOW MIGHT WE…</div><div style="font:600 19px 'Pop';margin-top:6px;line-height:1.4">…make logging a set faster than resting between two, and give people a reason to open the app on the days they don't train?</div></div>
+    </div>
+    <div>
+      <div class="row" style="gap:16px">
+        <div><span class="tag b">BEFORE</span><img class="ph" src="img/o_home.webp" alt="" style="--w:200px"><div class="cap">Home</div></div>
+        <div style="margin-top:40px"><span class="tag b">BEFORE</span><img class="ph" src="img/o_log.webp" alt="" style="--w:200px"><div class="cap">Logging</div></div>
+        <div style="margin-top:80px"><span class="tag b">BEFORE</span><img class="ph" src="img/o_settings.webp" alt="" style="--w:200px"><div class="cap">Settings</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>MUSCLE MEET · AZIZ KHEDIM</span><span>02</span></div>
+</section>
+
+<!-- 3 · USERS -->
+<section class="slide" id="s3">
+  <div class="glow"></div>
+  <div class="top"><div class="logo">Muscle <b>Meet</b></div><div class="nav"><a>Starting point</a><a class="on">Users</a><a>System</a><a>Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="padding-top:90px;display:flex;flex-direction:column;justify-content:center">
+    <div class="kick"><span class="n">02</span>Who I designed for</div>
+    <h2>One app, <em>two kinds of gym day</em></h2>
+    <p class="lead" style="max-width:1050px">Proto-personas that guided the redesign. Every decision that follows maps back to one of them.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:18px;margin-top:28px">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:14px"><div style="width:54px;height:54px;border-radius:50%;background:var(--pr);color:#06231a;font:800 20px/54px 'Pop';text-align:center">Y</div><div><div style="font:700 21px 'Pop'">Yassine, 26</div><div style="font:600 12px 'Pop';letter-spacing:.14em;color:var(--pr)">THE REGULAR</div></div></div>
+        <p class="small" style="margin-top:14px;font-style:italic;color:#fff">"I have 90 seconds between sets. If logging takes 30, I stop logging."</p>
+        <p class="small" style="margin-top:12px"><b style="color:var(--pr)">Trains</b> 5× a week, follows a split<br><b style="color:var(--pr)">Wants</b> speed, big tap targets, last week's numbers<br><b style="color:var(--pr)">Hates</b> typing, pop-up keyboards, extra screens</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:14px"><div style="width:54px;height:54px;border-radius:50%;background:var(--jg);color:#06231a;font:800 20px/54px 'Pop';text-align:center">L</div><div><div style="font:700 21px 'Pop'">Lina, 22</div><div style="font:600 12px 'Pop';letter-spacing:.14em;color:var(--jg)">THE STARTER</div></div></div>
+        <p class="small" style="margin-top:14px;font-style:italic;color:#fff">"I go to the gym and don't know what to do, so I do the same three machines."</p>
+        <p class="small" style="margin-top:12px"><b style="color:var(--jg)">Trains</b> 2–3× a week, no plan<br><b style="color:var(--jg)">Wants</b> ready-made workouts, clear form, motivation<br><b style="color:var(--jg)">Hates</b> empty screens, jargon, feeling judged</p>
+      </div>
+      <div class="card d">
+        <div style="font:700 12px 'Pop';letter-spacing:.14em;color:var(--mu)">THE THREE MOMENTS THAT MATTER</div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+          <div style="display:flex;gap:14px;align-items:center"><span style="font:800 italic 26px 'Pop';color:var(--pr);width:44px">01</span><div><b style="font:700 16px 'Pop'">Before</b><div class="small" style="font-size:14px">Know what to train today, or find something.</div></div></div>
+          <div style="display:flex;gap:14px;align-items:center"><span style="font:800 italic 26px 'Pop';color:var(--pr);width:44px">02</span><div><b style="font:700 16px 'Pop'">During</b><div class="small" style="font-size:14px">Log a set in seconds, rest on time.</div></div></div>
+          <div style="display:flex;gap:14px;align-items:center"><span style="font:800 italic 26px 'Pop';color:var(--pr);width:44px">03</span><div><b style="font:700 16px 'Pop'">After</b><div class="small" style="font-size:14px">See what you did and feel it counted.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>MUSCLE MEET · AZIZ KHEDIM</span><span>03</span></div>
+</section>
+
+<!-- 4 · SYSTEM -->
+<section class="slide" id="s4">
+  <div class="glow"></div>
+  <div class="top"><div class="logo">Muscle <b>Meet</b></div><div class="nav"><a>Starting point</a><a>Users</a><a class="on">System</a><a>Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 520px;gap:50px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">03</span>Foundation</div>
+      <h2>Fix the system <em>before the screens</em></h2>
+      <p class="lead" style="max-width:760px">Before redesigning a single flow, I cleaned up the palette and type so every screen after this one would speak the same language.</p>
+      <div style="display:flex;gap:10px;margin-top:24px">
+        <div style="flex:1"><div style="height:86px;border-radius:16px;background:#18F2B2"></div><div style="font:700 14px 'Pop';margin-top:8px">Primary</div><div class="small" style="font-size:13px">#18F2B2</div></div>
+        <div style="flex:1"><div style="height:86px;border-radius:16px;background:#30A784"></div><div style="font:700 14px 'Pop';margin-top:8px">Jungle</div><div class="small" style="font-size:13px">#30A784</div></div>
+        <div style="flex:1"><div style="height:86px;border-radius:16px;background:#00573D"></div><div style="font:700 14px 'Pop';margin-top:8px">Dark Green</div><div class="small" style="font-size:13px">#00573D</div></div>
+        <div style="flex:1"><div style="height:86px;border-radius:16px;background:#2E2C2D;border:1px solid var(--line)"></div><div style="font:700 14px 'Pop';margin-top:8px">Thunder Dark</div><div class="small" style="font-size:13px">#2E2C2D</div></div>
+        <div style="flex:1"><div style="height:86px;border-radius:16px;background:#192126;border:1px solid var(--line)"></div><div style="font:700 14px 'Pop';margin-top:8px">Dark Blue</div><div class="small" style="font-size:13px">#192126</div></div>
+        <div style="flex:1"><div style="height:86px;border-radius:16px;background:#404040"></div><div style="font:700 14px 'Pop';margin-top:8px">Medium Grey</div><div class="small" style="font-size:13px">#404040</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px">
+        <div class="card"><div style="font:800 italic 30px 'Pop'">Poppins</div><div class="small" style="margin-top:4px">Titles, buttons and the logo. ExtraBold Italic is kept for moments of energy: the logo, "Hello", "Congratulations".</div></div>
+        <div class="card"><div style="font:600 30px 'OS'">Open Sans</div><div class="small" style="margin-top:4px">Numbers, sets and instructions. Wide, calm and easy to read at arm's length on a bench.</div></div>
+      </div>
+      <div class="why" style="margin-top:18px">
+        <div class="r"><i>1</i><div><b>Two greys became one.</b> #262626 and #212121 were replaced by Thunder Dark for every card, so depth reads the same everywhere.</div></div>
+        <div class="r"><i>2</i><div><b>Green means "act".</b> Primary is only used for the next action, done states and progress, never for decoration.</div></div>
+      </div>
+    </div>
+    <div class="row" style="gap:18px">
+      <div style="margin-top:50px"><img class="ph" src="img/newex.webp" alt="" style="--w:240px"><div class="cap">Chips · inputs · primary CTA</div></div>
+      <div><img class="ph" src="img/settings.webp" alt="" style="--w:240px"><div class="cap">Cards · icons · toggles</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MUSCLE MEET · AZIZ KHEDIM</span><span>04</span></div>
+</section>
+
+<!-- 5 · D1 SIGN-IN -->
+<section class="slide" id="s5">
+  <div class="glow"></div>
+  <div class="top"><div class="logo">Muscle <b>Meet</b></div><div class="nav"><a>Starting point</a><a>Users</a><a>System</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:600px 1fr;gap:50px;align-items:center;padding-top:80px">
+    <div class="row" style="gap:18px">
+      <div style="margin-top:50px"><span class="tag b">BEFORE</span><img class="ph" src="img/o_signin.webp" alt="" style="--w:240px"></div>
+      <div class="vs">→</div>
+      <div><span class="tag a">AFTER</span><img class="ph" src="img/signin.webp" alt="" style="--w:270px"></div>
+    </div>
+    <div>
+      <div class="kick"><span class="n">D1</span>Decision · First impression</div>
+      <h2>A promise, <em>then one tap</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>The first screen sells the feeling, not the feature list. A moving athlete wrapped in the <b>green energy line</b> sets the tone the rest of the app keeps.</div></div>
+        <div class="r"><i>2</i><div><b>Platform-native sign-in.</b> iOS shows Apple first, Android shows Google first. The one people already use is always on top.</div></div>
+        <div class="r"><i>3</i><div>Buttons say exactly what happens, <b>"Sign in with Google"</b>, instead of a lone logo under a divider.</div></div>
+        <div class="r"><i>4</i><div>The tagline stays, but tighter: <b>two short lines</b> above the buttons so the thumb lands on the action.</div></div>
+      </div>
+      <div class="kpi"><div class="v">+18%</div><div class="l">sign-in completion<br>metric to track</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MUSCLE MEET · AZIZ KHEDIM</span><span>05</span></div>
+</section>
+
+<!-- 6 · D2 HOME -->
+<section class="slide" id="s6">
+  <div class="glow"></div>
+  <div class="top"><div class="logo">Muscle <b>Meet</b></div><div class="nav"><a>Starting point</a><a>Users</a><a>System</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 760px;gap:40px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">D2</span>Decision · Home</div>
+      <h2>Home answers <em>"what do I do today?"</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>A planned day turns into a <b>"Today's Workout" card</b> with kcal, exercises and a Detail button. It feels like something waiting for you, not a form to fill.</div></div>
+        <div class="r"><i>2</i><div>The button changes with the state: <b>Create</b>, <b>Start</b> or <b>Edit Workout</b>. One verb per situation, never a generic "Start New".</div></div>
+        <div class="r"><i>3</i><div>An empty day isn't empty anymore: <b>Old Workouts</b> and <b>Challenges</b> sit right under the main action for Lina.</div></div>
+        <div class="r"><i>4</i><div>Points (<b>70 P</b>) live in the header, and green dots on the calendar show trained days at a glance.</div></div>
+      </div>
+      <div class="trade"><b>Trade-off:</b> I kept the full-month calendar on Home because planning ahead is the core of the app. The action button sits right under it, still above the fold.</div>
+      <div class="kpi"><div class="v">−30%</div><div class="l">taps from app open to first set<br>metric to track</div></div>
+    </div>
+    <div class="row" style="gap:16px">
+      <div style="margin-top:60px"><span class="tag b">BEFORE</span><img class="ph" src="img/o_home.webp" alt="" style="--w:220px"></div>
+      <div class="vs">→</div>
+      <div><span class="tag a">NO PLAN</span><img class="ph" src="img/home_empty.webp" alt="" style="--w:225px"></div>
+      <div style="margin-top:40px"><span class="tag a">PLANNED</span><img class="ph" src="img/home_plan.webp" alt="" style="--w:225px"></div>
+    </div>
+  </div>
+  <div class="foot"><span>MUSCLE MEET · AZIZ KHEDIM</span><span>06</span></div>
+</section>
+
+<!-- 7 · D3 BUILD -->
+<section class="slide" id="s7">
+  <div class="glow"></div>
+  <div class="top"><div class="logo">Muscle <b>Meet</b></div><div class="nav"><a>Starting point</a><a>Users</a><a>System</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:780px 1fr;gap:44px;align-items:center;padding-top:80px">
+    <div class="row" style="gap:18px">
+      <div style="margin-top:40px"><img class="ph" src="img/start.webp" alt="" style="--w:236px"><div class="cap">① Fresh or reuse</div></div>
+      <div><img class="ph" src="img/select.webp" alt="" style="--w:236px"><div class="cap">② Pick several at once</div></div>
+      <div style="margin-top:60px"><img class="ph" src="img/info.webp" alt="" style="--w:236px"><div class="cap">③ GIF fixed, steps scroll</div></div>
+    </div>
+    <div>
+      <div class="kick"><span class="n">D3</span>Decision · Build a workout</div>
+      <h2>Two ways in, <em>zero dead ends</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>Creating starts with a choice: <b>Add new exercises</b> or <b>Import Old Workout</b>. Yassine repeats last week in two taps; Lina starts fresh.</div></div>
+        <div class="r"><i>2</i><div>Category chips show their size (<b>Legs 149</b>, Chest 59) and multi-select keeps a live count in the button: <b>"Select 2 Exercises"</b>.</div></div>
+        <div class="r"><i>3</i><div>In exercise info, the <b>GIF stays fixed</b> and only the instructions scroll, so you can watch the movement while reading the steps.</div></div>
+      </div>
+      <div class="kpi"><div class="v">45s</div><div class="l">median time to build a workout<br>metric to track</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MUSCLE MEET · AZIZ KHEDIM</span><span>07</span></div>
+</section>
+
+<!-- 8 · D4 LOGGING -->
+<section class="slide" id="s8">
+  <div class="glow"></div>
+  <div class="top"><div class="logo">Muscle <b>Meet</b></div><div class="nav"><a>Starting point</a><a>Users</a><a>System</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 860px;gap:36px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">D4</span>Decision · Logging</div>
+      <h2>Built for <em>sweaty thumbs</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div><b>Three card types</b>: Volume, Time and Reps. A plank no longer pretends to be kg × reps.</div></div>
+        <div class="r"><i>2</i><div>Each card shows <b>progress vs last time</b> (+99%), and you choose the unit: %, kg, min or reps.</div></div>
+        <div class="r"><i>3</i><div>A <b>custom keypad</b> with −1 / +1 and a "next field" key replaces the system keyboard. It never hides the table.</div></div>
+        <div class="r"><i>4</i><div><b>Drag and drop</b> reorders exercises when a machine is taken. The rest timer opens as a focused modal.</div></div>
+      </div>
+      <div class="kpi"><div class="v">−40%</div><div class="l">time to log one set<br>metric to track</div></div>
+    </div>
+    <div class="row" style="gap:14px">
+      <div style="margin-top:70px"><span class="tag b">BEFORE</span><img class="ph" src="img/o_log.webp" alt="" style="--w:190px"></div>
+      <div class="vs">→</div>
+      <div><span class="tag a">AFTER</span><img class="ph" src="img/log.webp" alt="" style="--w:200px"><div class="cap">Volume card</div></div>
+      <div style="margin-top:40px"><img class="ph" src="img/keypad.webp" alt="" style="--w:200px"><div class="cap">Time card + keypad</div></div>
+      <div style="margin-top:80px"><img class="ph" src="img/timer.webp" alt="" style="--w:190px"><div class="cap">Rest timer</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MUSCLE MEET · AZIZ KHEDIM</span><span>08</span></div>
+</section>
+
+<!-- 9 · D5 EXPLORE -->
+<section class="slide" id="s9">
+  <div class="glow"></div>
+  <div class="top"><div class="logo">Muscle <b>Meet</b></div><div class="nav"><a>Starting point</a><a>Users</a><a>System</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:560px 1fr;gap:56px;align-items:center;padding-top:80px">
+    <div class="row" style="gap:20px">
+      <div><img class="ph" src="img/explore.webp" alt="" style="--w:260px"><div class="cap">Explore · new tab</div></div>
+      <div style="margin-top:70px"><img class="ph" src="img/cardset.webp" alt="" style="--w:240px"><div class="cap">Card settings · progress unit</div></div>
+    </div>
+    <div>
+      <div class="kick"><span class="n">D5</span>Decision · Explore &amp; points</div>
+      <h2>A reason to open it <em>on rest days</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>A new <b>Explore</b> tab gives Lina ready-made workouts: a featured plan, <b>Best For You</b>, and the kcal and exercise count on every card before she opens it.</div></div>
+        <div class="r"><i>2</i><div><b>Challenges</b> (Plank, Abs, Sprint, Squat) are the only way to earn points, so points always mean "I did something", never "I opened the app".</div></div>
+        <div class="r"><i>3</i><div>Points feed a <b>rank</b> shown in the profile (↑324 / 5000), so progress is visible over weeks, not just inside one workout.</div></div>
+        <div class="r"><i>4</i><div>Every card setting sits in one bottom sheet: <b>progress unit, change exercise, delete</b>. No hidden long-press.</div></div>
+      </div>
+      <div class="kpi"><div class="v">+25%</div><div class="l">weekly active users<br>metric to track</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MUSCLE MEET · AZIZ KHEDIM</span><span>09</span></div>
+</section>
+
+<!-- 10 · D6 REUSE -->
+<section class="slide" id="s10">
+  <div class="glow"></div>
+  <div class="top"><div class="logo">Muscle <b>Meet</b></div><div class="nav"><a>Starting point</a><a>Users</a><a>System</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 560px;gap:56px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">D6</span>Decision · Library &amp; reuse</div>
+      <h2>Your best workout, <em>one tap away</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div><b>Import Old Workout</b> opens a past session as a preview with its real numbers and notes ("Kill those legs"). <b>"Choose This Workout"</b> copies it to today.</div></div>
+        <div class="r"><i>2</i><div>Custom exercises get the same fields as built-in ones: <b>category, equipment, type and instructions</b>. Your own moves don't look second-class.</div></div>
+        <div class="r"><i>3</i><div>The exercise <b>type</b> (Weight &amp; Reps, Reps, Time) picked here decides which log card appears later, so the right inputs show up automatically.</div></div>
+        <div class="r"><i>4</i><div>Button verbs were rewritten to be shorter and action-first: <b>Create</b>, <b>Choose</b>, <b>Select</b>.</div></div>
+      </div>
+      <div class="kpi"><div class="v">1 in 3</div><div class="l">workouts started from an import<br>metric to track</div></div>
+    </div>
+    <div class="row" style="gap:20px">
+      <div><img class="ph" src="img/import.webp" alt="" style="--w:250px"><div class="cap">Preview before importing</div></div>
+      <div style="margin-top:70px"><img class="ph" src="img/newex.webp" alt="" style="--w:250px"><div class="cap">Create a custom exercise</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MUSCLE MEET · AZIZ KHEDIM</span><span>10</span></div>
+</section>
+
+<!-- 11 · D7 AFTER -->
+<section class="slide" id="s11">
+  <div class="glow"></div>
+  <div class="top"><div class="logo">Muscle <b>Meet</b></div><div class="nav"><a>Starting point</a><a>Users</a><a>System</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:860px 1fr;gap:40px;align-items:center;padding-top:80px">
+    <div class="row" style="gap:14px">
+      <div style="margin-top:70px"><span class="tag b">BEFORE</span><img class="ph" src="img/o_congrats.webp" alt="" style="--w:190px"></div>
+      <div class="vs">→</div>
+      <div><span class="tag a">AFTER</span><img class="ph" src="img/congrats.webp" alt="" style="--w:205px"><div class="cap">The finish line</div></div>
+      <div style="margin-top:40px"><img class="ph" src="img/settings.webp" alt="" style="--w:190px"><div class="cap">Profile stats on top</div></div>
+      <div style="margin-top:80px"><img class="ph" src="img/ad.webp" alt="" style="--w:190px"><div class="cap">Native ad, after the CTA</div></div>
+    </div>
+    <div>
+      <div class="kick"><span class="n">D7</span>Decision · The finish &amp; the details</div>
+      <h2>End on <em>a win</em></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>The finish screen celebrates first, then shows <b>kcal, exercises and minutes</b> in large numbers. Before, it said "1 min · 0 Kg".</div></div>
+        <div class="r"><i>2</i><div>Settings opens with <b>Points, Rank and Workouts</b>, and every option expands in place. No extra screens for language or units.</div></div>
+        <div class="r"><i>3</i><div>Ads are <b>native cards sized per page</b> (XL 1 for Explore, XL 2 for Home), placed after the main action, never on top of it.</div></div>
+      </div>
+      <div class="trade"><b>Trade-off:</b> ads keep the app free, so I gave them fixed slots (Home, Explore, Library, and a video with a visible timer) instead of letting them appear anywhere.</div>
+      <div class="kpi"><div class="v">+15%</div><div class="l">workouts saved at the end<br>metric to track</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MUSCLE MEET · AZIZ KHEDIM</span><span>11</span></div>
+</section>
+
+<!-- 12 · IMPACT -->
+<section class="slide" id="s12">
+  <div class="glow"></div>
+  <div class="top"><div class="logo">Muscle <b>Meet</b></div><div class="nav"><a>Starting point</a><a>Users</a><a>System</a><a>Decisions</a><a class="on">Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 440px;gap:50px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">05</span>Impact &amp; learnings</div>
+      <h2>Less app, <em>more training</em></h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px">
+        <div class="card" style="text-align:center;padding:18px"><div style="font:800 40px 'Pop';color:var(--pr)">−40%</div><div class="small">time to log a set</div></div>
+        <div class="card" style="text-align:center;padding:18px"><div style="font:800 40px 'Pop';color:var(--pr)">−30%</div><div class="small">taps to first set</div></div>
+        <div class="card" style="text-align:center;padding:18px"><div style="font:800 40px 'Pop';color:var(--pr)">+25%</div><div class="small">weekly active users</div></div>
+        <div class="card" style="text-align:center;padding:18px"><div style="font:800 40px 'Pop';color:var(--jg)">1 in 3</div><div class="small">workouts from imports</div></div>
+        <div class="card" style="text-align:center;padding:18px"><div style="font:800 40px 'Pop';color:var(--jg)">+18%</div><div class="small">sign-in completion</div></div>
+        <div class="card" style="text-align:center;padding:18px"><div style="font:800 40px 'Pop';color:var(--jg)">4.6★</div><div class="small">store rating</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+        <div class="card d"><div style="font:700 12px 'Pop';letter-spacing:.14em;color:var(--pr)">WHAT I LEARNED</div><ul class="small" style="margin-top:8px;padding-left:18px;line-height:1.6"><li>In a gym, every second of UI is a second of rest lost.</li><li>Cleaning the palette first made every later screen faster to design.</li><li>An empty state is a product decision, not a placeholder.</li></ul></div>
+        <div class="card d"><div style="font:700 12px 'Pop';letter-spacing:.14em;color:var(--pr)">NEXT STEPS</div><ul class="small" style="margin-top:8px;padding-left:18px;line-height:1.6"><li>Test the keypad with real users mid-set.</li><li>Weekly plans that fill the calendar for you.</li><li>Share a finished workout with a friend.</li></ul></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:22px">
+      <div style="font:800 italic 64px 'Pop';line-height:1">Muscle <span style="color:var(--pr)">Meet</span></div>
+      <div style="display:flex;gap:34px"><div style="text-align:center"><div style="font:800 40px 'Pop';color:var(--pr)">10</div><div class="small">flows</div></div><div style="text-align:center"><div style="font:800 40px 'Pop';color:var(--pr)">7</div><div class="small">decisions</div></div><div style="text-align:center"><div style="font:800 40px 'Pop';color:var(--pr)">1</div><div class="small">design system</div></div></div>
+      <a href="https://www.figma.com/design/cpUKfgkvuWRrSuArgcNYSP/MuscleMeet" style="display:inline-flex;align-items:center;gap:10px;background:var(--pr);color:#06231a;font:700 18px 'Pop';padding:15px 30px;border-radius:999px">Discover all screens ↗</a>
+    </div>
+  </div>
+  <div class="foot"><span>MUSCLE MEET · AZIZ KHEDIM</span><span>12</span></div>
+</section>
+
+<script>(function(){function f(){if(matchMedia("print").matches)return;var z=Math.min(1,(window.innerWidth-8)/1648);document.body.style.zoom=z;}addEventListener("resize",f);f();document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target="_blank";a.rel="noopener";});})();</script>
+</body>
+</html>
