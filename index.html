@@ -167,6 +167,40 @@ section{padding:96px 24px;}
 .about-content p.bio{font-size:15px;color:var(--text2);line-height:1.9;}
 .skills-grid{display:flex;flex-wrap:wrap;gap:8px;}
 .skill{font-size:11px;font-weight:600;padding:6px 14px;border-radius:4px;background:var(--g3);border:1px solid rgba(78,245,154,.2);color:var(--g);font-family:var(--mono);}
+
+/* ═══ CREATIVE PLAYGROUND + DIPLOMAS ═══ */
+#creative,#diplomas{padding:72px 24px;}
+.cr-group{margin-bottom:34px;}
+.cr-group:last-child{margin-bottom:0;}
+.cr-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.cr-head h3{font-size:16px;font-weight:700;}
+.cr-head span{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--muted);}
+.cr-row{position:relative;}
+.cr-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 6px;scroll-behavior:smooth;}
+.cr-track::-webkit-scrollbar{display:none;}
+.cr-item{flex:0 0 200px;scroll-snap-align:start;background:var(--card);border:1px solid var(--border2);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;padding:0;font:inherit;transition:border-color .25s,transform .25s;}
+.cr-item:hover,.cr-item:focus-visible{border-color:var(--g);transform:translateY(-3px);outline:none;}
+.cr-thumb{aspect-ratio:4/3;background:var(--card2);position:relative;overflow:hidden;}
+.cr-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.cr-kind{position:absolute;top:8px;left:8px;font:700 9px var(--mono);letter-spacing:1px;padding:3px 7px;border-radius:5px;background:rgba(0,0,0,.72);color:var(--g);}
+.cr-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.cr-play i{width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.6);border:1.5px solid var(--g);display:flex;align-items:center;justify-content:center;color:var(--g);font-style:normal;font-size:14px;padding-left:3px;}
+.cr-title{font-size:12px;padding:9px 11px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cr-arrow{position:absolute;top:calc(50% - 34px);width:34px;height:34px;border-radius:50%;border:1px solid var(--border2);background:rgba(8,8,8,.85);color:var(--text);cursor:pointer;z-index:2;font-size:14px;}
+.cr-arrow:hover{border-color:var(--g);color:var(--g);}
+.cr-arrow.l{left:-14px;}.cr-arrow.r{right:-14px;}
+.cr-video{max-width:560px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--border2);background:#000;}
+.cr-video iframe{width:100%;height:100%;border:0;display:block;}
+.dip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.dip-card{background:var(--card);border:1px solid var(--border2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;}
+.dip-card .dip-img{aspect-ratio:4/3;background:var(--card2);cursor:zoom-in;}
+.dip-card .dip-img img{width:100%;height:100%;object-fit:contain;display:block;}
+.dip-body{padding:16px 18px;}
+.dip-year{font-family:var(--mono);font-size:11px;color:var(--g);margin-bottom:6px;}
+.dip-title{font-size:15px;font-weight:700;line-height:1.35;}
+.dip-school{font-size:13px;color:var(--text2);margin-top:4px;}
+.dip-desc{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6;white-space:pre-line;}
+@media(max-width:768px){.cr-item{flex-basis:160px;}.cr-arrow{display:none;}}
 .exp-list{display:flex;flex-direction:column;border-left:1px solid var(--border2);margin-left:4px;}
 .exp-item{position:relative;padding:0 0 26px 24px;}
 .exp-item:last-child{padding-bottom:0;}
@@ -583,6 +617,26 @@ footer{background:var(--d2);border-top:1px solid var(--border);padding:40px 24px
 </section>
 <div class="divider"></div>
 
+<!-- CREATIVE PLAYGROUND -->
+<section id="creative" style="display:none;">
+  <div class="container">
+    <div class="sec-label" id="cr-label">// BEYOND_UX</div>
+    <h2 class="sec-title" id="cr-title">Creative <em>Playground</em></h2>
+    <p class="sec-sub" id="cr-sub"></p>
+    <div id="cr-groups"></div>
+  </div>
+</section>
+
+<!-- DIPLOMAS -->
+<section id="diplomas" style="display:none;">
+  <div class="container">
+    <div class="sec-label">// EDUCATION</div>
+    <h2 class="sec-title">Diplomas &amp; <em>Certificates</em></h2>
+    <p class="sec-sub">Where I learned the craft.</p>
+    <div class="dip-grid" id="dip-grid"></div>
+  </div>
+</section>
+
 <!-- TESTIMONIALS -->
 <section id="testimonials">
   <div class="container">
@@ -777,6 +831,7 @@ footer{background:var(--d2);border-top:1px solid var(--border);padding:40px 24px
       <button class="admin-tab active" data-tab="projects">PROJECTS</button>
       <button class="admin-tab" data-tab="testimonials">TESTIMONIALS</button>
       <button class="admin-tab" data-tab="experience">EXPERIENCE</button>
+      <button class="admin-tab" data-tab="diplomas">DIPLOMAS</button>
       <button class="admin-tab" data-tab="identity">IDENTITY</button>
       <button class="admin-tab" data-tab="hero">HERO</button>
       <button class="admin-tab" data-tab="sections">SECTIONS</button>
@@ -810,6 +865,18 @@ footer{background:var(--d2);border-top:1px solid var(--border);padding:40px 24px
           <div class="form-group"><label>Period</label><input type="text" id="ex-period" class="form-control" placeholder="2023 — Present"/></div>
           <div class="form-group"><label>What you did <small>(optional)</small></label><textarea id="ex-desc" class="form-control" style="min-height:60px;"></textarea></div>
           <button class="btn-add-item" id="ex-save-btn" onclick="saveExp()">+ ADD EXPERIENCE</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-pane" id="pane-diplomas">
+      <div class="admin-section"><h3>Diplomas &amp; certificates <small style="text-transform:none;color:var(--muted);font-weight:400;">— own section (hidden if empty)</small></h3>
+        <div id="admin-dip-list" style="margin-bottom:12px;"></div>
+        <div class="sub-add-box">
+          <div class="form-row"><div class="form-group"><label>Diploma / certificate</label><input type="text" id="dp-title" class="form-control" placeholder="Master's degree in UX Design"/></div><div class="form-group"><label>School / organisation</label><input type="text" id="dp-school" class="form-control" placeholder="University name"/></div></div>
+          <div class="form-row"><div class="form-group"><label>Year</label><input type="text" id="dp-year" class="form-control" placeholder="2022"/></div><div class="form-group"><label>Image link <small>(optional — Drive or any URL)</small></label><input type="url" id="dp-img" class="form-control" placeholder="https://drive.google.com/file/d/…"/></div></div>
+          <div class="form-group"><label>Details <small>(optional)</small></label><textarea id="dp-desc" class="form-control" style="min-height:60px;"></textarea></div>
+          <button class="btn-add-item" id="dp-save-btn" onclick="saveDip()">+ ADD DIPLOMA</button>
         </div>
       </div>
     </div>
@@ -942,7 +1009,7 @@ var DEFAULTS={
   contact:{phone:'',email:'aziz@email.com',linkedinUrl:'https://linkedin.com',linkedinText:'LinkedIn'},
   skills:['Figma','UX Research','Prototyping','Usability Testing','Design Systems','Mobile First','Accessibility','HTML/CSS'],
   filters:{all:'ALL',collection:'COLLECTIONS',casestudy:'CASE_STUDY',video:'VIDEO',pdf:'PDF',image:'IMAGE',figma:'FIGMA'},
-  experience:[],projects:[],testimonials:[],nextId:10,nextSubId:100,nextTId:200,nextExpId:300
+  experience:[],education:[],creative:{groups:[],video:'',sub:''},projects:[],testimonials:[],nextId:10,nextSubId:100,nextTId:200,nextExpId:300
 };
 var D=null;
 function mergeDefaults(d){
@@ -1083,7 +1150,7 @@ function closeMobileNav(){mnv.classList.remove('open');hbg.setAttribute('aria-ex
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var hash=a.getAttribute('href').slice(1);var t=hash&&$(hash);if(!t)return;e.preventDefault();if(mnv.classList.contains('open'))closeMobileNav();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-64,behavior:'smooth'});});
 
 /* ═══════════ APPLY CONTENT ═══════════ */
-function applyAll(){applyIdentity();applyHero();applySections();applyProcess();applyContact();applySkills();applyExperience();applyFilters();}
+function applyAll(){applyIdentity();applyHero();applySections();applyProcess();applyContact();applySkills();applyExperience();applyFilters();applyCreative();applyDiplomas();}
 function applyIdentity(){
   var id=D.identity;
   var fn=$('hero-firstname-el');fn.textContent=id.firstname;fn.dataset.text=id.firstname;
@@ -1516,7 +1583,7 @@ function prefillAdmin(){
   ['all','collection','casestudy','video','pdf','image','figma'].forEach(function(k){setVal('f-'+k,f[k]);});
   setText('gh-status-text','Connected to '+GH.owner+'/'+GH.repo+' (branch: '+GH.branch+'). Every SAVE writes data.json in this repo; GitHub Pages updates the live site in about 1 minute.');
   $('gh-repo-link').href='https://github.com/'+GH.owner+'/'+GH.repo;
-  renderAdminProjects();renderAdminTestimonials();renderAdminExp();renderSkillsAdmin();
+  renderAdminProjects();renderAdminTestimonials();renderAdminExp();renderAdminDip();renderSkillsAdmin();
 }
 
 /* generic list helpers */
@@ -1603,6 +1670,40 @@ $('te-stars').addEventListener('click',function(e){var b=e.target.closest('[data
 function openTEditor(id){var t=id!=null?D.testimonials.find(function(x){return x.id===id;}):null;TE.id=t?t.id:null;setText('te-heading',t?'// EDIT_TESTIMONIAL':'// NEW_TESTIMONIAL');['name','role','project','quote','emoji'].forEach(function(k){setVal('te-'+k,t?t[k]:'');});setImg('te-photo',t?t.photo:'',t?t.photoFrame:null);setTEStars(t?t.stars||5:5);$('t-modal').classList.add('open');$('t-modal').scrollTop=0;}
 function closeTEditor(){$('t-modal').classList.remove('open');}
 function saveTestimonial(){var name=val('te-name');if(!name){showToast('Name required',true);return;}var t=TE.id!=null?D.testimonials.find(function(x){return x.id===TE.id;}):null,isNew=!t;if(isNew)t={id:D.nextTId++};var img=getImg('te-photo');Object.assign(t,{name:name,role:val('te-role'),project:val('te-project'),quote:val('te-quote'),emoji:val('te-emoji'),photo:img.url,photoFrame:img.frame,stars:TE.stars});if(isNew)D.testimonials.push(t);closeTEditor();renderAdminTestimonials();renderCarousel();pushData('Update testimonial: '+name);}
+
+
+/* ═══════════ CREATIVE PLAYGROUND ═══════════ */
+var CR_KIND={image:'IMAGE',pdf:'PDF',video:'VIDEO'};
+function ytId(u){var m=String(u||'').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:'';}
+function applyCreative(){
+  var C=D.creative||{},gs=(C.groups||[]).filter(function(g){return g.items&&g.items.length;}),yt=ytId(C.video);
+  $('creative').style.display=(gs.length||yt)?'':'none';
+  setText('cr-sub',C.sub||'');
+  var h=gs.map(function(g,gi){return'<div class="cr-group"><div class="cr-head"><h3>'+esc(g.title)+'</h3><span>'+g.items.length+' WORKS</span></div><div class="cr-row"><button class="cr-arrow l" data-crs="-1" aria-label="Scroll left">←</button><div class="cr-track">'
+    +g.items.map(function(it,ii){var th=media(it.thumb)||('https://drive.google.com/thumbnail?id='+it.drive+'&sz=w600');return'<button class="cr-item" data-cg="'+gi+'" data-ci="'+ii+'" aria-label="Open '+esc(it.title)+'"><div class="cr-thumb"><img src="'+esc(th)+'" alt="" loading="lazy"/>'+(it.kind!=='image'?'<span class="cr-kind">'+(CR_KIND[it.kind]||'')+'</span>':'')+(it.kind==='video'?'<span class="cr-play"><i>▶</i></span>':'')+'</div><div class="cr-title">'+esc(it.title)+'</div></button>';}).join('')
+    +'</div><button class="cr-arrow r" data-crs="1" aria-label="Scroll right">→</button></div></div>';}).join('');
+  if(yt)h+='<div class="cr-group"><div class="cr-head"><h3>'+esc(C.videoTitle||'My Unity Games Compilation')+'</h3><span>VIDEO</span></div><div class="cr-video"><iframe src="https://www.youtube-nocookie.com/embed/'+yt+'?rel=0" title="'+esc(C.videoTitle||'Unity games')+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>';
+  $('cr-groups').innerHTML=h;
+}
+$('cr-groups').addEventListener('click',function(e){
+  var a=e.target.closest('[data-crs]');if(a){var t=a.parentNode.querySelector('.cr-track');t.scrollBy({left:(+a.dataset.crs)*t.clientWidth*.8,behavior:'smooth'});return;}
+  var b=e.target.closest('.cr-item');if(!b)return;var it=D.creative.groups[+b.dataset.cg].items[+b.dataset.ci];if(!it)return;
+  var view='https://drive.google.com/file/d/'+it.drive+'/view';
+  if(it.kind==='image')openFS(regFS('https://lh3.googleusercontent.com/d/'+it.drive+'=w2000',it.title,view,'image'));
+  else openFS(regFS('https://drive.google.com/file/d/'+it.drive+'/preview',it.title,view,'embed'));
+});
+
+/* ═══════════ DIPLOMAS ═══════════ */
+function applyDiplomas(){
+  var ed=D.education||[];$('diplomas').style.display=ed.length?'':'none';
+  $('dip-grid').innerHTML=ed.map(function(x,i){var im=media(x.image);return'<div class="dip-card">'+(im?'<div class="dip-img" data-dip="'+i+'"><img src="'+esc(im)+'" alt="'+esc(x.title)+'" loading="lazy"/></div>':'')+'<div class="dip-body">'+(x.year?'<div class="dip-year">'+esc(x.year)+'</div>':'')+'<div class="dip-title">'+esc(x.title)+'</div>'+(x.school?'<div class="dip-school">'+esc(x.school)+'</div>':'')+(x.desc?'<div class="dip-desc">'+esc(x.desc)+'</div>':'')+'</div></div>';}).join('');
+}
+$('dip-grid').addEventListener('click',function(e){var d=e.target.closest('[data-dip]');if(!d)return;var x=D.education[+d.dataset.dip];openFS(regFS(media(x.image),x.title,fileUrl(x.image),'image'));});
+var DPI=-1;
+function renderAdminDip(){var el=$('admin-dip-list'),ed=D.education;el.innerHTML=ed.length?ed.map(function(x,i){return'<div class="admin-list-item"><div class="admin-item-info"><h4>'+esc(x.title)+'</h4><span>'+esc([x.school,x.year].filter(Boolean).join(' · '))+'</span></div><button class="btn-icon" data-da="up" data-i="'+i+'"'+(i===0?' disabled':'')+'>↑</button><button class="btn-icon" data-da="down" data-i="'+i+'"'+(i===ed.length-1?' disabled':'')+'>↓</button><button class="btn-icon" data-da="edit" data-i="'+i+'">✏</button><button class="btn-icon del" data-da="del" data-i="'+i+'">✕</button></div>';}).join(''):'<div class="hint">No diplomas yet (the section is hidden until you add one).</div>';}
+$('admin-dip-list').addEventListener('click',function(e){var b=e.target.closest('[data-da]');if(!b)return;var i=+b.dataset.i,a=b.dataset.da;if(a==='edit'){var x=D.education[i];DPI=i;setVal('dp-title',x.title);setVal('dp-school',x.school);setVal('dp-year',x.year);setVal('dp-img',x.image);setVal('dp-desc',x.desc);setText('dp-save-btn','✓ UPDATE & PUBLISH');return;}if(a==='del'){if(!confirm('Delete?'))return;D.education.splice(i,1);}else if(!moveItem(D.education,i,a==='up'?-1:1))return;renderAdminDip();applyDiplomas();pushData('Update diplomas');});
+$('dp-img').addEventListener('change',function(){smartUrlInput(this);});
+function saveDip(){var t=val('dp-title');if(!t){showToast('Title required',true);return;}var x={title:t,school:val('dp-school'),year:val('dp-year'),image:val('dp-img'),desc:val('dp-desc')};if(DPI>-1){x.id=D.education[DPI].id;D.education[DPI]=x;}else{x.id=D.education.reduce(function(m,e){return Math.max(m,+e.id||0);},400)+1;D.education.push(x);}DPI=-1;['dp-title','dp-school','dp-year','dp-img','dp-desc'].forEach(function(i){setVal(i,'');});setText('dp-save-btn','+ ADD DIPLOMA');renderAdminDip();applyDiplomas();pushData('Update diplomas');}
 
 /* ═══════════ EXPERIENCE ADMIN ═══════════ */
 var EXI=-1;
