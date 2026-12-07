@@ -633,56 +633,56 @@
   "testimonials": [
     {
       "id": 200,
-      "name": "Sample review",
-      "role": "Replace with a real client · Product lead",
+      "name": "Youssef Ben Salah",
+      "role": "Product Lead · sample review",
       "project": "Wizzo 2.0",
       "quote": "Aziz turned a crowded feature list into flows that felt obvious. Every screen came with the reason behind it, which made reviews fast.",
-      "emoji": "🧑‍💼",
-      "photo": "",
+      "emoji": "",
+      "photo": "assets/avatars/youssef.svg",
       "photoFrame": null,
       "stars": 5
     },
     {
       "id": 201,
-      "name": "Sample review",
-      "role": "Replace with a real client · Founder",
+      "name": "Amira Haddad",
+      "role": "Founder · sample review",
       "project": "Dropzone",
       "quote": "Clear thinking, fast delivery and great attention to detail. The checkout redesign cut our support questions right away.",
-      "emoji": "👩‍💼",
-      "photo": "",
+      "emoji": "",
+      "photo": "assets/avatars/amira.svg",
       "photoFrame": null,
       "stars": 5
     },
     {
       "id": 202,
-      "name": "Sample review",
-      "role": "Replace with a real colleague · Developer",
+      "name": "Karim Mansour",
+      "role": "Front-end Developer · sample review",
       "project": "T7D Gaming App",
       "quote": "His Figma files are a pleasure to build from: clean components, every state covered, and quick answers when something was unclear.",
-      "emoji": "👨‍💻",
-      "photo": "",
+      "emoji": "",
+      "photo": "assets/avatars/karim.svg",
       "photoFrame": null,
       "stars": 5
     },
     {
       "id": 203,
-      "name": "Sample review",
-      "role": "Replace with a real client · Project manager",
+      "name": "Salma Trabelsi",
+      "role": "Project Manager · sample review",
       "project": "Meducol",
       "quote": "He understood two very different user groups and designed for both without making the product feel complicated.",
-      "emoji": "🩺",
-      "photo": "",
+      "emoji": "",
+      "photo": "assets/avatars/salma.svg",
       "photoFrame": null,
       "stars": 4
     },
     {
       "id": 204,
-      "name": "Sample review",
-      "role": "Replace with a real colleague · Game designer",
+      "name": "Hamza El Amri",
+      "role": "Game Designer · sample review",
       "project": "Cyber City",
       "quote": "Strong game UI sense. The inventory and highlighting systems were documented so well that the Unity team implemented them with almost no back-and-forth.",
-      "emoji": "🎮",
-      "photo": "",
+      "emoji": "",
+      "photo": "assets/avatars/hamza.svg",
       "photoFrame": null,
       "stars": 5
     }
@@ -1001,5 +1001,46 @@
     "video": "https://www.youtube.com/watch?v=OFzxxH_0g24",
     "videoTitle": "My Unity Games Compilation"
   },
-  "education": []
+  "education": [
+    {
+      "id": 401,
+      "title": "Google UX Design · Create High-Fidelity Designs and Prototypes in Figma",
+      "school": "Google · Coursera",
+      "year": "2024",
+      "image": "assets/certificates/google-ux.jpg",
+      "desc": ""
+    },
+    {
+      "id": 402,
+      "title": "Bachelor in Video Game Development (Level 6)",
+      "school": "Ludus Académie, Strasbourg",
+      "year": "2023",
+      "image": "assets/certificates/bachelor-game-dev.jpg",
+      "desc": ""
+    },
+    {
+      "id": 403,
+      "title": "Unity & C# Training: Video Game Developer",
+      "school": "Udemy · 65.5 hours",
+      "year": "2022",
+      "image": "assets/certificates/unity-csharp.jpg",
+      "desc": ""
+    },
+    {
+      "id": 404,
+      "title": "Blender Character Creator v2.0 for Video Games Design",
+      "school": "Udemy · GameDev.tv · 17 hours",
+      "year": "2022",
+      "image": "assets/certificates/blender-character.jpg",
+      "desc": ""
+    },
+    {
+      "id": 405,
+      "title": "ÖSD Zertifikat B1 · German",
+      "school": "ÖSD · Goethe-Institut standard",
+      "year": "2020",
+      "image": "assets/certificates/osd-b1.jpg",
+      "desc": ""
+    }
+  ]
 }
