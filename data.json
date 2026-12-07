@@ -1,0 +1,105 @@
+{
+  "identity": {
+    "firstname": "AZIZ",
+    "lastname": "KHEDIM",
+    "role": "UX_UI_DESIGNER",
+    "location": "BASED IN TUNISIA · WORLDWIDE",
+    "navlogo": "AK_PORTFOLIO",
+    "exp": 4,
+    "heroImg": "https://lh3.googleusercontent.com/d/1d92mZXHKJ4ekhNXUiisCLMvniH8x0TM9",
+    "heroImgFrame": null,
+    "aboutImg": "https://lh3.googleusercontent.com/d/1d92mZXHKJ4ekhNXUiisCLMvniH8x0TM9",
+    "aboutImgFrame": null,
+    "footerCopy": "// © 2026 AZIZ_KHEDIM. DESIGNED_AND_BUILT_BY_ME.",
+    "cvUrl": "",
+    "glitchPhotos": [],
+    "glitchMode": "ordered",
+    "glitchInterval": 4000,
+    "glitchDuration": 600
+  },
+  "hero": {
+    "badge": "AVAILABLE FOR WORK",
+    "tagline": "I design digital products that are fast, clear, and built for real people.",
+    "btn1": "VIEW_WORK →",
+    "btn2": "GET_IN_TOUCH",
+    "stat1lbl": "projects",
+    "stat2lbl": "years_exp",
+    "stat3val": "4.8★",
+    "stat3lbl": "avg_rating",
+    "stat4val": "8+",
+    "stat4lbl": "tools"
+  },
+  "sections": {
+    "projLabel": "// PORTFOLIO",
+    "projEm": "Work",
+    "projSub": "Case studies, Figma prototypes and product design work.",
+    "processLabel": "// HOW_I_WORK",
+    "processEm": "Process",
+    "processSub": "A research-first workflow that turns real user problems into shipped, tested products.",
+    "aboutLabel": "// ABOUT_ME",
+    "aboutEm": "Purpose",
+    "bio1": "I am a UX/UI designer based in Tunisia, working with clients worldwide.",
+    "bio2": "My approach is always research-first. I build for real users, not assumptions.",
+    "skillsLabel": "// SKILLS_AND_TOOLS",
+    "expLabel": "// EXPERIENCE",
+    "contactLabel": "// CONTACT",
+    "ctaTitle": "Let's build something",
+    "ctaEm": "clear",
+    "ctaSub": "Open to full-time roles and freelance projects. I usually reply within 24 hours.",
+    "navWork": "work",
+    "navAbout": "about",
+    "navContact": "contact",
+    "navCta": "hire_me",
+    "footerWorkLink": "work"
+  },
+  "process": [
+    {
+      "title": "Research",
+      "desc": "User interviews, audits and data to understand the real problem."
+    },
+    {
+      "title": "Define",
+      "desc": "Personas, journeys and clear goals the whole team agrees on."
+    },
+    {
+      "title": "Design",
+      "desc": "Wireframes to high-fidelity UI and interactive Figma prototypes."
+    },
+    {
+      "title": "Test & Iterate",
+      "desc": "Usability tests and metrics to validate, then refine and ship."
+    }
+  ],
+  "contact": {
+    "phone": "",
+    "email": "aziz@email.com",
+    "linkedinUrl": "https://linkedin.com",
+    "linkedinText": "LinkedIn"
+  },
+  "skills": [
+    "Figma",
+    "UX Research",
+    "Prototyping",
+    "Usability Testing",
+    "Design Systems",
+    "Mobile First",
+    "Accessibility",
+    "HTML/CSS"
+  ],
+  "filters": {
+    "all": "ALL",
+    "collection": "COLLECTIONS",
+    "casestudy": "CASE_STUDY",
+    "video": "VIDEO",
+    "pdf": "PDF",
+    "image": "IMAGE",
+    "figma": "FIGMA"
+  },
+  "experience": [],
+  "projects": [],
+  "testimonials": [],
+  "nextId": 10,
+  "nextSubId": 100,
+  "nextTId": 200,
+  "nextExpId": 300
+}
