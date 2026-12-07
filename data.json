@@ -735,10 +735,10 @@
     },
     {
       "id": 17,
-      "type": "figma",
+      "type": "collection",
       "title": "E-Market",
-      "desc": "An e-commerce website: home, category carousel, product detail (fullscreen and modal), reviews and authentication.",
-      "url": "https://www.figma.com/design/ULKhETHdl88lQE4K5t4Eit/E-Market",
+      "desc": "A marketplace website for shoppers and sellers, designed from paper sketches to a hi-fi prototype: home, category carousel, product page and quick view, reviews and sign-up.",
+      "url": "",
       "cover": "assets/covers/emarket.jpg",
       "coverFrame": null,
       "emoji": "🛍️",
@@ -747,9 +747,40 @@
       "tags": [
         "Web",
         "E-commerce",
-        "Prototype"
+        "Marketplace"
       ],
-      "subs": [],
+      "subs": [
+        {
+          "id": 124,
+          "type": "casestudy",
+          "title": "Case study",
+          "desc": "From paper sketch to hi-fi, decision by decision.",
+          "url": "case-studies/emarket/",
+          "cover": "assets/covers/emarket-casestudy.jpg",
+          "coverFrame": null,
+          "emoji": "",
+          "date": "",
+          "featured": false,
+          "tags": [],
+          "subs": []
+        },
+        {
+          "id": 125,
+          "type": "figma",
+          "title": "Figma file",
+          "desc": "An e-commerce website: home, category carousel, product detail (fullscreen and modal), reviews and authentication.",
+          "url": "https://www.figma.com/design/ULKhETHdl88lQE4K5t4Eit/E-Market",
+          "cover": "assets/covers/emarket-figma.jpg",
+          "coverFrame": null,
+          "emoji": "",
+          "date": "",
+          "featured": false,
+          "tags": [],
+          "subs": [],
+          "figmaOpen": "",
+          "figmaScaling": "contain"
+        }
+      ],
       "role": "UX/UI Designer",
       "timeline": "",
       "team": "",
@@ -758,9 +789,7 @@
       "problem": "",
       "process": "",
       "solution": "",
-      "results": "",
-      "figmaOpen": "",
-      "figmaScaling": "contain"
+      "results": ""
     }
   ],
   "testimonials": [
@@ -821,7 +850,7 @@
     }
   ],
   "nextId": 23,
-  "nextSubId": 124,
+  "nextSubId": 126,
   "nextTId": 205,
   "nextExpId": 300,
   "creative": {

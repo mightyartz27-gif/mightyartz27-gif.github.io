@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Market — UX Case Study · Aziz Khedim</title>
+<style>
+@font-face{font-family:'Mont';src:url(../fonts/montserrat-var.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Mont';src:url(../fonts/montserrat-italic-var.woff2) format('woff2');font-weight:100 900;font-style:italic}
+:root{--bl:#006fdf;--bl2:#3399ff;--bl3:#e5f1ff;--ye:#ffd900;--ye2:#fff6c2;--nv:#001933;--nv2:#161c2d;--co:#ea6d5f;--co2:#c84a49;--gr:#14ae5c;--gr2:#e3f6ec;--am:#f2a93b;--am2:#fdf3e2;--bg:#f6f8fb;--wh:#fff;--tx:#161c2d;--tx2:#55607a;--mu:#8d96aa;--line:#e3e8f0}
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:1600px 900px;margin:0}
+html{background:#d9dee7}
+body{font-family:'Mont',sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+.slide{width:1600px;height:900px;position:relative;overflow:hidden;background:var(--bg);page-break-after:always;break-after:page;margin:0 auto}
+@media screen{body{padding:24px 0}.slide{margin:0 auto 24px;border-radius:18px;box-shadow:0 30px 80px rgba(9,32,80,.18)}}
+.in{position:relative;z-index:1;height:100%;padding:56px 72px}
+.deco{position:absolute;inset:0;pointer-events:none}
+.deco::before{content:'';position:absolute;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(0,111,223,.12),transparent 65%);top:-320px;right:-220px}
+.deco::after{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(9,32,80,.07) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:linear-gradient(120deg,transparent 40%,#000 100%);mask-image:linear-gradient(120deg,transparent 40%,#000 100%)}
+.brand{position:absolute;top:22px;left:40px;z-index:5;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mu);font-weight:800;letter-spacing:.14em}
+.brand img{height:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ye);color:var(--nv);font-weight:800;font-size:18px;padding:15px 30px;border-radius:999px;box-shadow:0 10px 26px rgba(255,217,0,.4)}
+.tagb{background:#e1515f!important}.taga{background:var(--bl)!important}
+.sk{border-radius:14px;overflow:hidden;box-shadow:0 20px 50px -18px rgba(0,25,51,.35);border:1px solid #dfe5ee;background:#fff}.sk img{display:block;width:100%}
+.nav{position:absolute;top:22px;right:40px;z-index:5;display:flex;gap:6px}
+.nav a{font-size:12px;font-weight:700;color:var(--tx2);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.nav a.on{background:var(--bl);color:#fff;border-color:var(--bl)}
+.foot{position:absolute;bottom:20px;left:40px;right:40px;z-index:5;display:flex;justify-content:space-between;font-size:12px;color:var(--mu);letter-spacing:.08em;font-weight:700}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--bl)}
+.kicker .num{color:var(--nv);background:var(--ye);border-radius:6px;padding:2px 9px;letter-spacing:.04em}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.02;color:var(--nv)}
+h2{font-size:50px;margin:14px 0 12px}
+h2 em{font-style:normal;color:var(--bl)}
+.lead{font-size:20px;line-height:1.55;color:var(--tx2)}
+.small{font-size:15px;color:var(--tx2);line-height:1.55}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 1px 2px rgba(9,32,80,.04)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--bl3);color:var(--bl);border:1px solid rgba(0,111,223,.2)}
+/* browser mockup */
+.br{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 0 rgba(9,32,80,.05),0 24px 60px -18px rgba(9,32,80,.35);border:1px solid #dfe5ee;width:var(--w,640px);flex-shrink:0}
+.br .bar{height:30px;background:#eef2f7;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid #e1e7ef}
+.br .bar i{width:10px;height:10px;border-radius:50%;background:#ff6b6b}
+.br .bar i:nth-child(2){background:#ffcc4d}.br .bar i:nth-child(3){background:#3ddc84}
+.br .bar span{margin-left:12px;flex:1;height:18px;border-radius:6px;background:#fff;font-size:10.5px;color:var(--mu);display:flex;align-items:center;padding-left:10px;font-weight:600}
+.br img{display:block;width:100%;height:auto}
+.label{position:absolute;z-index:3;font-size:11px;font-weight:900;letter-spacing:.12em;padding:4px 11px;border-radius:999px;background:var(--nv);color:#fff}
+/* decision text */
+.why{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.why .r{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:17px;line-height:1.5;color:var(--tx)}
+.why .r i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:800;background:var(--ye);color:var(--nv)}
+.why .r b{color:var(--nv)}
+.trade{margin-top:14px;padding:13px 17px;border-radius:14px;background:var(--am2);border:1px solid rgba(242,169,59,.4);font-size:15px;line-height:1.5;color:#6b4a12}
+.trade b{color:#a76a0c}
+.kpi{display:inline-flex;align-items:center;gap:14px;margin-top:14px;padding:11px 18px;border-radius:14px;background:var(--gr2);border:1px solid rgba(20,174,92,.3)}
+.kpi .v{font-size:32px;font-weight:900;color:var(--gr);line-height:1;letter-spacing:-.02em}
+.kpi .l{font-size:14px;color:#1d6b43;line-height:1.35;font-weight:600}
+.ph{position:relative}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:8px}
+</style>
+</head>
+<body>
+<section class="slide" id="s1"><div class="deco"></div>
+  <div class="in" style="display:grid;grid-template-columns:600px 1fr;gap:30px;align-items:center;padding-top:40px">
+    <div>
+      <img src="img/logo.png" alt="E-Market" style="height:64px">
+      <div style="margin-top:26px"><span class="pill">UX/UI CASE STUDY · E-COMMERCE · WEBSITE</span></div>
+      <h1 style="font-size:60px;margin-top:16px">One marketplace,<br><em style="font-style:normal;color:var(--bl)">two kinds of users.</em></h1>
+      <p class="lead" style="margin-top:16px;max-width:560px">Designing an e-commerce website from a paper sketch to a hi-fi prototype, for shoppers who want to find and buy fast, and sellers who want to open a shop.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;max-width:560px">
+        <div class="card" style="padding:13px 18px"><div class="small" style="font-weight:800;letter-spacing:.14em;font-size:11px">MY ROLE</div><div style="font-weight:700;font-size:17px;color:var(--nv)">UX/UI Designer</div></div>
+        <div class="card" style="padding:13px 18px"><div class="small" style="font-weight:800;letter-spacing:.14em;font-size:11px">PLATFORM</div><div style="font-weight:700;font-size:17px;color:var(--nv)">Desktop web</div></div>
+        <div class="card" style="padding:13px 18px"><div class="small" style="font-weight:800;letter-spacing:.14em;font-size:11px">SCOPE</div><div style="font-weight:700;font-size:17px;color:var(--nv)">Sketch → Lo-fi → Hi-fi</div></div>
+        <div class="card" style="padding:13px 18px"><div class="small" style="font-weight:800;letter-spacing:.14em;font-size:11px">STUDIO · TOOLS</div><div style="font-weight:700;font-size:17px;color:var(--nv)">Branding Routes · Figma</div></div>
+      </div>
+    </div>
+    <div style="position:relative;height:790px">
+      <div style="position:absolute;left:330px;top:70px;transform:rotate(3deg)"><div class="br" style="--w:470px"><div class="bar"><i></i><i></i><i></i><span>e-market.tn</span></div><img src="img/product.webp" alt=""></div></div>
+      <div style="position:absolute;left:20px;top:330px;z-index:2"><div class="br" style="--w:620px"><div class="bar"><i></i><i></i><i></i><span>e-market.tn</span></div><img src="img/home_top.webp" alt=""></div></div>
+    </div>
+  </div><div class="foot"><span>AZIZ KHEDIM · UX/UI DESIGNER</span><span></span></div></section>
+<section class="slide" id="s2"><div class="deco"></div><div class="brand"><img src="img/logo.png" alt=""></div><div class="nav"><a class="on">Brief</a><a>Users</a><a>Process</a><a>Decisions</a><a>Impact</a></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 640px;gap:50px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kicker"><span class="num">01</span>The brief</div>
+      <h2>Build a shop people <em>trust in seconds</em></h2>
+      <p class="lead">E-Market is a general marketplace: electronics, fashion, home, beauty, gaming. The site had to work for two audiences at once.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px">
+        <div class="card"><div style="font-weight:800;color:var(--nv);font-size:17px">Lots of categories</div><div class="small" style="margin-top:6px">Six big families of products on one home page, without turning it into a wall.</div></div>
+        <div class="card"><div style="font-weight:800;color:var(--nv);font-size:17px">Customers and sellers</div><div class="small" style="margin-top:6px">Two sign-up paths that must stay simple and never get mixed up.</div></div>
+        <div class="card"><div style="font-weight:800;color:var(--nv);font-size:17px">Trust</div><div class="small" style="margin-top:6px">A new shop has no reputation yet: reviews, sellers and guarantees must be visible.</div></div>
+        <div class="card"><div style="font-weight:800;color:var(--nv);font-size:17px">Fast decisions</div><div class="small" style="margin-top:6px">Compare and add to cart from a list, without opening every product.</div></div>
+      </div>
+      <div class="card" style="margin-top:12px;border-color:var(--ye);background:var(--ye2)"><div style="font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--nv)">HOW MIGHT WE…</div><div style="font-weight:700;font-size:18px;color:var(--nv);margin-top:4px;line-height:1.4">…let shoppers browse many categories quickly, and let sellers join, without making either feel lost?</div></div>
+    </div>
+    <div style="position:relative;height:720px">
+      <div style="position:absolute;left:0;top:40px;transform:rotate(-2deg)"><span class="label " style="top:-12px;left:16px">PAPER SKETCH</span><div class="sk" style="width:470px"><img src="img/sketch.webp" alt=""></div></div>
+      <div style="position:absolute;left:110px;top:380px;z-index:2"><span class="label taga" style="top:-12px;left:16px">HI-FI</span><div class="br" style="--w:520px"><div class="bar"><i></i><i></i><i></i><span>e-market.tn</span></div><img src="img/home_top.webp" alt=""></div></div>
+    </div>
+  </div><div class="foot"><span>E-MARKET · AZIZ KHEDIM</span><span>02</span></div></section>
+<section class="slide" id="s3"><div class="deco"></div><div class="brand"><img src="img/logo.png" alt=""></div><div class="nav"><a>Brief</a><a class="on">Users</a><a>Process</a><a>Decisions</a><a>Impact</a></div>
+  <div class="in" style="padding-top:90px;display:flex;flex-direction:column;justify-content:center">
+    <div class="kicker"><span class="num">02</span>Who I designed for</div>
+    <h2>Three people, <em>one storefront</em></h2>
+    <p class="lead" style="max-width:1050px">Proto-personas that guided every screen, from the home page to sign-up.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:12px"><div style="width:52px;height:52px;border-radius:14px;background:#006fdf;color:#fff;font:800 20px/52px 'Mont';text-align:center">S</div><div><b style="font-size:19px;color:var(--nv)">Sarra, 26</b><div style="font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--mu)">THE QUICK SHOPPER</div></div></div>
+        <p class="small" style="margin-top:12px;font-style:italic;color:var(--nv)">"I know what I want. Show me the price, the reviews, and let me add it to my cart."</p>
+        <p class="small" style="margin-top:10px"><b style="color:var(--bl)">Wants</b> search, clear prices, quick view<br><b style="color:#e1515f">Hates</b> opening ten tabs to compare</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:12px"><div style="width:52px;height:52px;border-radius:14px;background:#001933;color:#fff;font:800 20px/52px 'Mont';text-align:center">K</div><div><b style="font-size:19px;color:var(--nv)">Karim, 41</b><div style="font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--mu)">THE CAREFUL BUYER</div></div></div>
+        <p class="small" style="margin-top:12px;font-style:italic;color:var(--nv)">"I only buy if other people liked it and I know who is selling."</p>
+        <p class="small" style="margin-top:10px"><b style="color:var(--bl)">Wants</b> reviews, seller name, guarantees<br><b style="color:#e1515f">Hates</b> unknown shops with no ratings</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:12px"><div style="width:52px;height:52px;border-radius:14px;background:#ffd900;color:#001933;font:800 20px/52px 'Mont';text-align:center">A</div><div><b style="font-size:19px;color:var(--nv)">Amira, 33</b><div style="font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--mu)">THE NEW SELLER</div></div></div>
+        <p class="small" style="margin-top:12px;font-style:italic;color:var(--nv)">"I make handmade bags and I want my own shop online, without paperwork."</p>
+        <p class="small" style="margin-top:10px"><b style="color:var(--bl)">Wants</b> a short seller sign-up, a business account<br><b style="color:#e1515f">Hates</b> forms made for customers, not for her</p>
+      </div>
+    </div>
+  </div><div class="foot"><span>E-MARKET · AZIZ KHEDIM</span><span>03</span></div></section>
+<section class="slide" id="s4"><div class="deco"></div><div class="brand"><img src="img/logo.png" alt=""></div><div class="nav"><a>Brief</a><a>Users</a><a class="on">Process</a><a>Decisions</a><a>Impact</a></div>
+  <div class="in" style="padding-top:84px;display:flex;flex-direction:column">
+    <div class="kicker"><span class="num">03</span>Process</div>
+    <h2 style="font-size:44px">From paper <em>to a design system</em></h2>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:6px">
+      <div class="card" style="padding:14px"><div style="font-weight:800;color:var(--bl);font-size:13px">01 · SKETCH</div><div class="small" style="font-size:13.5px;margin-top:4px">Paper wireframes to try layouts fast, like cards vs round icons.</div></div>
+      <div class="card" style="padding:14px"><div style="font-weight:800;color:var(--bl);font-size:13px">02 · LO-FI</div><div class="small" style="font-size:13.5px;margin-top:4px">Grey and blue screens to fix the structure of every form.</div></div>
+      <div class="card" style="padding:14px"><div style="font-weight:800;color:var(--bl);font-size:13px">03 · HI-FI</div><div class="small" style="font-size:13.5px;margin-top:4px">Navy, blue and yellow, Montserrat, real photos and products.</div></div>
+      <div class="card" style="padding:14px"><div style="font-weight:800;color:var(--bl);font-size:13px">04 · USER FLOWS</div><div class="small" style="font-size:13.5px;margin-top:4px">Every state: empty, typing, error, loading, success.</div></div>
+      <div class="card" style="padding:14px"><div style="font-weight:800;color:var(--bl);font-size:13px">05 · COMPONENTS</div><div class="small" style="font-size:13.5px;margin-top:4px">Buttons, toggles, cards and alerts reused on every page.</div></div>
+    </div>
+    <div style="position:relative;flex:1;margin-top:26px">
+      <div style="position:absolute;left:0;top:20px"><span class="label " style="top:-12px;left:16px">SKETCH</span><div class="sk" style="width:270px"><img src="img/sketch.webp" alt=""></div></div>
+      <div style="position:absolute;left:300px;top:20px"><span class="label " style="top:-12px;left:16px">LO-FI</span><div class="sk" style="width:330px"><img src="img/lofi_login.webp" alt=""></div></div>
+      <div style="position:absolute;left:660px;top:20px"><span class="label taga" style="top:-12px;left:16px">HI-FI</span><div class="br" style="--w:380px"><div class="bar"><i></i><i></i><i></i><span>e-market.tn</span></div><img src="img/login.webp" alt=""></div></div>
+      <div style="position:absolute;left:1070px;top:20px"><span class="label tagb" style="top:-12px;left:16px">FLOW · ERROR STATE</span><div class="br" style="--w:300px"><div class="bar"><i></i><i></i><i></i><span>e-market.tn</span></div><img src="img/error.webp" alt=""></div></div>
+      <div style="position:absolute;left:1300px;top:150px;z-index:2"><span class="label " style="top:-12px;left:16px">COMPONENTS</span><div class="sk" style="width:150px"><img src="img/components.webp" alt=""></div></div>
+    </div>
+  </div><div class="foot"><span>E-MARKET · AZIZ KHEDIM</span><span>04</span></div></section>
+<section class="slide" id="s5"><div class="deco"></div><div class="brand"><img src="img/logo.png" alt=""></div><div class="nav"><a>Brief</a><a>Users</a><a>Process</a><a class="on">Decisions</a><a>Impact</a></div><div class="in" style="display:grid;grid-template-columns:800px 1fr;gap:48px;align-items:center;padding-top:80px"><div style="position:relative;height:720px"><div style="position:absolute;left:0;top:0;width:320px;height:720px;overflow:hidden;border-radius:14px;padding:16px 8px 0"><div style="position:absolute;left:8px;top:16px"><span class="label " style="top:-12px;left:16px">FULL PAGE</span><div class="sk" style="width:300px"><img src="img/home_full.webp" alt=""></div></div></div><div style="position:absolute;left:330px;top:200px"><div class="br" style="--w:470px"><div class="bar"><i></i><i></i><i></i><span>e-market.tn</span></div><img src="img/home_top.webp" alt=""></div></div></div><div><div class="kicker"><span class="num">D1</span>Decision · Home page</div><h2>A home page that <em>guides the eye</em></h2><div class="why"><div class="r"><i>1</i><div>A navy <b>header</b> with one big search and a category filter, and a yellow <b>Shop By Category</b> button on the blue menu bar.</div></div><div class="r"><i>2</i><div>A strong <b>hero banner</b> with one product and one yellow "Shop Now" button.</div></div><div class="r"><i>3</i><div>Sections take turns: <b>Best Sellers</b>, promo banners, <b>New Products</b>, so long scrolling never feels repetitive.</div></div><div class="r"><i>4</i><div>Three card sizes (big, medium, mini) give rhythm and let the page show more products.</div></div></div><div class="kpi"><div class="v">+30%</div><div class="l">home → product clicks<br>metric to track</div></div></div></div><div class="foot"><span>E-MARKET · AZIZ KHEDIM</span><span>05</span></div></section>
+<section class="slide" id="s6"><div class="deco"></div><div class="brand"><img src="img/logo.png" alt=""></div><div class="nav"><a>Brief</a><a>Users</a><a>Process</a><a class="on">Decisions</a><a>Impact</a></div><div class="in" style="display:grid;grid-template-columns:1fr 800px;gap:48px;align-items:center;padding-top:80px"><div><div class="kicker"><span class="num">D2</span>Decision · Category carousel</div><h2>Six families, <em>one glance</em></h2><div class="why"><div class="r"><i>1</i><div>I sketched <b>cards vs round icons</b> on paper, then tested five hi-fi versions: photos, cut-outs, squares and circles.</div></div><div class="r"><i>2</i><div>Round, cut-out products won: they read fastest and keep the page light.</div></div><div class="r"><i>3</i><div>The carousel shows <b>7 categories</b> at a time with arrows for more.</div></div><div class="r"><i>4</i><div>On hover, a <b>yellow ring</b> marks the category and the arrows turn yellow, so the user always knows what will open.</div></div></div><div class="kpi"><div class="v">−25%</div><div class="l">time to reach a category<br>metric to track</div></div></div><div style="position:relative;height:720px"><div style="position:absolute;left:0;top:20px"><span class="label " style="top:-12px;left:16px">SKETCH</span><div class="sk" style="width:420px"><img src="img/sketch.webp" alt=""></div></div><div style="position:absolute;left:450px;top:0"><span class="label taga" style="top:-12px;left:16px">5 HI-FI VERSIONS</span><div class="sk" style="width:330px"><img src="img/cats_hifi.webp" alt=""></div></div><div style="position:absolute;left:60px;top:520px;z-index:2"><span class="label " style="top:-12px;left:16px">FINAL · HOVER STATE</span><div class="sk" style="width:620px"><img src="img/cats_flow.webp" alt=""></div></div></div></div><div class="foot"><span>E-MARKET · AZIZ KHEDIM</span><span>06</span></div></section>
+<section class="slide" id="s7"><div class="deco"></div><div class="brand"><img src="img/logo.png" alt=""></div><div class="nav"><a>Brief</a><a>Users</a><a>Process</a><a class="on">Decisions</a><a>Impact</a></div><div class="in" style="display:grid;grid-template-columns:800px 1fr;gap:48px;align-items:center;padding-top:80px"><div style="position:relative;height:720px"><div style="position:absolute;left:0;top:10px"><span class="label taga" style="top:-12px;left:16px">FULL PAGE</span><div class="br" style="--w:380px"><div class="bar"><i></i><i></i><i></i><span>e-market.tn</span></div><img src="img/product.webp" alt=""></div></div><div style="position:absolute;left:330px;top:330px;z-index:2"><span class="label " style="top:-12px;left:16px">QUICK VIEW</span><div class="sk" style="width:470px"><img src="img/modal.webp" alt=""></div></div></div><div><div class="kicker"><span class="num">D3</span>Decision · Product detail</div><h2>Full page <em>or quick view</em></h2><div class="why"><div class="r"><i>1</i><div>From any card, the eye icon opens a <b>quick-view modal</b>: photos, colours, quantity and Add To Cart, without leaving the list.</div></div><div class="r"><i>2</i><div>The <b>full product page</b> adds sizes, description and reviews for people who need more.</div></div><div class="r"><i>3</i><div>The old price is crossed out with a yellow <b>-50%</b> badge, so the deal is clear before reading.</div></div><div class="r"><i>4</i><div>The <b>seller name</b> and star rating sit under the title, because Karim checks who sells before he buys.</div></div></div><div class="kpi"><div class="v">+20%</div><div class="l">add-to-cart rate from lists<br>metric to track</div></div></div></div><div class="foot"><span>E-MARKET · AZIZ KHEDIM</span><span>07</span></div></section>
+<section class="slide" id="s8"><div class="deco"></div><div class="brand"><img src="img/logo.png" alt=""></div><div class="nav"><a>Brief</a><a>Users</a><a>Process</a><a class="on">Decisions</a><a>Impact</a></div><div class="in" style="display:grid;grid-template-columns:1fr 840px;gap:48px;align-items:center;padding-top:80px"><div><div class="kicker"><span class="num">D4</span>Decision · Customer or seller</div><h2>Two accounts, <em>one simple form</em></h2><div class="why"><div class="r"><i>1</i><div>A <b>Customer / Seller</b> toggle sits at the top of sign-up, so each person picks their path first.</div></div><div class="r"><i>2</i><div>Customers get <b>Google, Facebook and Apple</b> sign-up; sellers get a business email, because a shop needs a work account.</div></div><div class="r"><i>3</i><div>Each path has its <b>own photo and its own button</b>, so nobody creates the wrong kind of account.</div></div><div class="r"><i>4</i><div>The lo-fi had <b>4 seller fields</b>; the hi-fi asks for 2 and leaves the rest for later.</div></div></div><div class="kpi"><div class="v">+35%</div><div class="l">seller sign-ups completed<br>metric to track</div></div></div><div style="position:relative;height:720px"><div style="position:absolute;left:0;top:0"><span class="label tagb" style="top:-12px;left:16px">LO-FI</span><div class="sk" style="width:380px"><img src="img/lofi_biz.webp" alt=""></div></div><div style="position:absolute;left:400px;top:120px;z-index:2"><span class="label taga" style="top:-12px;left:16px">HI-FI · CUSTOMER</span><div class="br" style="--w:420px"><div class="bar"><i></i><i></i><i></i><span>e-market.tn</span></div><img src="img/signup.webp" alt=""></div></div><div style="position:absolute;left:60px;top:400px;z-index:3"><span class="label taga" style="top:-12px;left:16px">HI-FI · SELLER</span><div class="br" style="--w:420px"><div class="bar"><i></i><i></i><i></i><span>e-market.tn</span></div><img src="img/seller.webp" alt=""></div></div></div></div><div class="foot"><span>E-MARKET · AZIZ KHEDIM</span><span>08</span></div></section>
+<section class="slide" id="s9"><div class="deco"></div><div class="brand"><img src="img/logo.png" alt=""></div><div class="nav"><a>Brief</a><a>Users</a><a>Process</a><a class="on">Decisions</a><a>Impact</a></div><div class="in" style="display:grid;grid-template-columns:720px 1fr;gap:48px;align-items:center;padding-top:80px"><div style="position:relative;height:720px"><div style="position:absolute;left:0;top:0"><span class="label tagb" style="top:-12px;left:16px">ERROR STATE</span><div class="br" style="--w:430px"><div class="bar"><i></i><i></i><i></i><span>e-market.tn</span></div><img src="img/error.webp" alt=""></div></div><div style="position:absolute;left:470px;top:0"><span class="label " style="top:-12px;left:16px">BUTTON STATES</span><div class="sk" style="width:220px"><img src="img/components.webp" alt=""></div></div><div style="position:absolute;left:0;top:330px"><span class="label tagb" style="top:-12px;left:16px">LO-FI</span><div class="sk" style="width:330px"><img src="img/lofi_forgot.webp" alt=""></div></div><div style="position:absolute;left:300px;top:460px;z-index:2"><span class="label taga" style="top:-12px;left:16px">HI-FI</span><div class="br" style="--w:380px"><div class="bar"><i></i><i></i><i></i><span>e-market.tn</span></div><img src="img/forgot.webp" alt=""></div></div></div><div><div class="kicker"><span class="num">D5</span>Decision · Forms &amp; errors</div><h2>Errors that <em>help, not punish</em></h2><div class="why"><div class="r"><i>1</i><div>Each field shows its error <b>under the field, in red</b>, with what to fix: "at least 8 characters with a number or symbol".</div></div><div class="r"><i>2</i><div>The main button stays <b>pale yellow</b> until the form is valid, then turns full yellow.</div></div><div class="r"><i>3</i><div>Every button has 4 states: normal, pressed, disabled and <b>loading</b>.</div></div><div class="r"><i>4</i><div>Forgot password went from a lo-fi page to a <b>single card</b> with one field and a way back to login.</div></div></div><div class="kpi"><div class="v">−40%</div><div class="l">failed sign-up attempts<br>metric to track</div></div></div></div><div class="foot"><span>E-MARKET · AZIZ KHEDIM</span><span>09</span></div></section>
+<section class="slide" id="s10"><div class="deco"></div><div class="brand"><img src="img/logo.png" alt=""></div><div class="nav"><a>Brief</a><a>Users</a><a>Process</a><a class="on">Decisions</a><a>Impact</a></div><div class="in" style="display:grid;grid-template-columns:1fr 760px;gap:48px;align-items:center;padding-top:80px"><div><div class="kicker"><span class="num">D6</span>Decision · Reviews</div><h2>Let other buyers <em>do the talking</em></h2><div class="why"><div class="r"><i>1</i><div>Every product shows its <b>stars and number of reviews</b> next to the title.</div></div><div class="r"><i>2</i><div>Reviews sit in a <b>carousel of cards</b> with a face, a name and stars, right below the product.</div></div><div class="r"><i>3</i><div>Writing a review is one short pop-up: <b>tap the stars</b>, add an opinion, confirm.</div></div></div><div class="kpi"><div class="v">+50%</div><div class="l">products with at least one review<br>metric to track</div></div></div><div style="position:relative;height:720px"><div style="position:absolute;left:0;top:0"><span class="label taga" style="top:-12px;left:16px">REVIEWS ON PRODUCT</span><div class="br" style="--w:400px"><div class="bar"><i></i><i></i><i></i><span>e-market.tn</span></div><img src="img/product.webp" alt=""></div></div><div style="position:absolute;left:430px;top:200px;z-index:2"><span class="label " style="top:-12px;left:16px">WRITE A REVIEW</span><div class="sk" style="width:300px"><img src="img/review.webp" alt=""></div></div></div></div><div class="foot"><span>E-MARKET · AZIZ KHEDIM</span><span>10</span></div></section>
+<section class="slide" id="s11"><div class="deco"></div><div class="brand"><img src="img/logo.png" alt=""></div><div class="nav"><a>Brief</a><a>Users</a><a>Process</a><a class="on">Decisions</a><a>Impact</a></div><div class="in" style="display:grid;grid-template-columns:800px 1fr;gap:48px;align-items:center;padding-top:80px"><div style="position:relative;height:720px"><div style="position:absolute;left:0;top:20px"><span class="label tagb" style="top:-12px;left:16px">BEFORE</span><div class="sk" style="width:600px"><img src="img/footer_old.webp" alt=""></div></div><div style="position:absolute;left:120px;top:400px;z-index:2"><span class="label taga" style="top:-12px;left:16px">AFTER</span><div class="sk" style="width:640px"><img src="img/footer_new.webp" alt=""></div></div></div><div><div class="kicker"><span class="num">D7</span>Decision · Footer redesign</div><h2>A footer that <em>closes the page</em></h2><div class="why"><div class="r"><i>1</i><div>The original footer was white on white and blended into the page. The new one is <b>navy</b>, so the page clearly ends.</div></div><div class="r"><i>2</i><div>The four promises (free shipping, money back, support, payment) stay in a <b>blue band</b> right above it.</div></div><div class="r"><i>3</i><div>The newsletter got its <b>own column</b> with a one-line reason to subscribe.</div></div><div class="r"><i>4</i><div>Social icons moved to one centred row, and the copyright says E-Market, not an old client name.</div></div></div><div class="kpi"><div class="v">+15%</div><div class="l">newsletter sign-ups<br>metric to track</div></div></div></div><div class="foot"><span>E-MARKET · AZIZ KHEDIM</span><span>11</span></div></section>
+<section class="slide" id="s12"><div class="deco"></div><div class="brand"><img src="img/logo.png" alt=""></div><div class="nav"><a>Brief</a><a>Users</a><a>Process</a><a>Decisions</a><a class="on">Impact</a></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 440px;gap:50px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kicker"><span class="num">05</span>Impact &amp; learnings</div>
+      <h2>A marketplace <em>ready to grow</em></h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px">
+        <div class="card" style="text-align:center;padding:16px"><div style="font-weight:800;font-size:40px;color:var(--bl)">+30%</div><div class="small">home → product clicks</div></div>
+        <div class="card" style="text-align:center;padding:16px"><div style="font-weight:800;font-size:40px;color:var(--bl)">+20%</div><div class="small">add-to-cart from lists</div></div>
+        <div class="card" style="text-align:center;padding:16px"><div style="font-weight:800;font-size:40px;color:var(--bl)">+35%</div><div class="small">seller sign-ups</div></div>
+        <div class="card" style="text-align:center;padding:16px"><div style="font-weight:800;font-size:40px;color:var(--bl)">−40%</div><div class="small">failed sign-ups</div></div>
+        <div class="card" style="text-align:center;padding:16px"><div style="font-weight:800;font-size:40px;color:var(--bl)">+50%</div><div class="small">reviewed products</div></div>
+        <div class="card" style="text-align:center;padding:16px"><div style="font-weight:800;font-size:40px;color:var(--bl)">−25%</div><div class="small">time to a category</div></div>
+      </div>
+      <div class="small" style="margin-top:8px">All numbers are metrics to track after launch.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+        <div class="card"><div style="font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--bl)">WHAT I LEARNED</div><ul class="small" style="margin-top:8px;padding-left:16px;line-height:1.6"><li>Sketching five versions is faster than defending one.</li><li>Designing the error states early saves the whole flow.</li><li>Two audiences need two paths, not one long form.</li></ul></div>
+        <div class="card"><div style="font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--bl)">NEXT STEPS</div><ul class="small" style="margin-top:8px;padding-left:16px;line-height:1.6"><li>Design the cart and checkout.</li><li>Build the seller dashboard.</li><li>Mobile and Arabic (RTL) versions.</li></ul></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:22px">
+      <img src="img/logo.png" alt="" style="width:300px">
+      <div style="display:flex;gap:30px"><div style="text-align:center"><div style="font-weight:800;font-size:38px;color:var(--nv)">6</div><div class="small">flows</div></div><div style="text-align:center"><div style="font-weight:800;font-size:38px;color:var(--nv)">40+</div><div class="small">screens &amp; states</div></div><div style="text-align:center"><div style="font-weight:800;font-size:38px;color:var(--nv)">7</div><div class="small">decisions</div></div></div>
+      <a class="btn" href="https://www.figma.com/design/ULKhETHdl88lQE4K5t4Eit/E-Market">Discover all screens ↗</a>
+    </div>
+  </div><div class="foot"><span>E-MARKET · AZIZ KHEDIM</span><span>12</span></div></section><script>(function(){function f(){if(matchMedia("print").matches)return;var z=Math.min(1,(window.innerWidth-8)/1648);document.body.style.zoom=z;}addEventListener("resize",f);f();document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target="_blank";a.rel="noopener";});})();</script>
+</body>
+</html>
