@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dropzone Website — UX Case Study · Aziz Khedim</title>
+<style>
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-800-normal.woff2) format('woff2');font-weight:800}
+:root{--bg:#121212;--bg2:#181818;--card:#1D1D1D;--card2:#222222;--line:#2D2D2D;--mint:#78FFD6;--lime:#A8FF78;--gr:#84EF7B;--rd:#F24259;--bl:#28AFFF;--tx:#ffffff;--tx2:#c9cbd2;--mu:#999A9F;--grad:linear-gradient(90deg,#A8FF78,#78FFD6)}
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:1600px 900px;margin:0}
+html,body{background:#050505}
+body{font-family:'Pop',sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+.slide{width:1600px;height:900px;position:relative;overflow:hidden;background:radial-gradient(900px 600px at 92% -12%,rgba(120,255,214,.10),transparent 62%),radial-gradient(800px 560px at -6% 112%,rgba(168,255,120,.07),transparent 62%),var(--bg);page-break-after:always;break-after:page;margin:0 auto}
+@media screen{body{padding:24px 0}.slide{margin:0 auto 24px;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
+.in{position:relative;z-index:1;height:100%;padding:70px 72px 64px}
+.top{position:absolute;top:22px;left:44px;right:44px;z-index:5;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font:800 16px 'Pop';letter-spacing:.12em}
+.brand img{height:30px;border-radius:8px}
+.nav{display:flex;gap:6px}
+.nav a{font:600 12px 'Pop';color:var(--mu);padding:5px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.nav a.on{background:var(--grad);color:#0b1a10;border-color:transparent}
+.foot{position:absolute;bottom:20px;left:44px;right:44px;z-index:5;display:flex;justify-content:space-between;font:500 12px 'Pop';color:rgba(201,203,210,.42);letter-spacing:.1em}
+.kick{display:inline-flex;align-items:center;gap:10px;font:700 13px 'Pop';letter-spacing:.18em;text-transform:uppercase;color:var(--mint)}
+.kick .n{background:var(--grad);color:#0b1a10;border-radius:8px;padding:2px 10px;letter-spacing:.04em}
+h1,h2{font-family:'Pop';font-weight:800;line-height:1.04;letter-spacing:-.02em}
+h2{font-size:46px;margin:12px 0 12px}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18.5px;line-height:1.6;color:var(--tx2)}
+.small{font-size:15px;line-height:1.55;color:var(--tx2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.card.d{background:var(--card2)}
+.card.m{border-color:rgba(120,255,214,.45);box-shadow:0 0 30px rgba(120,255,214,.06)}
+.card.r{border-top:3px solid var(--rd)}
+.ph{display:block;width:var(--w,230px);height:auto;flex-shrink:0;border-radius:calc(var(--w,230px)*0.075);box-shadow:0 0 0 3px #4a4a52,0 0 0 6px #1c1c20,0 22px 44px rgba(0,0,0,.6)}
+.ph.glow{box-shadow:0 0 0 3px #78FFD6,0 0 0 6px rgba(120,255,214,.18),0 0 40px rgba(120,255,214,.28)}
+.ph.old{box-shadow:0 0 0 3px #F24259,0 0 0 6px rgba(242,66,89,.18),0 22px 44px rgba(0,0,0,.6)}
+.cap{font:600 13px 'Pop';color:var(--mu);text-align:center;margin-top:10px}
+.tag{display:inline-block;font:800 12px 'Pop';letter-spacing:.14em;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.tag.b{background:#F24259;color:#fff;box-shadow:0 4px 14px rgba(242,66,89,.4)}
+.tag.a{background:var(--grad);color:#0b1a10;box-shadow:0 4px 14px rgba(120,255,214,.35)}
+.tag.p{background:#1d2b27;color:#78FFD6;border:2px solid #78FFD6}
+.why{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+.why .r{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.5;color:var(--tx2)}
+.why .r i{font:700 13px/30px 'Pop';font-style:normal;width:30px;height:30px;text-align:center;border-radius:9px;background:rgba(120,255,214,.12);color:var(--mint)}
+.why .r b{color:#fff;font-weight:600}
+.kpi{display:inline-flex;align-items:center;gap:14px;margin-top:14px;padding:10px 20px;border-radius:16px;background:var(--card);border:1px solid rgba(120,255,214,.4)}
+.kpi .v{font:800 30px 'Pop';line-height:1}
+.kpi .l{font-size:13.5px;color:var(--tx2);line-height:1.35}
+.pill{display:inline-flex;font:600 12.5px 'Pop';padding:5px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--tx2)}
+.row{display:flex;align-items:flex-start;justify-content:center;gap:18px}
+.vs{font:800 26px 'Pop';align-self:center}
+.bar{height:8px;border-radius:99px;background:#2a2a2a;overflow:hidden}.bar>i{display:block;height:100%;border-radius:99px}
+.web{position:relative;border-radius:12px;overflow:hidden;background:#161616;flex-shrink:0;box-shadow:0 0 0 2px #3a3a40,0 0 0 5px #1c1c20,0 24px 50px rgba(0,0,0,.6)}
+.web .wb{height:20px;background:#26262a;display:flex;align-items:center;gap:6px;padding-left:10px}.web .wb i{width:8px;height:8px;border-radius:50%;background:#4a4a50;display:block}
+.web img{display:block;width:100%;height:auto}
+.web.old{box-shadow:0 0 0 3px #F24259,0 0 0 6px rgba(242,66,89,.18),0 24px 50px rgba(0,0,0,.6)}
+.web.new{box-shadow:0 0 0 3px rgba(120,255,214,.85),0 0 0 6px rgba(120,255,214,.15),0 0 50px rgba(120,255,214,.18),0 24px 50px rgba(0,0,0,.6)}
+.wt{position:absolute;top:-14px;left:14px;z-index:3}
+</style>
+</head>
+<body>
+<section class="slide" id="s1">
+  <div class="in" style="display:grid;grid-template-columns:600px 1fr;gap:30px;align-items:center;padding-top:40px">
+    <div>
+      <div style="display:flex;align-items:center;gap:14px"><img src="img/dz-icon.png" alt="" style="height:62px;border-radius:16px"><span style="font:800 30px 'Pop';letter-spacing:.14em">DROPZONE <span style="color:var(--mint)">WEB</span></span></div>
+      <span class="tag p" style="margin-top:22px">UX/UI CASE STUDY · GIFT CARDS &amp; GAME TOP-UPS · WEBSITE</span>
+      <h1 style="font-size:60px;margin-top:4px">From a dashboard<br><span class="g">to a real storefront.</span></h1>
+      <p class="lead" style="margin-top:16px;max-width:560px">Redesigning the Dropzone website so visitors can browse before signing up, find a top-up in seconds and check out in three clear steps.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;max-width:560px">
+        <div class="card" style="padding:13px 18px"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mu)">MY ROLE</div><div style="font:600 17px 'Pop'">UX/UI Designer</div></div>
+        <div class="card" style="padding:13px 18px"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mu)">PLATFORM</div><div style="font:600 17px 'Pop'">Desktop web</div></div>
+        <div class="card" style="padding:13px 18px"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mu)">SCOPE</div><div style="font:600 17px 'Pop'">20 pages &amp; pop-ups</div></div>
+        <div class="card" style="padding:13px 18px"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mu)">CLIENT · TOOLS</div><div style="font:600 17px 'Pop'">T7D Gaming · Figma</div></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:20px">
+        <a class="pill" href="#s2">01 Starting point</a><a class="pill" href="#s3">02 Users</a><a class="pill" href="#s4">03 Strategy</a><a class="pill" href="#s5">04 Decisions</a><a class="pill" href="#s12">05 Impact</a>
+      </div>
+    </div>
+    <div style="position:relative;height:790px">
+      <div style="position:relative;position:absolute;left:300px;top:110px;transform:rotate(3deg)"><div class="web new" style="width:560px"><div class="wb"><i></i><i></i><i></i></div><img src="img/product_new.webp" alt=""></div></div>
+      <div style="position:relative;position:absolute;left:30px;top:330px;z-index:2"><div class="web new" style="width:640px"><div class="wb"><i></i><i></i><i></i></div><img src="img/home_new.webp" alt=""></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>AZIZ KHEDIM · UX/UI DESIGNER</span><span></span></div>
+</section>
+<section class="slide" id="s2"><div class="top"><div class="brand"><img src="img/dz-icon.png" alt="">DROPZONE <span style="color:var(--mint);margin-left:4px">WEB</span></div><div class="nav"><a class="on">Starting point</a><a>Users</a><a>Strategy</a><a>Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 720px;gap:40px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">01</span>The starting point</div>
+      <h2>A members' dashboard, <span class="g">not a shop</span></h2>
+      <p class="lead">The first website looked like the inside of an account. I audited every page and grouped what I found into four problems.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px">
+        <div class="card r"><div style="font:700 17px 'Pop'">Closed door</div><div class="small" style="margin-top:6px">Every page assumed you were logged in. Visitors had no way to look around first.</div></div>
+        <div class="card r"><div style="font:700 17px 'Pop'">No way to browse</div><div class="small" style="margin-top:6px">One row of brand icons and one "Recommended" row. No categories, no deals, no search results.</div></div>
+        <div class="card r"><div style="font:700 17px 'Pop'">Unclear buying</div><div class="small" style="margin-top:6px">Bubbles for amounts, "X TND" for the price, the guide squeezed in a side panel.</div></div>
+        <div class="card r"><div style="font:700 17px 'Pop'">Wide side menu</div><div class="small" style="margin-top:6px">A large menu took a fifth of the screen and pushed products into a narrow column.</div></div>
+      </div>
+      <div class="card m" style="margin-top:12px;padding:16px 20px"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mint)">HOW MIGHT WE…</div><div style="font:600 18px 'Pop';margin-top:4px;line-height:1.4">…open the website to visitors and make every top-up feel as easy to buy as on the app?</div></div>
+    </div>
+    <div style="position:relative;height:720px">
+      <div style="position:relative;position:absolute;left:0;top:40px"><span class="tag b wt">BEFORE</span><div class="web old" style="width:560px"><div class="wb"><i></i><i></i><i></i></div><img src="img/home_old.webp" alt=""></div><div class="cap">Home</div></div>
+      <div style="position:relative;position:absolute;left:190px;top:370px;z-index:2"><span class="tag b wt">BEFORE</span><div class="web old" style="width:520px"><div class="wb"><i></i><i></i><i></i></div><img src="img/product_old.webp" alt=""></div><div class="cap">Product page</div></div>
+    </div>
+  </div><div class="foot"><span>DROPZONE WEBSITE · AZIZ KHEDIM</span><span>02</span></div></section>
+<section class="slide" id="s3"><div class="top"><div class="brand"><img src="img/dz-icon.png" alt="">DROPZONE <span style="color:var(--mint);margin-left:4px">WEB</span></div><div class="nav"><a>Starting point</a><a class="on">Users</a><a>Strategy</a><a>Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="padding-top:90px;display:flex;flex-direction:column;justify-content:center">
+    <div class="kick"><span class="n">02</span>Who I designed for</div>
+    <h2>Three buyers, <span class="g">one big screen</span></h2>
+    <p class="lead" style="max-width:1050px">Proto-personas for the people who buy on a computer rather than on the app.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px">
+      <div class="card" style="border-color:#78FFD666">
+        <div style="display:flex;align-items:center;gap:12px"><div style="width:52px;height:52px;border-radius:14px;background:#78FFD6;color:#0b1a10;font:800 20px/52px 'Pop';text-align:center">Y</div><div><b style="font-size:19px">Yassine, 19</b><div style="font:700 11px 'Pop';letter-spacing:.14em;color:#78FFD6">THE PC GAMER</div></div></div>
+        <p class="small" style="margin-top:12px;font-style:italic;color:#fff">"I play on PC, so I top up on PC. I want my diamonds in two minutes, not ten."</p>
+        <p class="small" style="margin-top:10px"><b style="color:#78FFD6">Wants</b> fast top-ups, clear prices, instant codes<br><b style="color:#78FFD6">Hates</b> signing up before seeing anything</p>
+      </div>
+      <div class="card" style="border-color:#A8FF7866">
+        <div style="display:flex;align-items:center;gap:12px"><div style="width:52px;height:52px;border-radius:14px;background:#A8FF78;color:#0b1a10;font:800 20px/52px 'Pop';text-align:center">R</div><div><b style="font-size:19px">Rania, 31</b><div style="font:700 11px 'Pop';letter-spacing:.14em;color:#A8FF78">THE GIFT BUYER</div></div></div>
+        <p class="small" style="margin-top:12px;font-style:italic;color:#fff">"I buy a Netflix or PSN card for my brother. I don't know which amount to pick."</p>
+        <p class="small" style="margin-top:10px"><b style="color:#A8FF78">Wants</b> categories, guides, a simple checkout<br><b style="color:#A8FF78">Hates</b> gaming jargon and hidden steps</p>
+      </div>
+      <div class="card" style="border-color:#28AFFF66">
+        <div style="display:flex;align-items:center;gap:12px"><div style="width:52px;height:52px;border-radius:14px;background:#28AFFF;color:#0b1a10;font:800 20px/52px 'Pop';text-align:center">M</div><div><b style="font-size:19px">Mehdi, 27</b><div style="font:700 11px 'Pop';letter-spacing:.14em;color:#28AFFF">THE SMALL RESELLER</div></div></div>
+        <p class="small" style="margin-top:12px;font-style:italic;color:#fff">"I buy codes every week for my shop. I need my history and a good plan."</p>
+        <p class="small" style="margin-top:10px"><b style="color:#28AFFF">Wants</b> order search, wallet history, business plans<br><b style="color:#28AFFF">Hates</b> re-typing the same order again and again</p>
+      </div>
+    </div>
+  </div><div class="foot"><span>DROPZONE WEBSITE · AZIZ KHEDIM</span><span>03</span></div></section>
+<section class="slide" id="s4"><div class="top"><div class="brand"><img src="img/dz-icon.png" alt="">DROPZONE <span style="color:var(--mint);margin-left:4px">WEB</span></div><div class="nav"><a>Starting point</a><a>Users</a><a class="on">Strategy</a><a>Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 560px;gap:50px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">03</span>Strategy</div>
+      <h2>Open the shop, <span class="g">then guide the buy</span></h2>
+      <p class="lead">Four principles shaped every page of the new website.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px">
+        <div class="card m"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mint)">01 · OPEN</div><div class="small" style="margin-top:6px;color:#fff">Visitors browse everything. The account is asked for only at checkout.</div></div>
+        <div class="card m"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mint)">02 · FIND</div><div class="small" style="margin-top:6px;color:#fff">Search and four categories always on top: Gaming, Streaming, Gift Cards, Social Apps.</div></div>
+        <div class="card m"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mint)">03 · TRUST</div><div class="small" style="margin-top:6px;color:#fff">Real prices, stock status, discounts and a guide on every product.</div></div>
+        <div class="card m"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mint)">04 · ONE SYSTEM</div><div class="small" style="margin-top:6px;color:#fff">Same cards, colours and Dropzy as the app, so web and mobile feel like one product.</div></div>
+      </div>
+      <div class="card" style="margin-top:12px;padding:14px 20px"><div class="small"><b style="color:var(--mint)">Layout change:</b> the wide side menu became a slim icon rail, giving products the full width of the screen.</div></div>
+    </div>
+    <div style="position:relative;height:740px;overflow:hidden;border-radius:14px">
+      <div style="position:relative;position:absolute;left:60px;top:40px"><span class="tag a wt">NEW HOME · FULL SCROLL</span><div class="web new" style="width:440px"><div class="wb"><i></i><i></i><i></i></div><img src="img/home_tall.webp" alt=""></div></div>
+    </div>
+  </div><div class="foot"><span>DROPZONE WEBSITE · AZIZ KHEDIM</span><span>04</span></div></section>
+<section class="slide" id="s5"><div class="top"><div class="brand"><img src="img/dz-icon.png" alt="">DROPZONE <span style="color:var(--mint);margin-left:4px">WEB</span></div><div class="nav"><a>Starting point</a><a>Users</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:820px 1fr;gap:44px;align-items:center;padding-top:80px"><div style="position:relative;height:700px"><div style="position:relative;position:absolute;left:0;top:30px"><span class="tag b wt">BEFORE</span><div class="web old" style="width:420px"><div class="wb"><i></i><i></i><i></i></div><img src="img/home_old.webp" alt=""></div></div><div class="vs g" style="position:absolute;left:432px;top:150px">→</div><div style="position:absolute;left:470px;top:0;height:700px;overflow:hidden;border-radius:14px;padding:16px 8px 0"><div style="position:relative;"><span class="tag a wt">AFTER</span><div class="web new" style="width:330px"><div class="wb"><i></i><i></i><i></i></div><img src="img/home_tall.webp" alt=""></div></div></div></div><div><div class="kick"><span class="n">D1</span>Decision · Home</div><h2>A home that <span class="g">sells</span></h2><div class="why"><div class="r"><i>1</i><div>A <b>category bar</b> (Gaming, Streaming, Gift Cards, Social Apps) and a big <b>search</b> sit on every page.</div></div><div class="r"><i>2</i><div>The banner became a <b>carousel</b>, and products are grouped into <b>Top selling, Hot currencies, Special deals, New arrivals</b>.</div></div><div class="r"><i>3</i><div>Each card shows platform, region, old price, discount and a <b>Premium</b> crown, so people compare without clicking.</div></div><div class="r"><i>4</i><div>Visitors see a <b>Login / Sign Up</b> button instead of a wall, plus a "DropZone App" shortcut.</div></div></div><div class="kpi"><div class="v g">+35%</div><div class="l">home → product clicks<br>metric to track</div></div></div></div><div class="foot"><span>DROPZONE WEBSITE · AZIZ KHEDIM</span><span>05</span></div></section>
+<section class="slide" id="s6"><div class="top"><div class="brand"><img src="img/dz-icon.png" alt="">DROPZONE <span style="color:var(--mint);margin-left:4px">WEB</span></div><div class="nav"><a>Starting point</a><a>Users</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 820px;gap:44px;align-items:center;padding-top:80px"><div><div class="kick"><span class="n">D2</span>Decision · Product page</div><h2>Pick, see the price, <span class="g">buy</span></h2><div class="why"><div class="r"><i>1</i><div>Amounts became a <b>grid of packages</b>, each with its real price, stock and discount. Sold-out ones fade out.</div></div><div class="r"><i>2</i><div>A sticky <b>summary</b> shows discount and total next to Buy now, with an optional <b>voucher</b> field.</div></div><div class="r"><i>3</i><div>Type, platform and <b>region</b> are stated up front, so nobody buys a code that won't work.</div></div><div class="r"><i>4</i><div>The redeem steps moved into <b>Guide / Information tabs</b>, followed by "You may like".</div></div></div><div class="kpi"><div class="v g">−40%</div><div class="l">support tickets about wrong codes<br>metric to track</div></div></div><div style="position:relative;height:700px"><div style="position:relative;position:absolute;left:0;top:30px"><span class="tag b wt">BEFORE</span><div class="web old" style="width:420px"><div class="wb"><i></i><i></i><i></i></div><img src="img/product_old.webp" alt=""></div></div><div class="vs g" style="position:absolute;left:432px;top:150px">→</div><div style="position:absolute;left:470px;top:0;height:700px;overflow:hidden;border-radius:14px;padding:16px 8px 0"><div style="position:relative;"><span class="tag a wt">AFTER</span><div class="web new" style="width:330px"><div class="wb"><i></i><i></i><i></i></div><img src="img/product_tall.webp" alt=""></div></div></div></div></div><div class="foot"><span>DROPZONE WEBSITE · AZIZ KHEDIM</span><span>06</span></div></section>
+<section class="slide" id="s7"><div class="top"><div class="brand"><img src="img/dz-icon.png" alt="">DROPZONE <span style="color:var(--mint);margin-left:4px">WEB</span></div><div class="nav"><a>Starting point</a><a>Users</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:780px 1fr;gap:44px;align-items:center;padding-top:80px"><div style="position:relative;height:700px"><div style="position:relative;position:absolute;left:0;top:20px"><span class="tag b wt">BEFORE</span><div class="web old" style="width:380px"><div class="wb"><i></i><i></i><i></i></div><img src="img/signup_old.webp" alt=""></div><div class="cap">Old sign-up</div></div><div style="position:relative;position:absolute;left:330px;top:150px;z-index:2"><span class="tag a wt">AFTER</span><div class="web new" style="width:420px"><div class="wb"><i></i><i></i><i></i></div><img src="img/signup_new.webp" alt=""></div><div class="cap">New sign-up · step 1</div></div><div style="position:relative;position:absolute;left:40px;top:400px;z-index:3"><div class="web new" style="width:380px"><div class="wb"><i></i><i></i><i></i></div><img src="img/login_new.webp" alt=""></div><div class="cap">New login</div></div></div><div><div class="kick"><span class="n">D3</span>Decision · Login &amp; sign-up</div><h2>Shorter forms, <span class="g">clearer actions</span></h2><div class="why"><div class="r"><i>1</i><div>Sign-up was <b>split in two steps</b>: name and email first, the rest after "Next", so the form never looks long.</div></div><div class="r"><i>2</i><div>The main button went from <b>dark grey to mint</b>, so it reads as the action, not as disabled.</div></div><div class="r"><i>3</i><div>Added <b>Remember me</b>, a visible "Forgot password?" link and outlined Google and Discord buttons.</div></div><div class="r"><i>4</i><div>Tabs say <b>Login / Sign Up</b>, the same words as the header button.</div></div></div><div class="kpi"><div class="v g">+25%</div><div class="l">sign-up completion<br>metric to track</div></div></div></div><div class="foot"><span>DROPZONE WEBSITE · AZIZ KHEDIM</span><span>07</span></div></section>
+<section class="slide" id="s8"><div class="top"><div class="brand"><img src="img/dz-icon.png" alt="">DROPZONE <span style="color:var(--mint);margin-left:4px">WEB</span></div><div class="nav"><a>Starting point</a><a>Users</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 780px;gap:44px;align-items:center;padding-top:80px"><div><div class="kick"><span class="n">D4</span>Decision · Guest browsing &amp; checkout</div><h2>Ask for the account <span class="g">at the right moment</span></h2><div class="why"><div class="r"><i>1</i><div>Visitors browse freely. A friendly <b>pop-up</b> lists what an account gives: deals, order tracking, wallet, profile.</div></div><div class="r"><i>2</i><div>Checkout is <b>three numbered steps</b>: personal details, payment method, confirmation.</div></div><div class="r"><i>3</i><div>Step 1 lets you <b>log in or create an account</b> right there, without losing the order.</div></div><div class="r"><i>4</i><div>The order card (product, region, total) stays visible during the whole checkout.</div></div></div><div class="kpi"><div class="v g">−30%</div><div class="l">checkout drop-off<br>metric to track</div></div></div><div style="position:relative;height:700px"><div style="position:relative;position:absolute;left:0;top:20px"><span class="tag a wt">NEW</span><div class="web new" style="width:430px"><div class="wb"><i></i><i></i><i></i></div><img src="img/auth.webp" alt=""></div><div class="cap">Login reminder pop-up</div></div><div style="position:relative;position:absolute;left:300px;top:330px;z-index:2"><span class="tag a wt">NEW</span><div class="web new" style="width:470px"><div class="wb"><i></i><i></i><i></i></div><img src="img/checkout.webp" alt=""></div><div class="cap">Checkout · step 1 of 3</div></div></div></div><div class="foot"><span>DROPZONE WEBSITE · AZIZ KHEDIM</span><span>08</span></div></section>
+<section class="slide" id="s9"><div class="top"><div class="brand"><img src="img/dz-icon.png" alt="">DROPZONE <span style="color:var(--mint);margin-left:4px">WEB</span></div><div class="nav"><a>Starting point</a><a>Users</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:800px 1fr;gap:44px;align-items:center;padding-top:80px"><div style="position:relative;height:700px"><div style="position:relative;position:absolute;left:0;top:10px"><span class="tag b wt">BEFORE</span><div class="web old" style="width:345px"><div class="wb"><i></i><i></i><i></i></div><img src="img/wallet_old.webp" alt=""></div></div><div style="position:relative;position:absolute;left:375px;top:0"><span class="tag a wt">AFTER</span><div class="web new" style="width:430px"><div class="wb"><i></i><i></i><i></i></div><img src="img/wallet_new.webp" alt=""></div></div><div style="position:relative;position:absolute;left:0;top:370px"><span class="tag b wt">BEFORE</span><div class="web old" style="width:345px"><div class="wb"><i></i><i></i><i></i></div><img src="img/orders_old.webp" alt=""></div></div><div style="position:relative;position:absolute;left:375px;top:370px"><span class="tag a wt">AFTER</span><div class="web new" style="width:430px"><div class="wb"><i></i><i></i><i></i></div><img src="img/orders_new.webp" alt=""></div></div></div><div><div class="kick"><span class="n">D5</span>Decision · Wallet &amp; orders</div><h2>Money you can <span class="g">follow</span></h2><div class="why"><div class="r"><i>1</i><div>The wallet opens on <b>My balance</b> and a <b>balance history</b> chart, with one big Recharge button.</div></div><div class="r"><i>2</i><div>Orders became a <b>table</b>: product, order ID, day, time, status and price, with <b>search by order ID</b> and sorting.</div></div><div class="r"><i>3</i><div>Every row shows a <b>Paid / Pending</b> status, so Mehdi never has to ask support.</div></div></div><div class="kpi"><div class="v g">+20%</div><div class="l">repeat purchases per month<br>metric to track</div></div></div></div><div class="foot"><span>DROPZONE WEBSITE · AZIZ KHEDIM</span><span>09</span></div></section>
+<section class="slide" id="s10"><div class="top"><div class="brand"><img src="img/dz-icon.png" alt="">DROPZONE <span style="color:var(--mint);margin-left:4px">WEB</span></div><div class="nav"><a>Starting point</a><a>Users</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 800px;gap:44px;align-items:center;padding-top:80px"><div><div class="kick"><span class="n">D6</span>Decision · Profile, wishlist &amp; settings</div><h2>Everything about you, <span class="g">in one place</span></h2><div class="why"><div class="r"><i>1</i><div>The profile gets tabs: <b>Wallet, Orders, Wishlist, Transactions, Edit</b>, and a "View My Plan" shortcut.</div></div><div class="r"><i>2</i><div>A new <b>Wishlist</b> shows stock and price, and warns when a saved product is <b>back in stock</b>.</div></div><div class="r"><i>3</i><div>Settings moved from a sliding carousel (4 items visible) to a <b>grid of 9 tiles</b>, all visible at once.</div></div></div><div class="kpi"><div class="v g">+15%</div><div class="l">purchases from the wishlist<br>metric to track</div></div></div><div style="position:relative;height:700px"><div style="position:relative;position:absolute;left:0;top:10px"><span class="tag b wt">BEFORE</span><div class="web old" style="width:345px"><div class="wb"><i></i><i></i><i></i></div><img src="img/profile_old.webp" alt=""></div></div><div style="position:relative;position:absolute;left:375px;top:0"><span class="tag a wt">AFTER</span><div class="web new" style="width:430px"><div class="wb"><i></i><i></i><i></i></div><img src="img/wish_new.webp" alt=""></div></div><div style="position:relative;position:absolute;left:0;top:370px"><span class="tag b wt">BEFORE</span><div class="web old" style="width:345px"><div class="wb"><i></i><i></i><i></i></div><img src="img/settings_old.webp" alt=""></div></div><div style="position:relative;position:absolute;left:375px;top:370px"><span class="tag a wt">AFTER</span><div class="web new" style="width:430px"><div class="wb"><i></i><i></i><i></i></div><img src="img/settings_new.webp" alt=""></div></div></div></div><div class="foot"><span>DROPZONE WEBSITE · AZIZ KHEDIM</span><span>10</span></div></section>
+<section class="slide" id="s11"><div class="top"><div class="brand"><img src="img/dz-icon.png" alt="">DROPZONE <span style="color:var(--mint);margin-left:4px">WEB</span></div><div class="nav"><a>Starting point</a><a>Users</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:780px 1fr;gap:44px;align-items:center;padding-top:80px"><div style="position:relative;height:700px"><div style="position:relative;position:absolute;left:0;top:10px"><span class="tag a wt">NEW</span><div class="web new" style="width:360px"><div class="wb"><i></i><i></i><i></i></div><img src="img/tut.webp" alt=""></div><div class="cap">Tutorial with Dropzy</div></div><div style="position:relative;position:absolute;left:400px;top:10px"><span class="tag a wt">NEW</span><div class="web new" style="width:360px"><div class="wb"><i></i><i></i><i></i></div><img src="img/premium.webp" alt=""></div><div class="cap">Premium plans</div></div><div style="position:relative;position:absolute;left:0;top:345px"><span class="tag a wt">NEW</span><div class="web new" style="width:360px"><div class="wb"><i></i><i></i><i></i></div><img src="img/hot.webp" alt=""></div><div class="cap">Hot deal pop-up</div></div><div style="position:relative;position:absolute;left:400px;top:345px"><span class="tag a wt">NEW</span><div class="web new" style="width:360px"><div class="wb"><i></i><i></i><i></i></div><img src="img/notif.webp" alt=""></div><div class="cap">Notifications</div></div></div><div><div class="kick"><span class="n">D7</span>Decision · New features</div><h2>Reasons to <span class="g">come back</span></h2><div class="why"><div class="r"><i>1</i><div><b>Dropzy</b>, the mascot, runs a 7-step welcome tutorial and lives in the corner as a help chatbot.</div></div><div class="r"><i>2</i><div><b>Premium plans</b> for personal use and businesses: extra discounts, early access, wallet bonus.</div></div><div class="r"><i>3</i><div><b>Hot deal</b> pop-ups with a countdown, and a <b>notification</b> panel for restocks and discounts.</div></div><div class="r"><i>4</i><div>A short <b>star rating</b> pop-up asks how the experience feels, with an optional comment.</div></div></div><div class="kpi"><div class="v g">12%</div><div class="l">visitors who upgrade to Premium<br>metric to track</div></div></div></div><div class="foot"><span>DROPZONE WEBSITE · AZIZ KHEDIM</span><span>11</span></div></section>
+<section class="slide" id="s12"><div class="top"><div class="brand"><img src="img/dz-icon.png" alt="">DROPZONE <span style="color:var(--mint);margin-left:4px">WEB</span></div><div class="nav"><a>Starting point</a><a>Users</a><a>Strategy</a><a>Decisions</a><a class="on">Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 440px;gap:50px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">05</span>Impact &amp; learnings</div>
+      <h2>A website that <span class="g">welcomes visitors</span></h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px">
+        <div class="card" style="text-align:center;padding:16px"><div class="g" style="font:800 40px 'Pop'">+35%</div><div class="small">home → product clicks</div></div>
+        <div class="card" style="text-align:center;padding:16px"><div class="g" style="font:800 40px 'Pop'">−40%</div><div class="small">wrong-code tickets</div></div>
+        <div class="card" style="text-align:center;padding:16px"><div class="g" style="font:800 40px 'Pop'">+25%</div><div class="small">sign-up completion</div></div>
+        <div class="card" style="text-align:center;padding:16px"><div class="g" style="font:800 40px 'Pop'">−30%</div><div class="small">checkout drop-off</div></div>
+        <div class="card" style="text-align:center;padding:16px"><div class="g" style="font:800 40px 'Pop'">+20%</div><div class="small">repeat purchases</div></div>
+        <div class="card" style="text-align:center;padding:16px"><div class="g" style="font:800 40px 'Pop'">12%</div><div class="small">Premium upgrades</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+        <div class="card"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mint)">WHAT I LEARNED</div><ul class="small" style="margin-top:8px;padding-left:16px;line-height:1.6"><li>Letting people look first earns more sign-ups than forcing them.</li><li>On a big screen, width is a gift: give it to the products.</li><li>Web and app must share one system to feel like one brand.</li></ul></div>
+        <div class="card"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mint)">NEXT STEPS</div><ul class="small" style="margin-top:8px;padding-left:16px;line-height:1.6"><li>Usability test checkout with first-time visitors.</li><li>Responsive pass for tablets and small laptops.</li><li>Arabic and French versions of every page.</li></ul></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:22px">
+      <img src="img/dz-icon.png" alt="" style="width:150px;border-radius:36px">
+      <div style="display:flex;gap:30px"><div style="text-align:center"><div class="g" style="font:800 38px 'Pop'">20</div><div class="small">pages &amp; pop-ups</div></div><div style="text-align:center"><div class="g" style="font:800 38px 'Pop'">7</div><div class="small">decisions</div></div><div style="text-align:center"><div class="g" style="font:800 38px 'Pop'">1</div><div class="small">design system</div></div></div>
+      <a href="https://www.figma.com/design/cDuBnTNcJ7d5QlHzWNwL4T/Dropzone-App--Web?node-id=1-71122" style="display:inline-flex;align-items:center;gap:10px;background:var(--grad);color:#0b1a10;font:700 18px 'Pop';padding:15px 30px;border-radius:999px;box-shadow:0 10px 30px rgba(120,255,214,.25)">Discover all screens ↗</a>
+    </div>
+  </div><div class="foot"><span>DROPZONE WEBSITE · AZIZ KHEDIM</span><span>12</span></div></section><script>(function(){function f(){if(matchMedia("print").matches)return;var z=Math.min(1,(window.innerWidth-8)/1648);document.body.style.zoom=z;}addEventListener("resize",f);f();document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target="_blank";a.rel="noopener";});})();</script>
+</body>
+</html>

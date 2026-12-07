@@ -352,14 +352,57 @@
           "subs": [],
           "figmaOpen": "",
           "figmaScaling": "contain"
+        }
+      ],
+      "role": "UX/UI Designer",
+      "timeline": "3 months",
+      "team": "",
+      "tools": "Figma",
+      "overview": "",
+      "problem": "",
+      "process": "",
+      "solution": "",
+      "results": ""
+    },
+    {
+      "id": 22,
+      "type": "collection",
+      "title": "Dropzone Website",
+      "desc": "Dropzone's desktop website redesigned from a members-only dashboard into an open storefront: categories, clear product pages, a 3-step checkout, wallet, orders, premium plans and Dropzy.",
+      "url": "",
+      "cover": "assets/covers/dzweb.jpg",
+      "coverFrame": null,
+      "emoji": "🖥️",
+      "date": "",
+      "featured": false,
+      "tags": [
+        "Web",
+        "E-commerce",
+        "Gaming",
+        "Redesign"
+      ],
+      "subs": [
+        {
+          "id": 122,
+          "type": "casestudy",
+          "title": "Case study",
+          "desc": "Old website vs the redesign, decision by decision.",
+          "url": "case-studies/dzweb/",
+          "cover": "assets/covers/dzweb-casestudy.jpg",
+          "coverFrame": null,
+          "emoji": "",
+          "date": "",
+          "featured": false,
+          "tags": [],
+          "subs": []
         },
         {
-          "id": 109,
+          "id": 123,
           "type": "figma",
-          "title": "Figma · Website",
-          "desc": "The desktop marketplace.",
+          "title": "Figma file",
+          "desc": "Every page with the original design next to the enhancement.",
           "url": "https://www.figma.com/design/cDuBnTNcJ7d5QlHzWNwL4T/Dropzone-App--Web?node-id=1-71122",
-          "cover": "assets/covers/dropzone-figma-web.jpg",
+          "cover": "assets/covers/dzweb-figma.jpg",
           "coverFrame": null,
           "emoji": "",
           "date": "",
@@ -777,8 +820,8 @@
       "stars": 5
     }
   ],
-  "nextId": 22,
-  "nextSubId": 122,
+  "nextId": 23,
+  "nextSubId": 124,
   "nextTId": 205,
   "nextExpId": 300,
   "creative": {
