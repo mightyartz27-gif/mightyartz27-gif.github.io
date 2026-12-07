@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MBC Dream — UX Case Study · Aziz Khedim</title>
+<style>
+@font-face{font-family:'Baloo';src:url(../fonts/baloo-paaji-2-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Baloo';src:url(../fonts/baloo-paaji-2-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Baloo';src:url(../fonts/baloo-paaji-2-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Baloo';src:url(../fonts/baloo-paaji-2-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-800-normal.woff2) format('woff2');font-weight:800}
+:root{--bg:#1a0a3a;--bg2:#24104d;--card:#2a1456;--card2:#331a66;--line:rgba(182,114,255,.22);--pu:#b672ff;--pu2:#e1c5ff;--cy:#5aeee2;--rd:#f24259;--or:#f39e09;--or2:#ff7a1a;--ye:#ffea34;--gr:#62d048;--tx:#ffffff;--tx2:#d9c8f5;--mu:#a48bd0;--grad:linear-gradient(90deg,#6a1fd1,#c2348e 50%,#ff7a1a);--tgrad:linear-gradient(90deg,#ff5a6e,#ff8a1f)}
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:1600px 900px;margin:0}
+html,body{background:#0b0420}
+body{font-family:'Baloo',sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+.slide{width:1600px;height:900px;position:relative;overflow:hidden;background:radial-gradient(900px 640px at 90% -10%,rgba(182,114,255,.28),transparent 60%),radial-gradient(800px 600px at -5% 110%,rgba(255,122,26,.16),transparent 60%),linear-gradient(180deg,#22104a,#160830);page-break-after:always;break-after:page;margin:0 auto}
+@media screen{body{padding:24px 0}.slide{margin:0 auto 24px;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
+.in{position:relative;z-index:1;height:100%;padding:70px 72px 64px}
+.top{position:absolute;top:22px;left:44px;right:44px;z-index:5;display:flex;justify-content:space-between;align-items:center}
+.logo{font:800 22px 'Pop';letter-spacing:.14em;background:var(--tgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{display:flex;gap:6px}
+.nav a{font:600 13px 'Baloo';color:var(--mu);padding:4px 14px;border-radius:999px;background:rgba(42,20,86,.8);border:1px solid var(--line)}
+.nav a.on{background:var(--grad);color:#fff;border-color:transparent}
+.foot{position:absolute;bottom:20px;left:44px;right:44px;z-index:5;display:flex;justify-content:space-between;font:600 12px 'Baloo';color:rgba(217,200,245,.45);letter-spacing:.1em}
+.kick{display:inline-flex;align-items:center;gap:10px;font:700 14px 'Baloo';letter-spacing:.16em;text-transform:uppercase;color:var(--cy)}
+.kick .n{background:var(--grad);color:#fff;border-radius:999px;padding:1px 12px}
+h1,h2{font-family:'Baloo';font-weight:800;line-height:1.02;letter-spacing:-.005em}
+h2{font-size:52px;margin:10px 0 10px}
+.g{background:var(--tgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.c{color:var(--cy)}
+.lead{font-size:20px;line-height:1.5;color:var(--tx2)}
+.small{font-size:16px;line-height:1.45;color:var(--tx2)}
+.card{background:linear-gradient(180deg,rgba(51,26,102,.9),rgba(42,20,86,.9));border:1px solid var(--line);border-radius:22px;padding:20px 22px}
+.card.o{border-color:rgba(255,122,26,.5)}.card.cy{border-color:rgba(90,238,226,.5)}.card.r{border-top:3px solid var(--rd)}
+.ph{display:block;width:var(--w,230px);height:auto;flex-shrink:0}
+@media screen{.ph{filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}}
+.ph.glow{border-radius:26px;box-shadow:0 0 0 2px rgba(98,208,72,.75),0 0 34px rgba(98,208,72,.25)}
+.ph.old{border-radius:20px;box-shadow:0 0 0 2px rgba(242,66,89,.5)}
+.cap{font:600 14px 'Baloo';color:var(--mu);text-align:center;margin-top:10px}
+.tag{display:inline-block;font:700 12px 'Baloo';letter-spacing:.12em;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.tag.b{background:rgba(242,66,89,.16);color:#ff8b98;border:1px solid rgba(242,66,89,.4)}
+.tag.v{background:rgba(182,114,255,.16);color:var(--pu2);border:1px solid var(--line)}
+.tag.rec{background:rgba(98,208,72,.16);color:var(--gr);border:1px solid rgba(98,208,72,.55)}
+.why{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+.why .r{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;font-size:17px;line-height:1.45;color:var(--tx2)}
+.why .r i{font:800 15px/32px 'Baloo';font-style:normal;width:32px;height:32px;text-align:center;border-radius:50%;background:rgba(90,238,226,.14);color:var(--cy)}
+.why .r b{color:#fff;font-weight:700}
+.trade{margin-top:14px;padding:12px 18px;background:rgba(42,20,86,.9);border:1px solid var(--line);border-left:3px solid var(--or2);border-radius:0 14px 14px 0;font-size:15.5px;line-height:1.45;color:var(--tx2)}
+.trade b{color:var(--or2)}
+.kpi{display:inline-flex;align-items:center;gap:14px;margin-top:14px;padding:10px 20px;border-radius:16px;background:rgba(42,20,86,.9);border:1px solid rgba(90,238,226,.45)}
+.kpi .v{font:800 32px 'Baloo';color:var(--cy);line-height:1}
+.kpi .l{font-size:14.5px;color:var(--tx2);line-height:1.3}
+.pill{display:inline-flex;font:600 13px 'Baloo';padding:4px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--tx2)}
+.row{display:flex;align-items:flex-start;justify-content:center;gap:18px}
+.vs{font:800 30px 'Baloo';align-self:center;color:var(--or2)}
+.ver{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.ver span{font:700 12.5px 'Baloo';padding:3px 11px;border-radius:999px;background:rgba(182,114,255,.12);color:var(--mu);border:1px solid var(--line)}
+.ver span.on{background:rgba(98,208,72,.16);color:var(--gr);border-color:rgba(98,208,72,.55)}
+</style>
+</head>
+<body>
+
+<!-- 1 · COVER -->
+<section class="slide" id="s1">
+  <div class="in" style="display:grid;grid-template-columns:640px 1fr;gap:10px;align-items:center;padding-top:40px">
+    <div>
+      <div style="font:800 34px 'Pop';letter-spacing:.2em" class="g">DREAM</div>
+      <span class="tag v" style="margin-top:20px">UX/UI CASE STUDY · MBC GROUP · TRIVIA &amp; PRIZE DRAWS</span>
+      <h1 style="font-size:82px;margin-top:4px">Dream bigger,<br><span class="g">play smarter.</span></h1>
+      <p class="lead" style="margin-top:14px;max-width:580px">Redesigning MBC Dream, a trivia app where every right answer earns a chance at a life-changing prize, with clearer progress, fairer rewards and a reason to come back every day.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;max-width:580px">
+        <div class="card" style="padding:12px 18px"><div style="font:700 11px 'Baloo';letter-spacing:.16em;color:var(--mu)">MY ROLE</div><div style="font:700 19px 'Baloo'">UX/UI Designer</div></div>
+        <div class="card" style="padding:12px 18px"><div style="font:700 11px 'Baloo';letter-spacing:.16em;color:var(--mu)">PLATFORM</div><div style="font:700 19px 'Baloo'">iOS &amp; Android</div></div>
+        <div class="card" style="padding:12px 18px"><div style="font:700 11px 'Baloo';letter-spacing:.16em;color:var(--mu)">SCOPE</div><div style="font:700 19px 'Baloo'">8 features · redesign</div></div>
+        <div class="card" style="padding:12px 18px"><div style="font:700 11px 'Baloo';letter-spacing:.16em;color:var(--mu)">TIMELINE · TOOLS</div><div style="font:700 19px 'Baloo'">2 months · Figma</div></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:18px">
+        <a class="pill" href="#s2">01 Starting point</a><a class="pill" href="#s3">02 Players</a><a class="pill" href="#s4">03 Process</a><a class="pill" href="#s5">04 Decisions</a><a class="pill" href="#s12">05 Impact</a>
+      </div>
+    </div>
+    <div style="position:relative;height:790px">
+      <img class="ph" src="img/wd_v2.webp" alt="" style="--w:255px;position:absolute;left:20px;top:120px;transform:rotate(-6deg)">
+      <img class="ph" src="img/bonus_v5.webp" alt="" style="--w:290px;position:absolute;left:250px;top:40px;z-index:2">
+      <img class="ph" src="img/shop.webp" alt="" style="--w:255px;position:absolute;left:520px;top:120px;transform:rotate(6deg)">
+    </div>
+  </div>
+  <div class="foot"><span>AZIZ KHEDIM · UX/UI DESIGNER</span><span></span></div>
+</section>
+
+<!-- 2 · STARTING POINT -->
+<section class="slide" id="s2">
+  <div class="top"><div class="logo">DREAM</div><div class="nav"><a class="on">Starting point</a><a>Players</a><a>Process</a><a>Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 700px;gap:40px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">01</span>The starting point</div>
+      <h2>A big promise <span class="g">lost in the screen</span></h2>
+      <p class="lead">The original Dream app sold huge prizes, but players couldn't see how close they were to winning, why to come back, or what they were paying for.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px">
+        <div class="card r"><div style="font:700 18px 'Baloo'">No sense of progress</div><div class="small" style="margin-top:4px">Chances were a number in a pill. Nothing showed how far you were from the draw.</div></div>
+        <div class="card r"><div style="font:700 18px 'Baloo'">White sheets on purple</div><div class="small" style="margin-top:4px">The quiz and the shop opened as bright white sheets that broke the app's mood.</div></div>
+        <div class="card r"><div style="font:700 18px 'Baloo'">A shop of numbers</div><div class="small" style="margin-top:4px">Coin packs were orange tiles with prices in small print and no explanation of what coins do.</div></div>
+        <div class="card r"><div style="font:700 18px 'Baloo'">Nothing for today</div><div class="small" style="margin-top:4px">No daily reward, no timed event, no quests: the only reason to open the app was the draw.</div></div>
+      </div>
+      <div class="card cy" style="margin-top:12px;padding:16px 20px"><div style="font:700 12px 'Baloo';letter-spacing:.16em;color:var(--cy)">HOW MIGHT WE…</div><div style="font:700 20px 'Baloo';margin-top:2px;line-height:1.35">…make every session feel like a step toward the dream, and give players a reason to open Dream every single day?</div></div>
+    </div>
+    <div class="row" style="gap:14px">
+      <div style="margin-top:20px"><span class="tag b">BEFORE</span><img class="ph old" src="img/old_home.jpg" alt="" style="--w:215px"><div class="cap">Home</div></div>
+      <div style="margin-top:60px"><span class="tag b">BEFORE</span><img class="ph old" src="img/old_quiz.jpg" alt="" style="--w:215px"><div class="cap">Trivia</div></div>
+      <div><span class="tag b">BEFORE</span><img class="ph old" src="img/old_shop.jpg" alt="" style="--w:215px"><div class="cap">Shop</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC DREAM · AZIZ KHEDIM</span><span>02</span></div>
+</section>
+
+<!-- 3 · PLAYERS -->
+<section class="slide" id="s3">
+  <div class="top"><div class="logo">DREAM</div><div class="nav"><a>Starting point</a><a class="on">Players</a><a>Process</a><a>Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="padding-top:90px;display:flex;flex-direction:column;justify-content:center">
+    <div class="kick"><span class="n">02</span>Who I designed for</div>
+    <h2>Three players, <span class="g">one dream each</span></h2>
+    <p class="lead" style="max-width:1050px">Proto-personas that guided the redesign. Dream speaks to a wide Arab audience, so each one wants something different from the same prize.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px">
+      <div class="card cy">
+        <div style="display:flex;align-items:center;gap:12px"><div style="width:54px;height:54px;border-radius:50%;background:var(--cy);color:#14062e;font:800 22px/56px 'Baloo';text-align:center">O</div><div><b style="font-size:21px">Omar, 24</b><div style="font:700 12px 'Baloo';letter-spacing:.14em;color:var(--cy)">THE DAILY PLAYER</div></div></div>
+        <p class="small" style="margin-top:12px;font-style:italic;color:#fff">"I play on my break. Give me something to do in five minutes."</p>
+        <p class="small" style="margin-top:8px"><b style="color:var(--cy)">Wants</b> quick trivia, daily rewards, bonus events<br><b style="color:var(--cy)">Hates</b> empty days, long waits</p>
+      </div>
+      <div class="card o">
+        <div style="display:flex;align-items:center;gap:12px"><div style="width:54px;height:54px;border-radius:50%;background:var(--or2);color:#fff;font:800 22px/56px 'Baloo';text-align:center">L</div><div><b style="font-size:21px">Layla, 31</b><div style="font:700 12px 'Baloo';letter-spacing:.14em;color:var(--or2)">THE DREAMER</div></div></div>
+        <p class="small" style="margin-top:12px;font-style:italic;color:#fff">"I'm not here for coins. I'm here because I want to do Hajj with my mother."</p>
+        <p class="small" style="margin-top:8px"><b style="color:var(--or2)">Wants</b> her goal visible, a clear path to the draw<br><b style="color:var(--or2)">Hates</b> feeling it's all luck and no progress</p>
+      </div>
+      <div class="card" style="border-color:rgba(255,234,52,.45)">
+        <div style="display:flex;align-items:center;gap:12px"><div style="width:54px;height:54px;border-radius:50%;background:var(--ye);color:#3a2300;font:800 22px/56px 'Baloo';text-align:center">K</div><div><b style="font-size:21px">Khaled, 37</b><div style="font:700 12px 'Baloo';letter-spacing:.14em;color:var(--ye)">THE SPENDER</div></div></div>
+        <p class="small" style="margin-top:12px;font-style:italic;color:#fff">"I'll buy coins if I know exactly what they get me."</p>
+        <p class="small" style="margin-top:8px"><b style="color:var(--ye)">Wants</b> clear prices, bonus gems, good deals<br><b style="color:var(--ye)">Hates</b> confusing packs, hidden costs</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC DREAM · AZIZ KHEDIM</span><span>03</span></div>
+</section>
+
+<!-- 4 · PROCESS -->
+<section class="slide" id="s4">
+  <div class="top"><div class="logo">DREAM</div><div class="nav"><a>Starting point</a><a>Players</a><a class="on">Process</a><a>Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 640px;gap:40px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">03</span>Process</div>
+      <h2>Iterate, compare, <span class="g">then recommend</span></h2>
+      <p class="lead">For every feature I designed several versions side by side, from the original assets to the final one, and marked one as the recommended option for the team. This deck shows only those recommended versions.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px">
+        <div class="card"><div style="font:800 32px 'Baloo'" class="g">8</div><div class="small">features redesigned</div></div>
+        <div class="card"><div style="font:800 32px 'Baloo'" class="g">20+</div><div class="small">versions explored</div></div>
+        <div class="card"><div style="font:800 32px 'Baloo';color:var(--gr)">6</div><div class="small">marked "recommended"</div></div>
+      </div>
+      <div class="why" style="margin-top:16px">
+        <div class="r"><i>1</i><div><b>Same screen, new asset.</b> Each version swaps one thing (chest, trophy, bolt, key, car) so the comparison stays fair.</div></div>
+        <div class="r"><i>2</i><div><b>Judge in context.</b> Every asset is shown inside a real card or screen, not alone on a white canvas.</div></div>
+      </div>
+    </div>
+    <div>
+      <img src="img/chest_assets.jpg" alt="" style="width:100%;border-radius:20px;border:1px solid var(--line);display:block;max-height:690px;object-fit:cover;object-position:top">
+      <div class="cap">Draw chests: Original → Ver 1 → Ver 2 → Ver 3 (recommended)</div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC DREAM · AZIZ KHEDIM</span><span>04</span></div>
+</section>
+
+<!-- 5 · D1 WHAT'S YOUR DREAM -->
+<section class="slide" id="s5">
+  <div class="top"><div class="logo">DREAM</div><div class="nav"><a>Starting point</a><a>Players</a><a>Process</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:860px 1fr;gap:36px;align-items:center;padding-top:80px">
+    <div class="row" style="gap:12px">
+      <div style="margin-top:60px"><span class="tag b">BEFORE</span><img class="ph old" src="img/old_dream.jpg" alt="" style="--w:185px"><div class="cap">A dropdown</div></div>
+      <div class="vs">→</div>
+      <div style="margin-top:30px"><span class="tag v">ORIGINAL ASSETS</span><img class="ph" src="img/wd_orig.webp" alt="" style="--w:185px"></div>
+      <div><span class="tag rec">✓ VER 2 · RECOMMENDED</span><img class="ph glow" src="img/wd_v2.webp" alt="" style="--w:195px"></div>
+      <div style="margin-top:50px"><img class="ph glow" src="img/wd_v2b.webp" alt="" style="--w:185px"><div class="cap">Hajj</div></div>
+    </div>
+    <div>
+      <div class="kick"><span class="n">D1</span>Decision · Onboarding</div>
+      <h2>Start with <span class="g">their dream</span></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>"What are you dreaming of?" was a <b>small dropdown over a blurred screen</b>. It became a full step with a swipeable card for each dream: Car, Hajj, Cash, House.</div></div>
+        <div class="r"><i>2</i><div>Each card shows a <b>real, tangible object</b>, so the goal feels close.</div></div>
+        <div class="r"><i>3</i><div>The pick unlocks <b>trivia tailored to that dream</b>, and Skip is always there.</div></div>
+      </div>
+      <div class="ver"><span>Original</span><span>Ver 1</span><span class="on">✓ Ver 2</span></div>
+      <div class="kpi"><div class="v">+30%</div><div class="l">onboarding completion<br>metric to track</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC DREAM · AZIZ KHEDIM</span><span>05</span></div>
+</section>
+
+<!-- 6 · D2 HOME / CHANCES -->
+<section class="slide" id="s6">
+  <div class="top"><div class="logo">DREAM</div><div class="nav"><a>Starting point</a><a>Players</a><a>Process</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 780px;gap:36px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">D2</span>Decision · Home &amp; chances</div>
+      <h2>See how close <span class="g">you are</span></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>The prize card now shows a <b>chances bar (33 / 350)</b> with a golden key, so Layla knows exactly how far she is from the draw.</div></div>
+        <div class="r"><i>2</i><div>The countdown is split into <b>days, hours, minutes, seconds</b> tiles you can read at a glance.</div></div>
+        <div class="r"><i>3</i><div>The main button says what happens and what it costs: <b>"Take The Trivia · Cost 💎 x1"</b>.</div></div>
+        <div class="r"><i>4</i><div>A <b>tier bar (Blue 120 / 350 XP)</b> sits under the balances, so progress lives on Home, not inside a quiz.</div></div>
+      </div>
+      <div class="ver"><span>Original</span><span>Ver 1</span><span>…</span><span>Ver 5</span><span class="on">✓ Ver 6 key</span></div>
+      <div class="kpi"><div class="v">+25%</div><div class="l">trivia started from Home<br>metric to track</div></div>
+    </div>
+    <div class="row" style="gap:14px">
+      <div style="margin-top:60px"><span class="tag b">BEFORE</span><img class="ph old" src="img/old_home.jpg" alt="" style="--w:215px"></div>
+      <div class="vs">→</div>
+      <div><span class="tag rec">✓ RECOMMENDED</span><img class="ph glow" src="img/key_v6.webp" alt="" style="--w:240px"></div>
+      <div style="margin-top:60px"><span class="tag v">ORIGINAL KEY</span><img class="ph" src="img/key_orig.webp" alt="" style="--w:205px"></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC DREAM · AZIZ KHEDIM</span><span>06</span></div>
+</section>
+
+<!-- 7 · D3 DRAW CHESTS -->
+<section class="slide" id="s7">
+  <div class="top"><div class="logo">DREAM</div><div class="nav"><a>Starting point</a><a>Players</a><a>Process</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="padding-top:88px;display:flex;flex-direction:column;justify-content:center">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end">
+      <div>
+        <div class="kick"><span class="n">D3</span>Decision · Draw chests &amp; trophy</div>
+        <h2>A chest for <span class="g">every prize level</span></h2>
+        <div class="why">
+          <div class="r"><i>1</i><div>The flat cartoon chests were replaced by <b>realistic chests</b> that fill up with coins and gold bars as the prize level grows.</div></div>
+          <div class="r"><i>2</i><div>Wood, iron, purple and silver chests give each <b>level its own identity</b>, while every card keeps the same layout.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="why">
+          <div class="r"><i>3</i><div>Seasons get a <b>golden trophy</b> in English or Arabic, matched to the season banner (here, Al Hayba).</div></div>
+          <div class="r"><i>4</i><div>The season card shows the prize, the countdown and the entry cost in coins in <b>one "Participate" button</b>.</div></div>
+        </div>
+        <div class="ver"><span>Original</span><span>Ver 1</span><span>Ver 2</span><span class="on">✓ Ver 3</span></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 300px;gap:18px;margin-top:20px;align-items:center">
+      <div><span class="tag rec">✓ VER 3 · RECOMMENDED · TREASURE POOLS</span><img src="img/chests.jpg" alt="" style="width:100%;border-radius:18px;display:block;box-shadow:0 0 0 2px rgba(98,208,72,.6)"></div>
+      <div><span class="tag v">SEASON TROPHY</span><img src="img/trophy.jpg" alt="" style="width:100%;border-radius:18px;display:block;background:#fff"></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC DREAM · AZIZ KHEDIM</span><span>07</span></div>
+</section>
+
+<!-- 8 · D4 BONUS HOUR -->
+<section class="slide" id="s8">
+  <div class="top"><div class="logo">DREAM</div><div class="nav"><a>Starting point</a><a>Players</a><a>Process</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:780px 1fr;gap:36px;align-items:center;padding-top:80px">
+    <div class="row" style="gap:14px">
+      <div style="margin-top:60px"><span class="tag v">VER 1</span><img class="ph" src="img/bonus_v1.webp" alt="" style="--w:215px"><div class="cap">Alarm clock, one state</div></div>
+      <div class="vs">→</div>
+      <div><span class="tag rec">✓ VER 5 · STARTS IN</span><img class="ph glow" src="img/bonus_v5.webp" alt="" style="--w:230px"></div>
+      <div style="margin-top:40px"><span class="tag rec">✓ VER 5 · LIVE</span><img class="ph glow" src="img/bonus_v5b.webp" alt="" style="--w:215px"></div>
+    </div>
+    <div>
+      <div class="kick"><span class="n">D4</span>Decision · Bonus hour</div>
+      <h2>An event worth <span class="g">coming back for</span></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>A new <b>Bonus Hour</b>: for one hour, every key earned counts <b>x2</b>. It replaces the static banner in the top-right corner.</div></div>
+        <div class="r"><i>2</i><div>Two clear states: <b>"Starts in 08H:50m"</b> with a red dot, and <b>"Ends in 55:00m"</b> with a green dot when it's live.</div></div>
+        <div class="r"><i>3</i><div>The golden key matches the chances icon, so players link the bonus to what it boosts.</div></div>
+      </div>
+      <div class="trade"><b>Trade-off:</b> showing the next bonus hours ahead builds anticipation, but it also tells players when <i>not</i> to play. The upcoming state only appears in the last hours before it starts.</div>
+      <div class="ver"><span>Ver 1</span><span>Ver 2</span><span>Ver 3</span><span>Ver 4</span><span class="on">✓ Ver 5</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC DREAM · AZIZ KHEDIM</span><span>08</span></div>
+</section>
+
+<!-- 9 · D5 SCRATCH & WIN -->
+<section class="slide" id="s9">
+  <div class="top"><div class="logo">DREAM</div><div class="nav"><a>Starting point</a><a>Players</a><a>Process</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 780px;gap:36px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">D5</span>Decision · Scratch &amp; win</div>
+      <h2>A daily gift, <span class="g">one scratch away</span></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>A new <b>Scratch &amp; Win</b> card sits in the top-right of Home, so Omar has something to do every day even without trivia.</div></div>
+        <div class="r"><i>2</i><div>Tapping it opens a <b>full-screen card with a hand gesture</b>, explaining the action without a tutorial wall.</div></div>
+        <div class="r"><i>3</i><div>After claiming, the banner turns into a <b>"Back in 07H:18:04S" cooldown</b> with a checkmark, so the reward never feels lost.</div></div>
+      </div>
+      <div class="kpi"><div class="v">+35%</div><div class="l">daily active players<br>metric to track</div></div>
+    </div>
+    <div class="row" style="gap:14px">
+      <div style="margin-top:40px"><img class="ph" src="img/sw_page.webp" alt="" style="--w:230px"><div class="cap">① Entry on Home</div></div>
+      <div><img class="ph" src="img/sw_card.webp" alt="" style="--w:230px"><div class="cap">② Scratch your card</div></div>
+      <div style="margin-top:60px"><img class="ph" src="img/sw_cool.webp" alt="" style="--w:230px"><div class="cap">③ Cooldown timer</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC DREAM · AZIZ KHEDIM</span><span>09</span></div>
+</section>
+
+<!-- 10 · D6 DREAM SHOP -->
+<section class="slide" id="s10">
+  <div class="top"><div class="logo">DREAM</div><div class="nav"><a>Starting point</a><a>Players</a><a>Process</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:620px 1fr;gap:44px;align-items:center;padding-top:80px">
+    <div class="row" style="gap:14px">
+      <div style="margin-top:60px"><span class="tag b">BEFORE</span><img class="ph old" src="img/old_shop.jpg" alt="" style="--w:230px"><div class="cap">White sheet, tiles</div></div>
+      <div class="vs">→</div>
+      <div><span class="tag rec">✓ RECOMMENDED</span><img class="ph glow" src="img/shop.webp" alt="" style="--w:250px"><div class="cap">Dream Shop</div></div>
+    </div>
+    <div>
+      <div class="kick"><span class="n">D6</span>Decision · Dream Shop</div>
+      <h2>A shop that <span class="g">explains itself</span></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>The white sheet became a <b>dark Dream Shop</b> with its own 3D coins and gems, keeping the app's mood at the moment of purchase.</div></div>
+        <div class="r"><i>2</i><div>One line sums up the deal: <b>"Purchase Coins → Get FREE Gems"</b>, and every pack shows its free gems (+5, +20).</div></div>
+        <div class="r"><i>3</i><div>A <b>"what coins and gems can do?"</b> accordion answers Khaled's question before he pays.</div></div>
+        <div class="r"><i>4</i><div>A <b>season offer</b> (Al Hayba, $3.99, one time) and a "Best Deal" ribbon guide the eye.</div></div>
+      </div>
+      <div class="ver"><span>Original assets</span><span class="on">✓ Ver 1</span><span>Ver 2</span></div>
+      <div class="kpi"><div class="v">+20%</div><div class="l">shop visits that end in a purchase<br>metric to track</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC DREAM · AZIZ KHEDIM</span><span>10</span></div>
+</section>
+
+<!-- 11 · D7 QUESTS / XP -->
+<section class="slide" id="s11">
+  <div class="top"><div class="logo">DREAM</div><div class="nav"><a>Starting point</a><a>Players</a><a>Process</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:660px 1fr;gap:44px;align-items:center;padding-top:80px">
+    <div class="row" style="gap:16px">
+      <div style="margin-top:60px"><span class="tag v">ORIGINAL</span><img class="ph" src="img/exp_orig.webp" alt="" style="--w:240px"><div class="cap">Flat bolt icon</div></div>
+      <div class="vs">→</div>
+      <div><span class="tag rec">✓ VER 3 · RECOMMENDED</span><img class="ph glow" src="img/exp_v3.webp" alt="" style="--w:260px"><div class="cap">3D bolt, same layout</div></div>
+    </div>
+    <div>
+      <div class="kick"><span class="n">D7</span>Decision · Quests &amp; XP</div>
+      <h2>Daily quests <span class="g">that feel earned</span></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>A <b>Daily quests</b> sheet opens from the profile, with one card per quest and a progress bar (33 / 350 XP).</div></div>
+        <div class="r"><i>2</i><div>A completed quest <b>lights up in green</b> with a red notification dot and a Claim button; the others stay quiet.</div></div>
+        <div class="r"><i>3</i><div>The flat bolt became a <b>3D golden bolt</b> that matches the coins, keys and chests, so all rewards look like one family.</div></div>
+      </div>
+      <div class="ver"><span>Original</span><span>Ver 1</span><span>Ver 2</span><span class="on">✓ Ver 3</span></div>
+      <div class="kpi"><div class="v">3.2</div><div class="l">quests claimed per player per day<br>metric to track</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC DREAM · AZIZ KHEDIM</span><span>11</span></div>
+</section>
+
+<!-- 12 · IMPACT -->
+<section class="slide" id="s12">
+  <div class="top"><div class="logo">DREAM</div><div class="nav"><a>Starting point</a><a>Players</a><a>Process</a><a>Decisions</a><a class="on">Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 430px;gap:50px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">05</span>Impact &amp; learnings</div>
+      <h2>Every day, <span class="g">a step closer</span></h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+        <div class="card cy" style="text-align:center;padding:16px"><div style="font:800 42px 'Baloo';color:var(--cy)">+35%</div><div class="small">daily active players</div></div>
+        <div class="card cy" style="text-align:center;padding:16px"><div style="font:800 42px 'Baloo';color:var(--cy)">+30%</div><div class="small">onboarding completion</div></div>
+        <div class="card cy" style="text-align:center;padding:16px"><div style="font:800 42px 'Baloo';color:var(--cy)">+25%</div><div class="small">trivia from Home</div></div>
+        <div class="card o" style="text-align:center;padding:16px"><div class="g" style="font:800 42px 'Baloo'">+20%</div><div class="small">shop conversion</div></div>
+        <div class="card o" style="text-align:center;padding:16px"><div class="g" style="font:800 42px 'Baloo'">3.2</div><div class="small">quests claimed / day</div></div>
+        <div class="card o" style="text-align:center;padding:16px"><div class="g" style="font:800 42px 'Baloo'">x2</div><div class="small">keys during Bonus Hour</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+        <div class="card"><div style="font:700 13px 'Baloo';letter-spacing:.14em;color:var(--cy)">WHAT I LEARNED</div><ul class="small" style="margin-top:6px;padding-left:18px;line-height:1.5"><li>Showing versions side by side makes team decisions faster.</li><li>A prize feels real when progress toward it is visible.</li><li>One reward style (3D gold) keeps a busy UI coherent.</li></ul></div>
+        <div class="card"><div style="font:700 13px 'Baloo';letter-spacing:.14em;color:var(--cy)">NEXT STEPS</div><ul class="small" style="margin-top:6px;padding-left:18px;line-height:1.5"><li>Test the recommended versions with players.</li><li>Full Arabic (RTL) pass on every new screen.</li><li>Tune Bonus Hour frequency with live data.</li></ul></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:20px">
+      <div style="font:800 64px 'Pop';letter-spacing:.16em" class="g">DREAM</div>
+      <div style="font:600 16px 'Baloo';letter-spacing:.2em;color:var(--mu)">MBC GROUP</div>
+      <div style="display:flex;gap:30px"><div style="text-align:center"><div style="font:800 42px 'Baloo'" class="g">8</div><div class="small">features</div></div><div style="text-align:center"><div style="font:800 42px 'Baloo'" class="g">20+</div><div class="small">versions</div></div><div style="text-align:center"><div style="font:800 42px 'Baloo';color:var(--gr)">6</div><div class="small">recommended</div></div></div>
+      <a href="https://www.figma.com/design/x1YmiSSJmAP1fENkqVpxDe/Dream?node-id=0-1" style="display:inline-flex;align-items:center;gap:10px;background:var(--grad);color:#fff;font:700 20px 'Baloo';padding:14px 30px;border-radius:999px;box-shadow:0 10px 30px rgba(255,122,26,.3)">Discover all screens ↗</a>
+    </div>
+  </div>
+  <div class="foot"><span>MBC DREAM · AZIZ KHEDIM</span><span>12</span></div>
+</section>
+
+<script>(function(){function f(){if(matchMedia("print").matches)return;var z=Math.min(1,(window.innerWidth-8)/1648);document.body.style.zoom=z;}addEventListener("resize",f);f();document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target="_blank";a.rel="noopener";});})();</script>
+</body>
+</html>

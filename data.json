@@ -350,6 +350,65 @@
       "results": ""
     },
     {
+      "id": 20,
+      "type": "collection",
+      "title": "MBC Dream",
+      "desc": "A trivia and prize-draw app by MBC Group, redesigned with onboarding by dream, visible chances, Bonus Hour, Scratch & Win, a clearer shop and daily quests.",
+      "url": "",
+      "cover": "assets/covers/dream.jpg",
+      "coverFrame": null,
+      "emoji": "🏆",
+      "date": "",
+      "featured": false,
+      "tags": [
+        "Mobile",
+        "Gaming",
+        "Trivia",
+        "Redesign"
+      ],
+      "subs": [
+        {
+          "id": 118,
+          "type": "casestudy",
+          "title": "Case study",
+          "desc": "Old app vs the recommended versions, feature by feature.",
+          "url": "case-studies/dream/",
+          "cover": "assets/covers/dream-casestudy.jpg",
+          "coverFrame": null,
+          "emoji": "",
+          "date": "",
+          "featured": false,
+          "tags": [],
+          "subs": []
+        },
+        {
+          "id": 119,
+          "type": "figma",
+          "title": "Figma file",
+          "desc": "Every version explored, with the recommended options.",
+          "url": "https://www.figma.com/design/x1YmiSSJmAP1fENkqVpxDe/Dream?node-id=0-1",
+          "cover": "assets/covers/dream-figma.jpg",
+          "coverFrame": null,
+          "emoji": "",
+          "date": "",
+          "featured": false,
+          "tags": [],
+          "subs": [],
+          "figmaOpen": "",
+          "figmaScaling": "contain"
+        }
+      ],
+      "role": "UX/UI Designer",
+      "timeline": "2 months",
+      "team": "",
+      "tools": "Figma",
+      "overview": "",
+      "problem": "",
+      "process": "",
+      "solution": "",
+      "results": ""
+    },
+    {
       "id": 14,
       "type": "collection",
       "title": "Meducol",
@@ -572,8 +631,8 @@
     }
   ],
   "testimonials": [],
-  "nextId": 20,
-  "nextSubId": 117,
+  "nextId": 21,
+  "nextSubId": 120,
   "nextTId": 200,
   "nextExpId": 300
 }
