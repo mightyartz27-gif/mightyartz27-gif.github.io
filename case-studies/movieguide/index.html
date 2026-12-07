@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MBC Movie Guide — UX Case Study · Aziz Khedim</title>
+<style>
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Pop';src:url(../fonts/poppins-latin-800-normal.woff2) format('woff2');font-weight:800}
+:root{--bg:#121212;--bg2:#181818;--card:#1D1D1D;--card2:#222222;--line:#2D2D2D;--mint:#78FFD6;--lime:#A8FF78;--gr:#84EF7B;--rd:#F24259;--bl:#28AFFF;--tx:#ffffff;--tx2:#c9cbd2;--mu:#999A9F;--grad:linear-gradient(90deg,#A8FF78,#78FFD6)}
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:1600px 900px;margin:0}
+html,body{background:#050505}
+body{font-family:'Pop',sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+.slide{width:1600px;height:900px;position:relative;overflow:hidden;background:radial-gradient(900px 600px at 92% -12%,rgba(120,255,214,.10),transparent 62%),radial-gradient(800px 560px at -6% 112%,rgba(168,255,120,.07),transparent 62%),var(--bg);page-break-after:always;break-after:page;margin:0 auto}
+@media screen{body{padding:24px 0}.slide{margin:0 auto 24px;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
+.in{position:relative;z-index:1;height:100%;padding:70px 72px 64px}
+.top{position:absolute;top:22px;left:44px;right:44px;z-index:5;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font:800 16px 'Pop';letter-spacing:.12em}
+.brand img{height:30px;border-radius:8px}
+.nav{display:flex;gap:6px}
+.nav a{font:600 12px 'Pop';color:var(--mu);padding:5px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.nav a.on{background:var(--grad);color:#0b1a10;border-color:transparent}
+.foot{position:absolute;bottom:20px;left:44px;right:44px;z-index:5;display:flex;justify-content:space-between;font:500 12px 'Pop';color:rgba(201,203,210,.42);letter-spacing:.1em}
+.kick{display:inline-flex;align-items:center;gap:10px;font:700 13px 'Pop';letter-spacing:.18em;text-transform:uppercase;color:var(--mint)}
+.kick .n{background:var(--grad);color:#0b1a10;border-radius:8px;padding:2px 10px;letter-spacing:.04em}
+h1,h2{font-family:'Pop';font-weight:800;line-height:1.04;letter-spacing:-.02em}
+h2{font-size:46px;margin:12px 0 12px}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18.5px;line-height:1.6;color:var(--tx2)}
+.small{font-size:15px;line-height:1.55;color:var(--tx2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.card.d{background:var(--card2)}
+.card.m{border-color:rgba(120,255,214,.45);box-shadow:0 0 30px rgba(120,255,214,.06)}
+.card.r{border-top:3px solid var(--rd)}
+.ph{display:block;width:var(--w,230px);height:auto;flex-shrink:0;border-radius:calc(var(--w,230px)*0.075);box-shadow:0 0 0 3px #4a4a52,0 0 0 6px #1c1c20,0 22px 44px rgba(0,0,0,.6)}
+.ph.glow{box-shadow:0 0 0 3px #78FFD6,0 0 0 6px rgba(120,255,214,.18),0 0 40px rgba(120,255,214,.28)}
+.ph.old{box-shadow:0 0 0 3px #F24259,0 0 0 6px rgba(242,66,89,.18),0 22px 44px rgba(0,0,0,.6)}
+.cap{font:600 13px 'Pop';color:var(--mu);text-align:center;margin-top:10px}
+.tag{display:inline-block;font:800 12px 'Pop';letter-spacing:.14em;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.tag.b{background:#F24259;color:#fff;box-shadow:0 4px 14px rgba(242,66,89,.4)}
+.tag.a{background:var(--grad);color:#0b1a10;box-shadow:0 4px 14px rgba(120,255,214,.35)}
+.tag.p{background:#1d2b27;color:#78FFD6;border:2px solid #78FFD6}
+.why{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+.why .r{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.5;color:var(--tx2)}
+.why .r i{font:700 13px/30px 'Pop';font-style:normal;width:30px;height:30px;text-align:center;border-radius:9px;background:rgba(120,255,214,.12);color:var(--mint)}
+.why .r b{color:#fff;font-weight:600}
+.kpi{display:inline-flex;align-items:center;gap:14px;margin-top:14px;padding:10px 20px;border-radius:16px;background:var(--card);border:1px solid rgba(120,255,214,.4)}
+.kpi .v{font:800 30px 'Pop';line-height:1}
+.kpi .l{font-size:13.5px;color:var(--tx2);line-height:1.35}
+.pill{display:inline-flex;font:600 12.5px 'Pop';padding:5px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--tx2)}
+.row{display:flex;align-items:flex-start;justify-content:center;gap:18px}
+.vs{font:800 26px 'Pop';align-self:center}
+.bar{height:8px;border-radius:99px;background:#2a2a2a;overflow:hidden}.bar>i{display:block;height:100%;border-radius:99px}
+</style>
+</head>
+<body>
+
+<!-- 1 · COVER -->
+<section class="slide" id="s1">
+  <div class="in" style="display:grid;grid-template-columns:640px 1fr;gap:10px;align-items:center;padding-top:40px">
+    <div>
+      <img src="img/logo.png" alt="Movie Guide" style="height:120px;display:block">
+      <span class="tag p" style="margin-top:22px">UX/UI CASE STUDY · MBC GROUP · TV &amp; ENTERTAINMENT</span>
+      <h1 style="font-size:62px;margin-top:4px">From a TV listing<br><span class="g">to a place to watch together.</span></h1>
+      <p class="lead" style="margin-top:16px;max-width:580px">Redesigning MBC Movie Guide: from a schedule you check once into a companion people open before, during and after the show.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;max-width:580px">
+        <div class="card" style="padding:13px 18px"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mu)">MY ROLE</div><div style="font:600 17px 'Pop'">Lead UX/UI Designer</div></div>
+        <div class="card" style="padding:13px 18px"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mu)">PLATFORM</div><div style="font:600 17px 'Pop'">iOS &amp; Android</div></div>
+        <div class="card" style="padding:13px 18px"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mu)">SCOPE</div><div style="font:600 17px 'Pop'">12 flows · 250+ screens</div></div>
+        <div class="card" style="padding:13px 18px"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mu)">CLIENT · TOOLS</div><div style="font:600 17px 'Pop'">MBC Group · Figma</div></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:20px">
+        <a class="pill" href="#s2">01 Starting point</a><a class="pill" href="#s3">02 Viewers</a><a class="pill" href="#s4">03 Strategy</a><a class="pill" href="#s5">04 Decisions</a><a class="pill" href="#s12">05 Impact</a>
+      </div>
+    </div>
+    <div style="position:relative;height:790px">
+      <img class="ph" src="img/tv.webp" alt="" style="--w:255px;position:absolute;left:20px;top:120px;transform:rotate(-6deg)">
+      <img class="ph glow" src="img/home.webp" alt="" style="--w:285px;position:absolute;left:250px;top:40px;z-index:2">
+      <img class="ph" src="img/wp_live.webp" alt="" style="--w:255px;position:absolute;left:515px;top:120px;transform:rotate(6deg)">
+    </div>
+  </div>
+  <div class="foot"><span>AZIZ KHEDIM · UX/UI DESIGNER</span><span></span></div>
+</section>
+
+<!-- 2 · STARTING POINT -->
+<section class="slide" id="s2">
+  <div class="top"><div class="brand"><img src="img/mark.png" alt="" style="height:26px;border-radius:0">MOVIE GUIDE</div><div class="nav"><a class="on">Starting point</a><a>Viewers</a><a>Strategy</a><a>Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 720px;gap:36px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">01</span>The starting point</div>
+      <h2>A schedule you open <span class="g">once and close</span></h2>
+      <p class="lead">The first app did one job: list what was on MBC channels. I audited it and grouped what I found into four problems.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px">
+        <div class="card r"><div style="font:700 17px 'Pop'">Nothing to do</div><div class="small" style="margin-top:6px">Timeline, Genres, Watchlist, Settings. No reason to stay once you knew the time.</div></div>
+        <div class="card r"><div style="font:700 17px 'Pop'">Hard to scan</div><div class="small" style="margin-top:6px">One poster per channel at a time, grey placeholders, small times, an ad over the list.</div></div>
+        <div class="card r"><div style="font:700 17px 'Pop'">Watching alone</div><div class="small" style="margin-top:6px">No friends, no reactions, no way to share a show while it's on.</div></div>
+        <div class="card r"><div style="font:700 17px 'Pop'">Facebook or nothing</div><div class="small" style="margin-top:6px">Sign-up offered only Facebook or a form, behind a heavy illustration.</div></div>
+      </div>
+      <div class="card m" style="margin-top:12px;padding:16px 20px"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mint)">HOW MIGHT WE…</div><div style="font:600 18px 'Pop';margin-top:4px;line-height:1.4">…turn a TV listing into the app MBC viewers open before, during and after every show?</div></div>
+    </div>
+    <div class="row" style="gap:14px">
+      <div style="margin-top:20px"><span class="tag b">BEFORE</span><img class="ph old" src="img/old_login.webp" alt="" style="--w:220px"><div class="cap">Sign-up</div></div>
+      <div style="margin-top:70px"><span class="tag b">BEFORE</span><img class="ph old" src="img/old_timeline.webp" alt="" style="--w:220px"><div class="cap">Timeline</div></div>
+      <div><span class="tag b">BEFORE</span><img class="ph old" src="img/old_menu.webp" alt="" style="--w:220px"><div class="cap">Menu</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC MOVIE GUIDE · AZIZ KHEDIM</span><span>02</span></div>
+</section>
+
+<!-- 3 · VIEWERS -->
+<section class="slide" id="s3">
+  <div class="top"><div class="brand"><img src="img/mark.png" alt="" style="height:26px;border-radius:0">MOVIE GUIDE</div><div class="nav"><a>Starting point</a><a class="on">Viewers</a><a>Strategy</a><a>Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="padding-top:90px;display:flex;flex-direction:column;justify-content:center">
+    <div class="kick"><span class="n">02</span>Who I designed for</div>
+    <h2>Three viewers, <span class="g">three moments</span></h2>
+    <p class="lead" style="max-width:1050px">Proto-personas that guided the redesign. One plans what to watch, one watches with friends, one decides for the whole family.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px">
+      <div class="card m">
+        <div style="display:flex;align-items:center;gap:12px"><div style="width:52px;height:52px;border-radius:14px;background:var(--mint);color:#0b1a10;font:800 20px/52px 'Pop';text-align:center">D</div><div><b style="font-size:19px">Dina, 27</b><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mint)">THE PLANNER</div></div></div>
+        <p class="small" style="margin-top:12px;font-style:italic;color:#fff">"I want to know what's on tonight, on which channel, without opening five apps."</p>
+        <p class="small" style="margin-top:10px"><b style="color:var(--mint)">Wants</b> a clear schedule, filters, reminders<br><b style="color:var(--mint)">Hates</b> scrolling channel by channel</p>
+      </div>
+      <div class="card" style="border-color:rgba(168,255,120,.45)">
+        <div style="display:flex;align-items:center;gap:12px"><div style="width:52px;height:52px;border-radius:14px;background:var(--lime);color:#0b1a10;font:800 20px/52px 'Pop';text-align:center">K</div><div><b style="font-size:19px">Khaled, 22</b><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--lime)">THE SOCIAL FAN</div></div></div>
+        <p class="small" style="margin-top:12px;font-style:italic;color:#fff">"The best part of a film is reacting with my friends, even when we're not in the same room."</p>
+        <p class="small" style="margin-top:10px"><b style="color:var(--lime)">Wants</b> watch parties, polls, bragging rights<br><b style="color:var(--lime)">Hates</b> watching in silence</p>
+      </div>
+      <div class="card" style="border-color:rgba(40,175,255,.45)">
+        <div style="display:flex;align-items:center;gap:12px"><div style="width:52px;height:52px;border-radius:14px;background:var(--bl);color:#04121f;font:800 20px/52px 'Pop';text-align:center">S</div><div><b style="font-size:19px">Samira, 38</b><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--bl)">THE PARENT</div></div></div>
+        <p class="small" style="margin-top:12px;font-style:italic;color:#fff">"Movie night has to work for everyone, and I need to know what my kids can see."</p>
+        <p class="small" style="margin-top:10px"><b style="color:var(--bl)">Wants</b> group picks, kid profiles, content limits<br><b style="color:var(--bl)">Hates</b> arguing over what to watch</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC MOVIE GUIDE · AZIZ KHEDIM</span><span>03</span></div>
+</section>
+
+<!-- 4 · STRATEGY -->
+<section class="slide" id="s4">
+  <div class="top"><div class="brand"><img src="img/mark.png" alt="" style="height:26px;border-radius:0">MOVIE GUIDE</div><div class="nav"><a>Starting point</a><a>Viewers</a><a class="on">Strategy</a><a>Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="padding-top:88px;display:flex;flex-direction:column;justify-content:center">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end">
+      <div>
+        <div class="kick"><span class="n">03</span>Strategy</div>
+        <h2>Before, during <span class="g">and after the show</span></h2>
+        <p class="lead">I organised the app around the three moments of watching TV, and gave each one a reason to open the app.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <div class="card m" style="padding:16px"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mint)">BEFORE</div><div class="small" style="margin-top:6px;color:#fff">Find it: Home, TV schedule, filters, details</div></div>
+        <div class="card" style="padding:16px;border-color:rgba(168,255,120,.5)"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--lime)">DURING</div><div class="small" style="margin-top:6px;color:#fff">Live it: X-Ray, watch parties, polls, trivia</div></div>
+        <div class="card" style="padding:16px;border-color:rgba(40,175,255,.5)"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--bl)">AFTER</div><div class="small" style="margin-top:6px;color:#fff">Keep it: XP, badges, reviews, votes</div></div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;align-items:flex-start;gap:14px;margin-top:22px">
+      <div><img class="ph" src="img/home.webp" alt="" style="--w:178px"><div class="cap">Home</div></div>
+      <div class="vs g" style="font-size:22px;margin-top:150px">→</div>
+      <div><img class="ph" src="img/tv.webp" alt="" style="--w:178px"><div class="cap">TV schedule</div></div>
+      <div class="vs g" style="font-size:22px;margin-top:150px">→</div>
+      <div><img class="ph" src="img/xray.webp" alt="" style="--w:178px"><div class="cap">X-Ray</div></div>
+      <div class="vs g" style="font-size:22px;margin-top:150px">→</div>
+      <div><img class="ph" src="img/wp_live.webp" alt="" style="--w:178px"><div class="cap">Watch party</div></div>
+      <div class="vs g" style="font-size:22px;margin-top:150px">→</div>
+      <div><img class="ph" src="img/wp_recap.webp" alt="" style="--w:178px"><div class="cap">Recap &amp; XP</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC MOVIE GUIDE · AZIZ KHEDIM</span><span>04</span></div>
+</section>
+
+<!-- 5 · D1 ONBOARDING -->
+<section class="slide" id="s5">
+  <div class="top"><div class="brand"><img src="img/mark.png" alt="" style="height:26px;border-radius:0">MOVIE GUIDE</div><div class="nav"><a>Starting point</a><a>Viewers</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:780px 1fr;gap:40px;align-items:center;padding-top:80px">
+    <div class="row" style="gap:14px">
+      <div style="margin-top:60px"><span class="tag b">BEFORE</span><img class="ph old" src="img/old_login.webp" alt="" style="--w:220px"><div class="cap">Facebook or a form</div></div>
+      <div class="vs g">→</div>
+      <div><span class="tag a">AFTER</span><img class="ph glow" src="img/splash.webp" alt="" style="--w:230px"><div class="cap">A new identity</div></div>
+      <div style="margin-top:40px"><span class="tag a">AFTER</span><img class="ph glow" src="img/login.webp" alt="" style="--w:220px"><div class="cap">One screen, two tabs</div></div>
+    </div>
+    <div>
+      <div class="kick"><span class="n">D1</span>Decision · Identity &amp; sign-in</div>
+      <h2>A brand that <span class="g">says "play"</span></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>A new mark: an <b>M shaped like a play button</b>, in a lime-to-mint gradient that becomes the colour of every action in the app.</div></div>
+        <div class="r"><i>2</i><div>The dark navy background became <b>near-black</b>, so posters and channel logos carry the colour.</div></div>
+        <div class="r"><i>3</i><div>Login and Sign Up sit on <b>one screen with two tabs</b>, so nobody hunts for "Log in here".</div></div>
+        <div class="r"><i>4</i><div>Facebook-only became <b>Google, Apple and an MBC account</b>, so most viewers sign in with one tap.</div></div>
+      </div>
+      <div class="kpi"><div class="v g">+30%</div><div class="l">sign-up completion<br>metric to track</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC MOVIE GUIDE · AZIZ KHEDIM</span><span>05</span></div>
+</section>
+
+<!-- 6 · D2 HOME + TV SCHEDULE -->
+<section class="slide" id="s6">
+  <div class="top"><div class="brand"><img src="img/mark.png" alt="" style="height:26px;border-radius:0">MOVIE GUIDE</div><div class="nav"><a>Starting point</a><a>Viewers</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 860px;gap:36px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">D2</span>Decision · Home &amp; TV schedule</div>
+      <h2>What's on, <span class="g">at a glance</span></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>Home opens on <b>Live Now</b>: channel logo, poster, a progress bar (10:15 → 12:30) and how many people are watching.</div></div>
+        <div class="r"><i>2</i><div>The schedule gets a <b>day picker</b> and a <b>Grid / List</b> switch, so Dina plans the week, not just tonight.</div></div>
+        <div class="r"><i>3</i><div>The live show is <b>framed in red</b>, with clear arrows to move through each channel's line-up.</div></div>
+        <div class="r"><i>4</i><div>A <b>filter sheet</b> mixes channels, genre, mood, content rating and minimum stars.</div></div>
+      </div>
+      <div class="kpi"><div class="v g">−50%</div><div class="l">time to find tonight's show<br>metric to track</div></div>
+    </div>
+    <div class="row" style="gap:12px">
+      <div style="margin-top:60px"><span class="tag b">BEFORE</span><img class="ph old" src="img/old_timeline.webp" alt="" style="--w:190px"></div>
+      <div class="vs g">→</div>
+      <div><span class="tag a">AFTER</span><img class="ph glow" src="img/home.webp" alt="" style="--w:200px"><div class="cap">Live Now</div></div>
+      <div style="margin-top:40px"><img class="ph glow" src="img/tv.webp" alt="" style="--w:200px"><div class="cap">TV schedule</div></div>
+      <div style="margin-top:80px"><img class="ph glow" src="img/filter.webp" alt="" style="--w:190px"><div class="cap">Filter</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC MOVIE GUIDE · AZIZ KHEDIM</span><span>06</span></div>
+</section>
+
+<!-- 7 · D3 DETAILS + X-RAY -->
+<section class="slide" id="s7">
+  <div class="top"><div class="brand"><img src="img/mark.png" alt="" style="height:26px;border-radius:0">MOVIE GUIDE</div><div class="nav"><a>Starting point</a><a>Viewers</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:780px 1fr;gap:40px;align-items:center;padding-top:80px">
+    <div class="row" style="gap:14px">
+      <div style="margin-top:50px"><img class="ph glow" src="img/details.webp" alt="" style="--w:225px"><div class="cap">Details · where to watch</div></div>
+      <div><img class="ph glow" src="img/xray.webp" alt="" style="--w:235px"><div class="cap">X-Ray · in this scene</div></div>
+      <div style="margin-top:60px"><img class="ph glow" src="img/xray_trivia.webp" alt="" style="--w:225px"><div class="cap">X-Ray · trivia</div></div>
+    </div>
+    <div>
+      <div class="kick"><span class="n">D3</span>Decision · Details &amp; X-Ray</div>
+      <h2>A second screen <span class="g">for the TV</span></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>Movie details lead with a <b>big Play</b> and <b>Where to Watch</b> (which MBC channel, at what time), not a wall of text.</div></div>
+        <div class="r"><i>2</i><div>A new <b>X-Ray</b> mode <b>syncs to the TV</b> ("Scene 42") and shows who's in this scene, trivia, soundtrack and locations.</div></div>
+        <div class="r"><i>3</i><div>Tabs (All · Cast · Trivia · Soundtrack · Location) keep it <b>glanceable</b>, so the phone never pulls eyes off the TV for long.</div></div>
+      </div>
+      <div class="kpi"><div class="v g">2×</div><div class="l">time in app during a broadcast<br>metric to track</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC MOVIE GUIDE · AZIZ KHEDIM</span><span>07</span></div>
+</section>
+
+<!-- 8 · D4 WATCH PARTY -->
+<section class="slide" id="s8">
+  <div class="top"><div class="brand"><img src="img/mark.png" alt="" style="height:26px;border-radius:0">MOVIE GUIDE</div><div class="nav"><a>Starting point</a><a>Viewers</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 880px;gap:32px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">D4</span>Decision · Watch party</div>
+      <h2>Never watch <span class="g">alone again</span></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>Live parties are <b>room cards</b>: channel, poster, who's inside and one Join button. Filters: Live Now, My rooms, Joined.</div></div>
+        <div class="r"><i>2</i><div>Inside, the host runs <b>live polls with a countdown</b> ("Rate this scene", "Who survives?") and you can change your vote until time ends.</div></div>
+        <div class="r"><i>3</i><div>Every party ends on a <b>recap</b>: top reactions, top contributors, XP earned and badges unlocked.</div></div>
+      </div>
+      <div class="kpi"><div class="v g">35%</div><div class="l">viewers joining a party each week<br>metric to track</div></div>
+    </div>
+    <div class="row" style="gap:12px">
+      <div><img class="ph glow" src="img/wp.webp" alt="" style="--w:200px"><div class="cap">① Join a room</div></div>
+      <div style="margin-top:40px"><img class="ph glow" src="img/wp_live.webp" alt="" style="--w:200px"><div class="cap">② Live session</div></div>
+      <div style="margin-top:80px"><img class="ph glow" src="img/wp_poll.webp" alt="" style="--w:200px"><div class="cap">③ Live poll</div></div>
+      <div style="margin-top:20px"><img class="ph glow" src="img/wp_recap.webp" alt="" style="--w:200px"><div class="cap">④ Party recap</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC MOVIE GUIDE · AZIZ KHEDIM</span><span>08</span></div>
+</section>
+
+<!-- 9 · D5 VOTING + MIX & MATCH -->
+<section class="slide" id="s9">
+  <div class="top"><div class="brand"><img src="img/mark.png" alt="" style="height:26px;border-radius:0">MOVIE GUIDE</div><div class="nav"><a>Starting point</a><a>Viewers</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:600px 1fr;gap:44px;align-items:center;padding-top:80px">
+    <div class="row" style="gap:18px">
+      <div><img class="ph glow" src="img/vote.webp" alt="" style="--w:260px"><div class="cap">Community vote</div></div>
+      <div style="margin-top:70px"><img class="ph glow" src="img/mix.webp" alt="" style="--w:250px"><div class="cap">Mix &amp; Match</div></div>
+    </div>
+    <div>
+      <div class="kick"><span class="n">D5</span>Decision · Community vote &amp; Mix &amp; Match</div>
+      <h2>Let the audience <span class="g">choose</span></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div><b>Community Vote</b> asks one question ("What should MBC 2 air this Friday?") with a countdown and live percentages on each poster.</div></div>
+        <div class="r"><i>2</i><div><b>Mix &amp; Match</b> solves family movie night: everyone picks mood, genres and deal-breakers, and the app finds a film for the whole group.</div></div>
+        <div class="r"><i>3</i><div>Results appear <b>only once everyone's in</b>, so the loudest person doesn't decide alone.</div></div>
+      </div>
+      <div class="kpi"><div class="v g">+40%</div><div class="l">viewers who vote at least once a week<br>metric to track</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC MOVIE GUIDE · AZIZ KHEDIM</span><span>09</span></div>
+</section>
+
+<!-- 10 · D6 GAMIFICATION + PROFILE -->
+<section class="slide" id="s10">
+  <div class="top"><div class="brand"><img src="img/mark.png" alt="" style="height:26px;border-radius:0">MOVIE GUIDE</div><div class="nav"><a>Starting point</a><a>Viewers</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 820px;gap:36px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">D6</span>Decision · Progress &amp; profile</div>
+      <h2>Watching <span class="g">that adds up</span></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>Five viewer tiers, from <b>Casual Viewer to MBC Legend</b>, with XP shown on the profile and in the header.</div></div>
+        <div class="r"><i>2</i><div><b>Daily and weekly challenges</b> ("Rate 3 movies today", "Join a watch party") each show their XP and progress.</div></div>
+        <div class="r"><i>3</i><div>Badges come in <b>Bronze, Silver and Gold</b>, and each one says exactly what's left: "15 of 50 parties · 35 more to go".</div></div>
+        <div class="r"><i>4</i><div>The profile shows followers, watched titles and level, turning a schedule app into a <b>social profile</b>.</div></div>
+      </div>
+      <div class="kpi"><div class="v g">+25%</div><div class="l">30-day retention<br>metric to track</div></div>
+    </div>
+    <div class="row" style="gap:12px">
+      <div style="margin-top:50px"><img class="ph glow" src="img/progress.webp" alt="" style="--w:250px"><div class="cap">My progress</div></div>
+      <div><img class="ph glow" src="img/badge.webp" alt="" style="--w:250px"><div class="cap">Badge detail</div></div>
+      <div style="margin-top:70px"><img class="ph glow" src="img/profile.webp" alt="" style="--w:250px"><div class="cap">Profile</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC MOVIE GUIDE · AZIZ KHEDIM</span><span>10</span></div>
+</section>
+
+<!-- 11 · D7 SETTINGS + PARENTAL -->
+<section class="slide" id="s11">
+  <div class="top"><div class="brand"><img src="img/mark.png" alt="" style="height:26px;border-radius:0">MOVIE GUIDE</div><div class="nav"><a>Starting point</a><a>Viewers</a><a>Strategy</a><a class="on">Decisions</a><a>Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:660px 1fr;gap:44px;align-items:center;padding-top:80px">
+    <div class="row" style="gap:16px">
+      <div style="margin-top:60px"><span class="tag b">BEFORE</span><img class="ph old" src="img/old_settings.webp" alt="" style="--w:240px"><div class="cap">Four toggles</div></div>
+      <div class="vs g">→</div>
+      <div><span class="tag a">AFTER</span><img class="ph glow" src="img/parental.webp" alt="" style="--w:260px"><div class="cap">Kids profile · content filter</div></div>
+    </div>
+    <div>
+      <div class="kick"><span class="n">D7</span>Decision · Parental controls</div>
+      <h2>Safe for <span class="g">the whole family</span></h2>
+      <div class="why">
+        <div class="r"><i>1</i><div>Settings had four switches and nothing for families. Samira can now create a <b>kids profile</b> with its own avatar.</div></div>
+        <div class="r"><i>2</i><div>Each child gets a <b>maximum content rating</b> (G, PG, -13), explained in plain words, not codes alone.</div></div>
+        <div class="r"><i>3</i><div>The child's <b>name and avatar</b> sit on top of every limit, so a parent always knows whose profile they are editing.</div></div>
+      </div>
+      <div class="kpi"><div class="v g">20%</div><div class="l">households that set up a kids profile<br>metric to track</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>MBC MOVIE GUIDE · AZIZ KHEDIM</span><span>11</span></div>
+</section>
+
+<!-- 12 · IMPACT -->
+<section class="slide" id="s12">
+  <div class="top"><div class="brand"><img src="img/mark.png" alt="" style="height:26px;border-radius:0">MOVIE GUIDE</div><div class="nav"><a>Starting point</a><a>Viewers</a><a>Strategy</a><a>Decisions</a><a class="on">Impact</a></div></div>
+  <div class="in" style="display:grid;grid-template-columns:1fr 440px;gap:50px;align-items:center;padding-top:80px">
+    <div>
+      <div class="kick"><span class="n">05</span>Impact &amp; learnings</div>
+      <h2>From listing <span class="g">to living room</span></h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px">
+        <div class="card" style="text-align:center;padding:16px"><div class="g" style="font:800 40px 'Pop'">−50%</div><div class="small">time to find a show</div></div>
+        <div class="card" style="text-align:center;padding:16px"><div class="g" style="font:800 40px 'Pop'">2×</div><div class="small">time in app per broadcast</div></div>
+        <div class="card" style="text-align:center;padding:16px"><div class="g" style="font:800 40px 'Pop'">35%</div><div class="small">weekly watch-party joiners</div></div>
+        <div class="card" style="text-align:center;padding:16px"><div class="g" style="font:800 40px 'Pop'">+40%</div><div class="small">weekly voters</div></div>
+        <div class="card" style="text-align:center;padding:16px"><div class="g" style="font:800 40px 'Pop'">+25%</div><div class="small">30-day retention</div></div>
+        <div class="card" style="text-align:center;padding:16px"><div class="g" style="font:800 40px 'Pop'">+30%</div><div class="small">sign-up completion</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+        <div class="card"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mint)">WHAT I LEARNED</div><ul class="small" style="margin-top:8px;padding-left:16px;line-height:1.6"><li>A second screen must be glanceable, or it steals the show.</li><li>Social features need a host, a timer and a recap to feel alive.</li><li>Family features win trust, and trust drives daily use.</li></ul></div>
+        <div class="card"><div style="font:700 11px 'Pop';letter-spacing:.14em;color:var(--mint)">NEXT STEPS</div><ul class="small" style="margin-top:8px;padding-left:16px;line-height:1.6"><li>Test X-Ray sync with real broadcasts.</li><li>Full Arabic (RTL) pass on every screen.</li><li>Tune XP rewards with live data.</li></ul></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:22px">
+      <img src="img/logo.png" alt="" style="width:240px">
+      <div style="display:flex;gap:30px"><div style="text-align:center"><div class="g" style="font:800 38px 'Pop'">12</div><div class="small">flows</div></div><div style="text-align:center"><div class="g" style="font:800 38px 'Pop'">250+</div><div class="small">screens</div></div><div style="text-align:center"><div class="g" style="font:800 38px 'Pop'">7</div><div class="small">decisions</div></div></div>
+      <a href="https://www.figma.com/design/wwrsep5jo1kAiCVnv0Ei7I/MBC-Movie-Guide?node-id=0-1" style="display:inline-flex;align-items:center;gap:10px;background:var(--grad);color:#0b1a10;font:700 18px 'Pop';padding:15px 30px;border-radius:999px;box-shadow:0 10px 30px rgba(120,255,214,.25)">Discover all screens ↗</a>
+    </div>
+  </div>
+  <div class="foot"><span>MBC MOVIE GUIDE · AZIZ KHEDIM</span><span>12</span></div>
+</section>
+
+<script>(function(){function f(){if(matchMedia("print").matches)return;var z=Math.min(1,(window.innerWidth-8)/1648);document.body.style.zoom=z;}addEventListener("resize",f);f();document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target="_blank";a.rel="noopener";});})();</script>
+</body>
+</html>

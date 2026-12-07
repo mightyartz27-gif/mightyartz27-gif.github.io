@@ -440,6 +440,65 @@
       "results": ""
     },
     {
+      "id": 21,
+      "type": "collection",
+      "title": "MBC Movie Guide",
+      "desc": "MBC Group's TV guide app, redesigned from a channel listing into a companion: live TV schedule, X-Ray synced to the TV, watch parties, community votes, XP and parental controls.",
+      "url": "",
+      "cover": "assets/covers/movieguide.jpg",
+      "coverFrame": null,
+      "emoji": "🎬",
+      "date": "",
+      "featured": false,
+      "tags": [
+        "Mobile",
+        "TV & Entertainment",
+        "Social",
+        "Redesign"
+      ],
+      "subs": [
+        {
+          "id": 120,
+          "type": "casestudy",
+          "title": "Case study",
+          "desc": "Old app vs the redesign, decision by decision.",
+          "url": "case-studies/movieguide/",
+          "cover": "assets/covers/movieguide-casestudy.jpg",
+          "coverFrame": null,
+          "emoji": "",
+          "date": "",
+          "featured": false,
+          "tags": [],
+          "subs": []
+        },
+        {
+          "id": 121,
+          "type": "figma",
+          "title": "Figma file",
+          "desc": "All 12 flows, with the old design for comparison.",
+          "url": "https://www.figma.com/design/wwrsep5jo1kAiCVnv0Ei7I/MBC-Movie-Guide?node-id=0-1",
+          "cover": "assets/covers/movieguide-figma.jpg",
+          "coverFrame": null,
+          "emoji": "",
+          "date": "",
+          "featured": false,
+          "tags": [],
+          "subs": [],
+          "figmaOpen": "",
+          "figmaScaling": "contain"
+        }
+      ],
+      "role": "UX/UI Designer",
+      "timeline": "3 months",
+      "team": "",
+      "tools": "Figma",
+      "overview": "",
+      "problem": "",
+      "process": "",
+      "solution": "",
+      "results": ""
+    },
+    {
       "id": 14,
       "type": "collection",
       "title": "Meducol",
@@ -718,8 +777,8 @@
       "stars": 5
     }
   ],
-  "nextId": 21,
-  "nextSubId": 120,
+  "nextId": 22,
+  "nextSubId": 122,
   "nextTId": 205,
   "nextExpId": 300,
   "creative": {
