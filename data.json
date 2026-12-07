@@ -32,6 +32,16 @@
           "y": 50
         },
         "label": ""
+      },
+      {
+        "url": "assets/profile/20261207-192440-telechargement-2.jpg",
+        "frame": {
+          "mode": "cover",
+          "z": 1,
+          "x": 50,
+          "y": 50
+        },
+        "label": ""
       }
     ],
     "glitchMode": "random",
