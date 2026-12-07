@@ -37,15 +37,14 @@ h2{font-size:46px;margin:12px 0 12px}
 .card.d{background:var(--card2)}
 .card.m{border-color:rgba(120,255,214,.45);box-shadow:0 0 30px rgba(120,255,214,.06)}
 .card.r{border-top:3px solid var(--rd)}
-.ph{display:block;width:var(--w,230px);height:auto;flex-shrink:0}
-@media screen{.ph{filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}}
-.ph.glow{box-shadow:0 0 0 1.5px rgba(120,255,214,.55),0 0 34px rgba(120,255,214,.18);border-radius:24px}
-.ph.old{box-shadow:0 0 0 1.5px rgba(242,66,89,.45);border-radius:24px}
+.ph{display:block;width:var(--w,230px);height:auto;flex-shrink:0;border-radius:calc(var(--w,230px)*0.075);box-shadow:0 0 0 3px #4a4a52,0 0 0 6px #1c1c20,0 22px 44px rgba(0,0,0,.6)}
+.ph.glow{box-shadow:0 0 0 3px #78FFD6,0 0 0 6px rgba(120,255,214,.18),0 0 40px rgba(120,255,214,.28)}
+.ph.old{box-shadow:0 0 0 3px #F24259,0 0 0 6px rgba(242,66,89,.18),0 22px 44px rgba(0,0,0,.6)}
 .cap{font:600 13px 'Pop';color:var(--mu);text-align:center;margin-top:10px}
-.tag{display:inline-block;font:700 11px 'Pop';letter-spacing:.14em;padding:5px 12px;border-radius:999px;margin-bottom:10px}
-.tag.b{background:rgba(242,66,89,.14);color:var(--rd);border:1px solid rgba(242,66,89,.35)}
-.tag.a{background:var(--grad);color:#0b1a10}
-.tag.p{background:rgba(120,255,214,.12);color:var(--mint);border:1px solid rgba(120,255,214,.35)}
+.tag{display:inline-block;font:800 12px 'Pop';letter-spacing:.14em;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.tag.b{background:#F24259;color:#fff;box-shadow:0 4px 14px rgba(242,66,89,.4)}
+.tag.a{background:var(--grad);color:#0b1a10;box-shadow:0 4px 14px rgba(120,255,214,.35)}
+.tag.p{background:#1d2b27;color:#78FFD6;border:2px solid #78FFD6}
 .why{display:flex;flex-direction:column;gap:11px;margin-top:14px}
 .why .r{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.5;color:var(--tx2)}
 .why .r i{font:700 13px/30px 'Pop';font-style:normal;width:30px;height:30px;text-align:center;border-radius:9px;background:rgba(120,255,214,.12);color:var(--mint)}
@@ -175,7 +174,7 @@ h2{font-size:46px;margin:12px 0 12px}
     <div class="row" style="gap:14px">
       <div style="margin-top:60px"><span class="tag b">BEFORE</span><img class="ph old" src="img/o_home.webp" alt="" style="--w:225px"><div class="cap">Logos, no prices</div></div>
       <div class="vs g">→</div>
-      <div><span class="tag a">AFTER</span><img class="ph" src="img/home_r.webp" alt="" style="--w:240px"><div class="cap">Flash Deals first</div></div>
+      <div><span class="tag a">AFTER</span><img class="ph glow" src="img/home_r.webp" alt="" style="--w:240px"><div class="cap">Flash Deals first</div></div>
       <div style="margin-top:40px"><span class="tag p">VISITOR</span><img class="ph" src="img/home_v.webp" alt="" style="--w:225px"><div class="cap">Search expanded</div></div>
     </div>
     <div>
@@ -211,7 +210,7 @@ h2{font-size:46px;margin:12px 0 12px}
     <div class="row" style="gap:12px">
       <div style="margin-top:60px"><span class="tag b">BEFORE</span><img class="ph old" src="img/prod_b.webp" alt="" style="--w:190px"></div>
       <div class="vs g">→</div>
-      <div><span class="tag a">AFTER</span><img class="ph" src="img/prod_r.webp" alt="" style="--w:200px"><div class="cap">Basic vs Premium</div></div>
+      <div><span class="tag a">AFTER</span><img class="ph glow" src="img/prod_r.webp" alt="" style="--w:200px"><div class="cap">Basic vs Premium</div></div>
       <div style="margin-top:40px"><span class="tag p">PREMIUM</span><img class="ph glow" src="img/prod_p.webp" alt="" style="--w:200px"></div>
       <div style="margin-top:80px"><img class="ph" src="img/check.webp" alt="" style="--w:190px"><div class="cap">Final check</div></div>
     </div>
@@ -226,7 +225,7 @@ h2{font-size:46px;margin:12px 0 12px}
     <div class="row" style="gap:12px">
       <div style="margin-top:60px"><span class="tag b">BEFORE</span><img class="ph old" src="img/o_wal.webp" alt="" style="--w:190px"></div>
       <div class="vs g">→</div>
-      <div><span class="tag a">AFTER</span><img class="ph" src="img/wal_a.webp" alt="" style="--w:200px"><div class="cap">One balance, one card</div></div>
+      <div><span class="tag a">AFTER</span><img class="ph glow" src="img/wal_a.webp" alt="" style="--w:200px"><div class="cap">One balance, one card</div></div>
       <div style="margin-top:40px"><span class="tag p">PREMIUM</span><img class="ph glow" src="img/wal_p.webp" alt="" style="--w:200px"></div>
       <div style="margin-top:80px"><img class="ph" src="img/rech_a.webp" alt="" style="--w:190px"><div class="cap">Recharge in 2 taps</div></div>
     </div>
@@ -264,7 +263,7 @@ h2{font-size:46px;margin:12px 0 12px}
       <div style="margin-top:60px"><span class="tag b">BEFORE</span><img class="ph old" src="img/o_ord.webp" alt="" style="--w:190px"></div>
       <div style="margin-top:20px"><span class="tag b">BEFORE</span><img class="ph old" src="img/o_ordd.webp" alt="" style="--w:190px"></div>
       <div class="vs g">→</div>
-      <div><span class="tag a">AFTER</span><img class="ph" src="img/ord_a.webp" alt="" style="--w:200px"></div>
+      <div><span class="tag a">AFTER</span><img class="ph glow" src="img/ord_a.webp" alt="" style="--w:200px"></div>
       <div style="margin-top:60px"><img class="ph" src="img/ord_d.webp" alt="" style="--w:200px"><div class="cap">Details + invoice</div></div>
     </div>
   </div>
@@ -278,7 +277,7 @@ h2{font-size:46px;margin:12px 0 12px}
     <div class="row" style="gap:14px">
       <div style="margin-top:60px"><span class="tag b">BEFORE</span><img class="ph old" src="img/o_prem.webp" alt="" style="--w:220px"><div class="cap">One plan, mixed labels</div></div>
       <div class="vs g">→</div>
-      <div><span class="tag a">AFTER</span><img class="ph" src="img/n_plans.webp" alt="" style="--w:235px"><div class="cap">Personal &amp; business plans</div></div>
+      <div><span class="tag a">AFTER</span><img class="ph glow" src="img/n_plans.webp" alt="" style="--w:235px"><div class="cap">Personal &amp; business plans</div></div>
       <div style="margin-top:40px"><span class="tag p">PREMIUM HOME</span><img class="ph glow" src="img/home_p.webp" alt="" style="--w:225px"><div class="cap">Status on every screen</div></div>
     </div>
     <div>
@@ -312,7 +311,7 @@ h2{font-size:46px;margin:12px 0 12px}
       <div class="kpi"><div class="v g">45%</div><div class="l">users who open Dropzy in week 1<br>metric to track</div></div>
     </div>
     <div class="row" style="gap:12px">
-      <div><span class="tag a">GAMER TONE</span><img class="ph" src="img/chat_r.webp" alt="" style="--w:200px"></div>
+      <div><span class="tag a">GAMER TONE</span><img class="ph glow" src="img/chat_r.webp" alt="" style="--w:200px"></div>
       <div style="margin-top:50px"><span class="tag p">ROYAL TONE</span><img class="ph glow" src="img/chat_p.webp" alt="" style="--w:200px"></div>
       <div style="margin-top:20px"><img class="ph" src="img/fid.webp" alt="" style="--w:200px"><div class="cap">Explaining a perk</div></div>
     </div>
@@ -375,6 +374,5 @@ h2{font-size:46px;margin:12px 0 12px}
   <div class="foot"><span>DROPZONE · AZIZ KHEDIM</span><span>12</span></div>
 </section>
 
-<script>(function(){function f(){if(matchMedia("print").matches)return;var z=Math.min(1,(window.innerWidth-8)/1648);document.body.style.zoom=z;}addEventListener("resize",f);f();document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target="_blank";a.rel="noopener";});})();</script>
 </body>
 </html>
