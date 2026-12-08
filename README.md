@@ -40,6 +40,8 @@ Bring back your old content once: **Admin → GitHub → Import from old JSONBin
 logs them in the Google Sheet **Portfolio visitors** and emails mightyartz27@gmail.com:
 
 - instantly when someone downloads the CV, or opens a personal link;
+- a visit report for every visitor, about 5–10 minutes after they leave
+  (a visit counts as finished after 5 minutes without activity);
 - a daily summary at about 08:00 (Tunis time) with each visitor's timeline
   (projects opened, time on each, case-study scroll depth, CV download, total time).
 
