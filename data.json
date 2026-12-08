@@ -55,8 +55,8 @@
       }
     ],
     "glitchMode": "random",
-    "glitchInterval": 4000,
-    "glitchDuration": 600
+    "glitchInterval": 2500,
+    "glitchDuration": 500
   },
   "hero": {
     "badge": "AVAILABLE FOR WORK",
