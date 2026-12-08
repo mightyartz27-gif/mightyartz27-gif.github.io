@@ -9,7 +9,7 @@
   'use strict';
 
   // Paste the Apps Script web app URL here (ends with /exec). Empty = tracking off.
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbw_ztyp_rsCCttutwZ8H9VFwm6H1D7I2SIBQIFbqH0yjE_8X6GQkOUt4UfafcGCjPAn/exec';
 
   if (!ENDPOINT || !window.fetch) return;
 
