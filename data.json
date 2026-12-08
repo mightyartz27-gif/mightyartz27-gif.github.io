@@ -42,6 +42,16 @@
           "y": 50
         },
         "label": ""
+      },
+      {
+        "url": "assets/profile/20261208-130417-aziz.webp",
+        "frame": {
+          "mode": "cover",
+          "z": 1.16,
+          "x": 50,
+          "y": 27.9
+        },
+        "label": ""
       }
     ],
     "glitchMode": "random",
