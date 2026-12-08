@@ -54,8 +54,8 @@
         "label": ""
       }
     ],
-    "glitchMode": "random",
-    "glitchInterval": 2500,
+    "glitchMode": "ordered",
+    "glitchInterval": 3000,
     "glitchDuration": 500
   },
   "hero": {
