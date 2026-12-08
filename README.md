@@ -32,3 +32,23 @@ Bring back your old content once: **Admin → GitHub → Import from old JSONBin
 - Anyone who has your token can edit the site. If you lose it, delete it on GitHub and create a new one.
 - **Admin → GitHub → Download data.json** gives you a backup any time.
 - If you use another repo name, the site detects it automatically when it runs on `github.io`.
+
+## Visitor notifications (no cookies)
+
+`assets/js/track.js` sends anonymous visit events to a Google Apps Script
+("Portfolio visitor notifications" in mightyartz27@gmail.com's Google account), which
+logs them in the Google Sheet **Portfolio visitors** and emails mightyartz27@gmail.com:
+
+- instantly when someone downloads the CV, or opens a personal link;
+- a daily summary at about 08:00 (Tunis time) with each visitor's timeline
+  (projects opened, time on each, case-study scroll depth, CV download, total time).
+
+**Personal links:** add `?ref=name` to the site address when you send it, e.g.
+`https://mightyartz27-gif.github.io/?ref=ubisoft`. The ref follows the visitor to the case-study pages.
+
+**Your own visits are ignored** on any device where you are logged into the ⚙ admin,
+or when you open the site with `?notrack=1`.
+
+No cookies and nothing stored in the visitor's browser, so no cookie banner is needed.
+What is recorded is explained on `privacy.html` (linked in the footer).
+To turn it off, set `ENDPOINT = ''` in `assets/js/track.js`.
