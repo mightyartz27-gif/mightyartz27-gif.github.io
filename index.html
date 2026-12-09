@@ -286,6 +286,7 @@ section{padding:96px 24px;}
 .figma-wrap .embed-btn:hover{border-color:var(--figma);color:#d4b5ff;}
 .tb-sep{width:1px;height:20px;background:var(--border2);margin:0 4px;}
 .zoom-val{font-family:var(--mono);font-size:11px;color:var(--text2);min-width:44px;text-align:center;}
+.figma-shield{position:absolute;left:0;bottom:0;width:64px;height:64px;z-index:3;cursor:default;}
 .figma-stage{position:relative;width:100%;height:80vh;min-height:520px;overflow:hidden;background:#1e1e1e;transition:height .3s;}
 .figma-stage iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;display:block;transform-origin:0 0;}
 .figma-hint{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:10px;text-align:center;}
@@ -1339,7 +1340,7 @@ function makeFigmaBlock(p){
         +(figmaOpenAllowed()?'<a href="'+esc(open)+'" target="_blank" rel="noopener" class="btn-figma-open">'+FIG_ICON+'OPEN IN FIGMA</a>':'')
       +'</div>'
     +'</div>'
-    +'<div class="figma-stage" id="figma-stage"><iframe id="figma-iframe" src="'+esc(figmaEmbedUrl(raw,FIG.mode))+'" allowfullscreen allow="fullscreen'+(figmaOpenAllowed()?'; clipboard-write':'')+'" title="'+esc(p.title)+' — Figma"></iframe></div>'
+    +'<div class="figma-stage" id="figma-stage"><iframe id="figma-iframe" src="'+esc(figmaEmbedUrl(raw,FIG.mode))+'" allowfullscreen allow="fullscreen'+(figmaOpenAllowed()?'; clipboard-write':'')+'" title="'+esc(p.title)+' — Figma"></iframe>'+(figmaOpenAllowed()?'':'<div class="figma-shield" aria-hidden="true"></div>')+'</div>'
   +'</div>'
   +'<p class="figma-hint">// FILL / FIT / WIDTH / 100% / FREE change the view · − ＋ zoom · S M L change the height · click inside to interact</p>';
 }
