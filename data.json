@@ -79,8 +79,8 @@
     "processSub": "A research-first workflow that turns real user problems into shipped, tested products.",
     "aboutLabel": "// ABOUT_ME",
     "aboutEm": "Purpose",
-    "bio1": "I'm Aziz, a UX/UI designer who started out making video games. Game development, illustration and 3D taught me what keeps people curious, what makes an interaction feel good, and how much the small details matter. Today I bring that to apps and websites: clear flows, interfaces that feel alive, and products people genuinely enjoy using.",
-    "bio2": "I work research-first and keep things simple: understand the people, explore a few directions, then commit to the one that works for users and for the business. I care about craft, clear documentation and a smooth handoff, so what gets built matches what was designed. Based in Tunisia, working with teams worldwide, and always happy to bring a little play into serious products.",
+    "bio1": "Senior UX/UI designer with 4+ years of experience shaping mobile and web products, from user research to polished, developer-ready design systems. I design clear, accessible experiences that people understand at a glance and enjoy using.",
+    "bio2": "What sets my work apart is a background in video games, illustration and 3D. It gives me an extra eye for engagement, motion and detail, so I deliver everything from clean product interfaces to UI for games. Based in Tunisia, working with teams worldwide.",
     "skillsLabel": "// SKILLS_AND_TOOLS",
     "expLabel": "// EXPERIENCE",
     "contactLabel": "// CONTACT",
@@ -118,16 +118,23 @@
     "linkedinText": "LinkedIn"
   },
   "skills": [
-    "Product Design",
     "UX Research",
-    "UI & Interaction Design",
+    "User Flows",
+    "Wireframing",
     "Prototyping",
+    "UI Design",
+    "Interaction Design",
     "Design Systems",
     "Usability Testing",
+    "Information Architecture",
+    "Mobile First",
+    "Responsive Design",
+    "Accessibility",
+    "Figma",
+    "HTML/CSS",
     "Gamification",
     "Game UI",
-    "Illustration & 3D",
-    "Figma"
+    "Illustration & 3D"
   ],
   "filters": {
     "all": "ALL",
