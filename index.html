@@ -312,6 +312,10 @@ section{padding:96px 24px;}
 .overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(5,5,5,.985);backdrop-filter:blur(16px);overflow-y:auto;}
 .overlay.open{display:block;}
 .overlay-inner{max-width:1240px;margin:0 auto;padding:72px 24px 80px;}
+.overlay-inner.ov-out{opacity:0;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease;}
+.overlay-inner.ov-in{animation:ovIn .45s cubic-bezier(.2,.7,.2,1) both;}
+@keyframes ovIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+@media(prefers-reduced-motion:reduce){.overlay-inner.ov-out{transition:none;}.overlay-inner.ov-in{animation:none;}}
 .overlay-close{position:fixed;top:16px;right:16px;z-index:2010;background:var(--card);border:1px solid var(--border2);color:var(--text);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s;font-size:18px;}
 .overlay-close:hover{background:var(--g);color:#000;}
 .cs-back{font-family:var(--mono);font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;margin-bottom:28px;transition:.2s;}
@@ -1171,6 +1175,7 @@ async function init(){
   applyAll();renderProjects();renderCarousel();
   setTimeout(function(){$('loading-screen').classList.add('done');},350);
   if(location.hash==='#admin')triggerLogin();
+  try{var cs=new URLSearchParams(location.search).get('cs');if(cs)setTimeout(function(){goFigmaView(cs);},400);}catch(e){}
 }
 
 /* parallax + nav */
@@ -1469,6 +1474,21 @@ $('overlay-inner').addEventListener('click',function(e){
     return;}
   var s=e.target.closest('.sub-card');if(s&&OV.current&&OV.current.subs){var par2=OV.current;OV.parent=par2;renderOverlay(par2.subs[+s.dataset.sub]);try{history.pushState({ov:2},'');HDEPTH=2;}catch(err){}}
 });
+/* "View the Figma file" in a case study → this portfolio's Figma view of the same project */
+function goFigmaView(cs){
+  var par=null;
+  if(cs)D.projects.some(function(p){return(p.subs||[]).some(function(s){return s.type==='casestudy'&&String(s.url||'').indexOf('case-studies/'+cs+'/')>-1&&(par=p);});});
+  if(!par)par=OV.parent;
+  var sub=par&&(par.subs||[]).filter(function(s){return s.type==='figma';})[0];if(!sub)return;
+  var ov=$('project-overlay'),inner=$('overlay-inner');
+  if(!ov.classList.contains('open')){openProject(par.id);OV.parent=par;renderOverlay(sub);try{history.pushState({ov:2},'');HDEPTH=2;}catch(e){}ov.scrollTop=0;inner.classList.add('ov-in');setTimeout(function(){inner.classList.remove('ov-in');},500);return;}
+  inner.classList.add('ov-out');
+  setTimeout(function(){
+    OV.parent=par;renderOverlay(sub);ov.scrollTop=0;
+    inner.classList.remove('ov-out');inner.classList.add('ov-in');setTimeout(function(){inner.classList.remove('ov-in');},500);
+  },260);
+}
+window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.type==='ak-open-figma')goFigmaView(e.data.cs);});
 function closeProject(){if(FIG&&$('figma-wrap')&&$('figma-wrap').classList.contains('is-fs'))figmaFS(false);$('project-overlay').classList.remove('open');$('overlay-inner').innerHTML='';FIG=null;PDFV=null;OV.parent=null;unlockScroll();}
 function overlayStep(){if(FIG&&$('figma-wrap')&&$('figma-wrap').classList.contains('is-fs'))figmaFS(false);if(OV.parent){var par=OV.parent;OV.parent=null;renderOverlay(par);}else if($('project-overlay').classList.contains('open'))closeProject();}
 function overlayBack(){if(HDEPTH>0){history.back();}else overlayStep();}
