@@ -56,7 +56,8 @@
     ],
     "glitchMode": "ordered",
     "glitchInterval": 3000,
-    "glitchDuration": 500
+    "glitchDuration": 500,
+    "figmaOpenBtn": false
   },
   "hero": {
     "badge": "AVAILABLE FOR WORK",

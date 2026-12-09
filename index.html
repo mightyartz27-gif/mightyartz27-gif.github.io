@@ -876,6 +876,10 @@ footer{background:var(--d2);border-top:1px solid var(--border);padding:40px 24px
         <li>Order matters: recruiters look at the first 3 projects. Use ↑ ↓ and ★ (featured = big card).</li>
       </ul></div>
       <button class="btn-save btn-save-full" onclick="openProjEditor(null)" style="margin-bottom:24px;">+ NEW PROJECT</button>
+      <div class="admin-section"><h3>Figma viewer</h3>
+        <label class="check-row"><input type="checkbox" id="adm-figma-open"/> Show the "Open in Figma" button on all Figma views</label>
+        <p class="hint" style="margin-top:8px;">Off: visitors can only look, pan and zoom. The button and Figma's own footer link are hidden. On: visitors can open the file in Figma, where they can copy and duplicate it on the free plan. Saves as soon as you click.</p>
+      </div>
       <div class="admin-section"><h3>Your projects</h3><div id="admin-projects-list"></div></div>
     </div>
 
@@ -1307,11 +1311,13 @@ function figmaParse(raw){
     return{path:path,params:u.searchParams,ok:/figma\.com$/.test(u.hostname)};
   }catch(e){return{path:'',params:new URLSearchParams(),ok:false,raw:raw};}
 }
+function figmaOpenAllowed(){return !!(D&&D.identity&&D.identity.figmaOpenBtn);}
 function figmaEmbedUrl(raw,mode){
   var f=figmaParse(raw);if(!f.ok)return f.raw||raw;
   var e=new URL('https://embed.figma.com'+f.path);
   ['node-id','starting-point-node-id','page-id','version-id'].forEach(function(k){var v=f.params.get(k);if(v)e.searchParams.set(k,v);});
   e.searchParams.set('embed-host','aziz-portfolio');
+  if(!figmaOpenAllowed())e.searchParams.set('footer','false');
   if(f.path.indexOf('/proto/')===0){e.searchParams.set('scaling',mode||'contain');e.searchParams.set('content-scaling','fixed');e.searchParams.set('hotspot-hints','false');}
   return e.toString();
 }
@@ -1330,10 +1336,10 @@ function makeFigmaBlock(p){
         +'<button class="embed-btn" data-fzoom="-0.25" title="Zoom out">−</button><span class="zoom-val" id="fig-zoom">100%</span><button class="embed-btn" data-fzoom="0.25" title="Zoom in">＋</button><span class="tb-sep"></span>'
         +'<span class="tb-group" id="fig-heights"><button class="embed-btn" data-fh="s">S</button><button class="embed-btn on" data-fh="m">M</button><button class="embed-btn" data-fh="l">L</button></span><span class="tb-sep"></span>'
         +'<button class="embed-btn" id="fig-fs-btn" data-ffs="1">⛶ FULLSCREEN</button>'
-        +'<a href="'+esc(open)+'" target="_blank" rel="noopener" class="btn-figma-open">'+FIG_ICON+'OPEN IN FIGMA</a>'
+        +(figmaOpenAllowed()?'<a href="'+esc(open)+'" target="_blank" rel="noopener" class="btn-figma-open">'+FIG_ICON+'OPEN IN FIGMA</a>':'')
       +'</div>'
     +'</div>'
-    +'<div class="figma-stage" id="figma-stage"><iframe id="figma-iframe" src="'+esc(figmaEmbedUrl(raw,FIG.mode))+'" allowfullscreen allow="fullscreen; clipboard-write" title="'+esc(p.title)+' — Figma"></iframe></div>'
+    +'<div class="figma-stage" id="figma-stage"><iframe id="figma-iframe" src="'+esc(figmaEmbedUrl(raw,FIG.mode))+'" allowfullscreen allow="fullscreen'+(figmaOpenAllowed()?'; clipboard-write':'')+'" title="'+esc(p.title)+' — Figma"></iframe></div>'
   +'</div>'
   +'<p class="figma-hint">// FILL / FIT / WIDTH / 100% / FREE change the view · − ＋ zoom · S M L change the height · click inside to interact</p>';
 }
@@ -1594,6 +1600,7 @@ $('admin-tabs').addEventListener('click',function(e){var b=e.target.closest('.ad
 
 function prefillAdmin(){
   var id=D.identity,h=D.hero,s=D.sections,c=D.contact,f=D.filters;
+  $('adm-figma-open').checked=!!id.figmaOpenBtn;
   setVal('id-firstname',id.firstname);setVal('id-lastname',id.lastname);setVal('id-role',id.role);setVal('id-location',id.location);setVal('id-navlogo',id.navlogo);setVal('id-exp',id.exp);setVal('id-footer-copy',id.footerCopy);setVal('id-cv-url',id.cvUrl||'');
   setImg('id-hero',id.heroImg,id.heroImgFrame);setImg('id-about',id.aboutImg,id.aboutImgFrame);setImg('gp-photo','',null);
   setVal('id-glitch-mode',id.glitchMode||'ordered');
@@ -1618,6 +1625,7 @@ function moveItem(arr,i,d){var j=i+d;if(j<0||j>=arr.length)return false;var t=ar
 function thumbHTML(url,frame,emoji,round){return'<div class="admin-item-cover'+(round?' round':'')+'">'+(url?frameImg(url,frame,''):'<span>'+esc(emoji||'📁')+'</span>')+'</div>';}
 
 /* ═══════════ PROJECTS ADMIN ═══════════ */
+$('adm-figma-open').addEventListener('change',function(){D.identity.figmaOpenBtn=this.checked;pushData((this.checked?'Show':'Hide')+' "Open in Figma" button');showToast(this.checked?'"Open in Figma" is now visible':'"Open in Figma" is now hidden');});
 function renderAdminProjects(){
   var el=$('admin-projects-list');if(!D.projects.length){el.innerHTML='<div class="hint">No projects yet. Click "+ NEW PROJECT".</div>';return;}
   el.innerHTML=D.projects.map(function(p,i){return'<div class="admin-list-item">'+thumbHTML(p.cover,p.coverFrame,p.emoji)+'<div class="admin-item-info"><h4>'+esc(p.title)+'</h4><span>'+esc(TYPE_LBL[p.type]||p.type)+(p.featured?' · ★ featured':'')+'</span></div>'
