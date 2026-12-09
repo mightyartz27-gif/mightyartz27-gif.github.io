@@ -208,7 +208,19 @@
     if (open) cur = { item: open.item, start: Date.now(), depth: open.depth }; // keep counting if they come back
   }
   addEventListener('pagehide', leave);
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leave(); else { sentLeave = false; timeline = []; START = Date.now(); } });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') leave();
+    else { sentLeave = false; timeline = []; START = Date.now(); if (cur) cur.start = START; }
+  });
+
+  // "Still here" check-in every minute while the page is open (first 45 minutes), so the visit report
+  // has the time spent even if the visitor stays long or their browser never sends the "leave" signal.
+  setInterval(function () {
+    if (document.visibilityState !== 'visible' || sentLeave || Date.now() - START > 45 * 60000) return;
+    var tl = timeline.slice(-29);
+    if (cur) { var s = Math.round((Date.now() - cur.start) / 1000); if (s >= 2) tl.push({ item: cur.item, sec: s, depth: cur.depth || 0 }); }
+    send('ping', { seconds: Math.round((Date.now() - START) / 1000), timeline: JSON.stringify(tl) });
+  }, 60000);
 
   carryParams();
 
