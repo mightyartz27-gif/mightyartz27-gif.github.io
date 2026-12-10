@@ -636,6 +636,64 @@
       "results": ""
     },
     {
+      "id": 23,
+      "type": "collection",
+      "title": "Clinicker",
+      "desc": "A serious game where junior doctors practise full clinical cases, with keyboard or gamepad.",
+      "url": "",
+      "cover": "assets/covers/clinicker.jpg",
+      "coverFrame": null,
+      "emoji": "🏥",
+      "date": "",
+      "featured": false,
+      "tags": [
+        "Game UI",
+        "Serious game",
+        "Healthcare"
+      ],
+      "subs": [
+        {
+          "id": 126,
+          "type": "casestudy",
+          "title": "Case study",
+          "desc": "An internship, inside a game.",
+          "url": "case-studies/clinicker/",
+          "cover": "assets/covers/clinicker-casestudy.jpg",
+          "coverFrame": null,
+          "emoji": "",
+          "date": "",
+          "featured": false,
+          "tags": [],
+          "subs": []
+        },
+        {
+          "id": 127,
+          "type": "figma",
+          "title": "Figma file",
+          "desc": "All 21 features, keyboard and gamepad screens.",
+          "url": "https://www.figma.com/design/BT3JGIl7JHcSU8KHtUGDkH/Clinicker?node-id=6004-1138",
+          "cover": "assets/covers/clinicker-figma.jpg",
+          "coverFrame": null,
+          "emoji": "",
+          "date": "",
+          "featured": false,
+          "tags": [],
+          "subs": [],
+          "figmaOpen": "",
+          "figmaScaling": "contain"
+        }
+      ],
+      "role": "UX/UI Designer",
+      "timeline": "",
+      "team": "",
+      "tools": "Figma",
+      "overview": "",
+      "problem": "",
+      "process": "",
+      "solution": "",
+      "results": ""
+    },
+    {
       "id": 15,
       "type": "collection",
       "title": "Muscle Meet",
@@ -869,8 +927,8 @@
       "stars": 5
     }
   ],
-  "nextId": 23,
-  "nextSubId": 126,
+  "nextId": 24,
+  "nextSubId": 128,
   "nextTId": 205,
   "nextExpId": 300,
   "creative": {

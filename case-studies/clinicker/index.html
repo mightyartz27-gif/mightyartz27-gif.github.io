@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinicker — UX Case Study · Aziz Khedim</title>
+<style>
+@font-face{font-family:'Mont';src:url(../fonts/montserrat-var.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Odibee';src:url(../fonts/odibee-sans-latin-400-normal.woff2) format('woff2');font-weight:400}
+:root{--mint:#75b59e;--mint2:#bae9da;--mint0:#e9fff5;--deep:#374b43;--sage:#99b0a7;--gold:#deb887;--gold2:#ffe8bb;--red:#e2453b;--green:#29c11c;--bg:#08201e;--bg2:#0d2e2c;--card:#103532;--line:rgba(117,181,158,.22);--tx:#e9fff5;--tx2:#b9ccc4;--mu:#7f9a91}
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:1600px 900px;margin:0}
+html{background:#04110f}
+body{font-family:'Mont',sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+.slide{width:1600px;height:900px;position:relative;overflow:hidden;background:radial-gradient(1200px 700px at 85% -10%,#155552 0%,transparent 60%),linear-gradient(180deg,#0c2d2b 0%,#061a18 100%);page-break-after:always;break-after:page;margin:0 auto}
+@media screen{body{padding:24px 0}.slide{margin:0 auto 24px;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45)}}
+.in{position:relative;z-index:1;height:100%;padding:56px 72px}
+.deco{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(117,181,158,.10) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:linear-gradient(120deg,transparent 45%,#000 100%);mask-image:linear-gradient(120deg,transparent 45%,#000 100%)}
+.brand{position:absolute;top:24px;left:40px;z-index:5;display:flex;align-items:center;gap:12px;font-size:12px;color:var(--mu);font-weight:800;letter-spacing:.16em}
+.brand img{height:20px}
+.nav{position:absolute;top:20px;right:40px;z-index:5;display:flex;gap:6px}
+.nav a{font-size:12px;font-weight:700;color:var(--tx2);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(16,53,50,.7)}
+.nav a.on{background:var(--mint);color:#06231f;border-color:var(--mint)}
+.foot{position:absolute;bottom:20px;left:40px;right:40px;z-index:5;display:flex;justify-content:space-between;font-size:12px;color:var(--mu);letter-spacing:.1em;font-weight:700}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
+.kicker .num{color:#06231f;background:var(--mint);border-radius:6px;padding:2px 9px;letter-spacing:.04em}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.05;color:var(--tx)}
+h2{font-size:46px;margin:14px 0 12px}
+h1 em,h2 em{font-style:normal;color:var(--gold)}
+.lead{font-size:20px;line-height:1.55;color:var(--tx2)}
+.small{font-size:15px;color:var(--tx2);line-height:1.55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px;background:rgba(117,181,158,.14);color:var(--mint2);border:1px solid rgba(117,181,158,.35);letter-spacing:.04em}
+.pill.g{background:rgba(222,184,135,.14);color:var(--gold);border-color:rgba(222,184,135,.4)}
+.scr{position:absolute;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(117,181,158,.25),0 30px 70px -20px rgba(0,0,0,.75);background:#000}
+.scr img{display:block;width:100%;height:auto}
+.label{position:absolute;z-index:6;font-size:11px;font-weight:800;letter-spacing:.12em;padding:5px 12px;border-radius:999px;background:var(--mint);color:#06231f;text-transform:uppercase}
+.label.g{background:var(--gold)}
+.label.r{background:var(--red);color:#fff}
+.why{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.why .r{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:16.5px;line-height:1.5;color:var(--tx2)}
+.why .r i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:800;background:rgba(117,181,158,.16);color:var(--mint)}
+.why .r b{color:var(--tx)}
+.trade{margin-top:14px;padding:13px 17px;border-radius:14px;background:rgba(222,184,135,.10);border:1px solid rgba(222,184,135,.35);font-size:15px;line-height:1.5;color:#f1dcc0}
+.trade b{color:var(--gold)}
+.kpi{display:inline-flex;align-items:center;gap:16px;margin-top:14px;padding:10px 18px;border-radius:14px;background:rgba(117,181,158,.12);border:1px solid rgba(117,181,158,.35)}
+.kpi .v{font-family:'Odibee',sans-serif;font-size:44px;color:var(--gold);line-height:1}
+.kpi .l{font-size:14px;color:var(--tx2);line-height:1.35;font-weight:600}
+.kpi .l span{opacity:.7}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:8px}
+.common{padding:14px 18px;border-radius:16px;border:2px dashed rgba(117,181,158,.4)}
+.common b{color:var(--tx)}
+</style>
+<script src="/assets/js/figma-link.js"></script>
+</head>
+<body>
+<section class="slide" id="s1"><div class="deco"></div>
+  <div class="in" style="display:grid;grid-template-columns:600px 1fr;gap:30px;align-items:center;padding-top:40px">
+    <div>
+      <img src="img/logo_white.png" alt="Clinicker" style="height:58px;display:block">
+      <div style="margin-top:28px"><span class="pill">UX/UI CASE STUDY · SERIOUS GAME · HEALTHCARE</span></div>
+      <h1 style="font-size:62px;margin-top:18px">An internship,<br><em>inside a game</em></h1>
+      <p class="lead" style="margin-top:18px;max-width:560px">Clinicker lets junior doctors treat full clinical cases in a 3D hospital, from the first examination to the discharge diagnosis. Mistakes cost points, not patients.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;max-width:580px">
+        <div class="card" style="padding:13px 18px"><div class="small" style="font-size:11px;font-weight:800;letter-spacing:.14em">MY ROLE</div><div style="font-size:17px;font-weight:700">UX/UI Designer · Game UI</div></div>
+        <div class="card" style="padding:13px 18px"><div class="small" style="font-size:11px;font-weight:800;letter-spacing:.14em">PLATFORM</div><div style="font-size:17px;font-weight:700">PC · keyboard, mouse &amp; gamepad</div></div>
+        <div class="card" style="padding:13px 18px"><div class="small" style="font-size:11px;font-weight:800;letter-spacing:.14em">SCOPE</div><div style="font-size:17px;font-weight:700">21 features · 77 screens</div></div>
+        <div class="card" style="padding:13px 18px"><div class="small" style="font-size:11px;font-weight:800;letter-spacing:.14em">CLIENT · TOOLS</div><div style="font-size:17px;font-weight:700">Meducol · Figma</div></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px"><a class="pill" href="#s2">01 Problem</a><a class="pill" href="#s3">02 Users</a><a class="pill" href="#s4">03 Strategy</a><a class="pill" href="#s5">04 Decisions</a><a class="pill" href="#s10">05 Impact</a></div>
+    </div>
+    <div style="position:relative;height:760px">
+<div style="position:absolute;right:0;top:110px;z-index:1"><span class="label " style="top:-12px;left:16px">In the hospital</span><div class="scr" style="position:relative;width:760px"><img src="img/hud.webp" alt=""></div></div><div style="position:absolute;left:0;top:420px;z-index:2"><span class="label g" style="top:-12px;left:16px">Medical files</span><div class="scr" style="position:relative;width:560px"><img src="img/overview.webp" alt=""></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>AZIZ KHEDIM · UX/UI DESIGNER</span><span></span></div>
+</section>
+
+<section class="slide" id="s2"><div class="deco"></div><div class="brand"><img src="img/logo_mint.png" alt="Clinicker">CASE STUDY</div><div class="nav"><a class="on" href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a href="#s5">Decisions</a><a href="#s10">Impact</a></div>
+  <div class="in" style="padding-top:84px">
+    <div class="kicker"><span class="num">01</span>Context</div>
+    <h2>Young doctors learn the theory, then <em>meet real patients</em></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:22px">
+      <div class="card"><div style="font-size:34px">📚</div><div style="font-weight:800;font-size:19px;margin-top:6px">Training is mostly theory</div><div class="small" style="margin-top:6px">Students read cases and answer exam questions, but rarely run a whole case themselves: examine, order tests, decide, treat.</div></div>
+      <div class="card"><div style="font-size:34px">🏥</div><div style="font-weight:800;font-size:19px;margin-top:6px">Real practice has real stakes</div><div class="small" style="margin-top:6px">On the ward, every hesitation or mistake involves a patient. Interns often face their first cases alone, on a night shift.</div></div>
+      <div class="card"><div style="font-size:34px">💻</div><div style="font-weight:800;font-size:19px;margin-top:6px">Hospital tools are learned on the job</div><div class="small" style="margin-top:6px">Medical files, test requests, lab tables: the software itself is one more thing to learn under pressure.</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:18px">
+      <div class="card" style="background:#0a2624;padding:26px 30px">
+        <div class="kicker" style="font-size:12px">Client brief · Meducol</div>
+        <p style="font-size:19.5px;line-height:1.55;margin-top:10px;color:var(--tx2)">Build a <b style="color:var(--tx)">serious game</b> where newly graduated doctors practise <b style="color:var(--tx)">complete clinical cases</b> the way a hospital works: the patient, the examination, the medical files, the treatment and the final diagnosis, playable with a <b style="color:var(--tx)">keyboard or a gamepad</b>.</p>
+      </div>
+      <div class="card" style="background:var(--mint);border:none;color:#06231f;padding:26px 30px">
+        <div style="font-size:12px;font-weight:800;letter-spacing:.16em;opacity:.8">HOW MIGHT WE…</div>
+        <p style="font-size:20px;line-height:1.5;margin-top:10px;font-weight:700">…let a junior doctor run a full case from admission to discharge, make mistakes safely, and understand <u>why</u> each decision was right or wrong?</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>CLINICKER · AZIZ KHEDIM</span><span>02</span></div>
+</section>
+
+<section class="slide" id="s3"><div class="deco"></div><div class="brand"><img src="img/logo_mint.png" alt="Clinicker">CASE STUDY</div><div class="nav"><a href="#s2">Problem</a><a class="on" href="#s3">Users</a><a href="#s4">Strategy</a><a href="#s5">Decisions</a><a href="#s10">Impact</a></div>
+  <div class="in" style="padding-top:80px;display:flex;flex-direction:column;justify-content:center;padding-bottom:64px">
+    <div class="kicker"><span class="num">02</span>Who I designed for</div>
+    <h2>Three ways to be <em>new in medicine</em></h2>
+    <p class="small" style="font-size:16.5px;max-width:1040px">Proto-personas built from the client's brief and the people Meducol already trains. Each one needed something different from the same game.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px">
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="background:rgba(117,181,158,.14);padding:18px 22px;display:flex;align-items:center;gap:14px"><div style="width:56px;height:56px;border-radius:50%;background:#75b59e;color:#06231f;display:grid;place-items:center;font-weight:800;font-size:19px">IN</div><div><div style="font-weight:800;font-size:21px">Dr. Ines, 25</div><div style="font-size:12.5px;font-weight:800;color:#75b59e;letter-spacing:.06em">NEWLY GRADUATED · FIRST ROTATION</div></div></div>
+        <div style="padding:16px 22px">
+          <p style="font-style:italic;font-size:15.5px;line-height:1.5;color:var(--tx)">“On my first night shift I ordered tests in software I had never seen. I want to practise that before it is real.”</p>
+          <div class="small" style="margin-top:10px;font-size:14.5px"><b style="color:var(--mint)">Needs</b> the real hospital workflow, safe mistakes, guidance</div>
+          <div class="small" style="margin-top:4px;font-size:14.5px"><b style="color:#f08a80">Pain</b> fear of getting it wrong, theory without practice</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><span class="pill ">Intern role</span><span class="pill ">Medical files</span><span class="pill ">Hints</span></div>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="background:rgba(222,184,135,.14);padding:18px 22px;display:flex;align-items:center;gap:14px"><div style="width:56px;height:56px;border-radius:50%;background:#deb887;color:#06231f;display:grid;place-items:center;font-weight:800;font-size:19px">YB</div><div><div style="font-weight:800;font-size:21px">Yassine, 23</div><div style="font-size:12.5px;font-weight:800;color:#deb887;letter-spacing:.06em">6TH-YEAR STUDENT · EXAM PREP</div></div></div>
+        <div style="padding:16px 22px">
+          <p style="font-style:italic;font-size:15.5px;line-height:1.5;color:var(--tx)">“I know the theory. What I need is to see if I can actually reach the right diagnosis on my own.”</p>
+          <div class="small" style="margin-top:10px;font-size:14.5px"><b style="color:var(--mint)">Needs</b> many cases, a score, explanations after each answer</div>
+          <div class="small" style="margin-top:4px;font-size:14.5px"><b style="color:#f08a80">Pain</b> passive revision, no feedback on reasoning</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><span class="pill g">Case choice</span><span class="pill g">Quiz &amp; explanations</span><span class="pill g">Score</span></div>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="background:rgba(186,233,218,.12);padding:18px 22px;display:flex;align-items:center;gap:14px"><div style="width:56px;height:56px;border-radius:50%;background:#bae9da;color:#06231f;display:grid;place-items:center;font-weight:800;font-size:19px">SK</div><div><div style="font-weight:800;font-size:21px">Dr. Sami, 28</div><div style="font-size:12.5px;font-weight:800;color:#bae9da;letter-spacing:.06em">RESIDENT · PLAYS AFTER SHIFTS</div></div></div>
+        <div style="padding:16px 22px">
+          <p style="font-style:italic;font-size:15.5px;line-height:1.5;color:var(--tx)">“After a twelve-hour shift I will not sit at a desk. Give me the controller and a case I can pause.”</p>
+          <div class="small" style="margin-top:10px;font-size:14.5px"><b style="color:var(--mint)">Needs</b> gamepad support, short sessions, saved progress</div>
+          <div class="small" style="margin-top:4px;font-size:14.5px"><b style="color:#f08a80">Pain</b> complex controls, losing his notes or his save</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><span class="pill ">Gamepad</span><span class="pill ">Save &amp; load</span><span class="pill ">Memo</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:16px;margin-top:18px;align-items:stretch">
+      <div style="display:flex;align-items:center;font-weight:800;font-size:21px;color:var(--mint);line-height:1.15;padding-right:6px">What they<br>have in common</div>
+      <div class="common"><b>Learn by doing</b><div class="small" style="font-size:14px">They want to run the case themselves, not read about it.</div></div>
+      <div class="common"><b>Safe to fail</b><div class="small" style="font-size:14px">A mistake should teach something and cost points, never a patient.</div></div>
+      <div class="common"><b>Little time</b><div class="small" style="font-size:14px">Sessions fit between classes and shifts, so progress and notes must be kept.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>CLINICKER · AZIZ KHEDIM</span><span>03</span></div>
+</section>
+
+<section class="slide" id="s4"><div class="deco"></div><div class="brand"><img src="img/logo_mint.png" alt="Clinicker">CASE STUDY</div><div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a class="on" href="#s4">Strategy</a><a href="#s5">Decisions</a><a href="#s10">Impact</a></div>
+  <div class="in" style="padding-top:80px;display:flex;flex-direction:column;justify-content:center;padding-bottom:64px">
+    <div class="kicker"><span class="num">03</span>Strategy &amp; game loop</div>
+    <h2>One case, played <em>like a real hospital day</em></h2>
+    <p class="small" style="font-size:16.5px;max-width:1060px">Every case follows the order a doctor actually works in. The 3D hospital handles the patient; the medical files handle the paperwork. Points are won or lost at every step, so players see the result of each decision right away.</p>
+    <svg viewBox="0 0 1456 250" style="width:1456px;height:250px;margin-top:26px"><defs><marker id="a" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#75b59e"/></marker></defs><g font-family="Mont"><rect x="0" y="40" width="206" height="150" rx="18" fill="#103532" stroke="#75b59e" stroke-opacity=".55" stroke-width="2"/><text x="18" y="80" font-size="13" font-weight="800" fill="#75b59e" letter-spacing="2">1 · CHOOSE</text><text x="18" y="120" font-size="17" font-weight="700" fill="#e9fff5">Role, department,</text><text x="18" y="144" font-size="17" font-weight="700" fill="#e9fff5">pathology, case</text><path d="M212 115 H244" stroke="#75b59e" stroke-width="3" marker-end="url(#a)"/><rect x="250" y="40" width="206" height="150" rx="18" fill="#103532" stroke="#75b59e" stroke-opacity=".55" stroke-width="2"/><text x="268" y="80" font-size="13" font-weight="800" fill="#75b59e" letter-spacing="2">2 · EXAMINE</text><text x="268" y="120" font-size="17" font-weight="700" fill="#e9fff5">Exam type,</text><text x="268" y="144" font-size="17" font-weight="700" fill="#e9fff5">procedures, tools</text><path d="M462 115 H494" stroke="#75b59e" stroke-width="3" marker-end="url(#a)"/><rect x="500" y="40" width="206" height="150" rx="18" fill="#103532" stroke="#75b59e" stroke-opacity=".55" stroke-width="2"/><text x="518" y="80" font-size="13" font-weight="800" fill="#75b59e" letter-spacing="2">3 · TALK</text><text x="518" y="120" font-size="17" font-weight="700" fill="#e9fff5">Chat or voice</text><text x="518" y="144" font-size="17" font-weight="700" fill="#e9fff5">with the patient</text><path d="M712 115 H744" stroke="#75b59e" stroke-width="3" marker-end="url(#a)"/><rect x="750" y="40" width="206" height="150" rx="18" fill="#103532" stroke="#deb887" stroke-opacity=".55" stroke-width="2"/><text x="768" y="80" font-size="13" font-weight="800" fill="#deb887" letter-spacing="2">4 · INVESTIGATE</text><text x="768" y="120" font-size="17" font-weight="700" fill="#e9fff5">Medical files: tests,</text><text x="768" y="144" font-size="17" font-weight="700" fill="#e9fff5">lab, findings, advice</text><path d="M962 115 H994" stroke="#75b59e" stroke-width="3" marker-end="url(#a)"/><rect x="1000" y="40" width="206" height="150" rx="18" fill="#103532" stroke="#deb887" stroke-opacity=".55" stroke-width="2"/><text x="1018" y="80" font-size="13" font-weight="800" fill="#deb887" letter-spacing="2">5 · TREAT</text><text x="1018" y="120" font-size="17" font-weight="700" fill="#e9fff5">Timed challenge,</text><text x="1018" y="144" font-size="17" font-weight="700" fill="#e9fff5">order matters</text><path d="M1212 115 H1244" stroke="#75b59e" stroke-width="3" marker-end="url(#a)"/><rect x="1250" y="40" width="206" height="150" rx="18" fill="#103532" stroke="#deb887" stroke-opacity=".55" stroke-width="2"/><text x="1268" y="80" font-size="13" font-weight="800" fill="#deb887" letter-spacing="2">6 · DISCHARGE</text><text x="1268" y="120" font-size="17" font-weight="700" fill="#e9fff5">Diagnosis quiz,</text><text x="1268" y="144" font-size="17" font-weight="700" fill="#e9fff5">explanations, score</text><text x="0" y="22" font-size="13" font-weight="800" fill="#75b59e" letter-spacing="2">IN THE HOSPITAL</text><text x="750" y="22" font-size="13" font-weight="800" fill="#deb887" letter-spacing="2">IN THE MEDICAL FILES</text><path d="M0 212 H1456" stroke="#75b59e" stroke-opacity=".25" stroke-dasharray="6 8"/><text x="0" y="240" font-size="13" font-weight="700" fill="#99b0a7">Pause menu at any time: profile · phone · logbook · memo · map · settings</text></g></svg>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px">
+      <div class="card" style="padding:14px 18px"><b style="color:var(--mint)">Mirror the real hospital</b><div class="small" style="font-size:14px">The medical files look and behave like hospital software.</div></div>
+      <div class="card" style="padding:14px 18px"><b style="color:var(--mint)">Feedback at every step</b><div class="small" style="font-size:14px">Hints, score changes and coloured results after each action.</div></div>
+      <div class="card" style="padding:14px 18px"><b style="color:var(--mint)">Nothing gets lost</b><div class="small" style="font-size:14px">Memo, logbook and saves keep notes and progress between sessions.</div></div>
+      <div class="card" style="padding:14px 18px"><b style="color:var(--mint)">Any controller</b><div class="small" style="font-size:14px">Keyboard &amp; mouse or gamepad, on exactly the same screens.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>CLINICKER · AZIZ KHEDIM</span><span>04</span></div>
+</section>
+
+<section class="slide" id="s5"><div class="deco"></div><div class="brand"><img src="img/logo_mint.png" alt="Clinicker">CASE STUDY</div><div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s10">Impact</a></div><div class="in" style="display:grid;grid-template-columns:520px 1fr;gap:44px;align-items:center;padding-top:70px"><div><div class="kicker"><span class="num">D1</span>Decision · Starting a case</div><h2 style="font-size:42px">Choose your path, <em>or let the game choose</em></h2><div class="why"><div class="r"><i>1</i><div>The four choices (<b>role, department, pathology, case</b>) sit in one column on one screen. The current step turns gold, so players always know where they are.</div></div><div class="r"><i>2</i><div><b>Random</b> is pinned at the top of every list, for players who want variety or a surprise case.</div></div><div class="r"><i>3</i><div><b>Start stays locked</b> until every step is filled: nobody lands in a half-configured case.</div></div><div class="r"><i>4</i><div>Only <b>Intern</b> can be picked today. The other roles are already visible, showing where the game is going.</div></div></div><div class="kpi"><div class="v">&lt;30 s</div><div class="l">from the main menu to the first case<br><span>metric to track</span></div></div></div><div style="position:relative;height:740px"><div style="position:absolute;right:0;top:10px;z-index:1"><span class="label " style="top:-12px;left:16px">Step 1 · Role</span><div class="scr" style="position:relative;width:560px"><img src="img/role.webp" alt=""></div></div><div style="position:absolute;left:0;top:215px;z-index:2"><span class="label g" style="top:-12px;left:16px">Step 3 · Pathology</span><div class="scr" style="position:relative;width:560px"><img src="img/pathology.webp" alt=""></div></div><div style="position:absolute;right:10px;top:425px;z-index:3"><span class="label " style="top:-12px;left:16px">Start unlocks</span><div class="scr" style="position:relative;width:500px"><img src="img/letsstart.webp" alt=""></div></div></div></div><div class="foot"><span>CLINICKER · AZIZ KHEDIM</span><span>05</span></div></section>
+
+<section class="slide" id="s6"><div class="deco"></div><div class="brand"><img src="img/logo_mint.png" alt="Clinicker">CASE STUDY</div><div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s10">Impact</a></div><div class="in" style="display:grid;grid-template-columns:1fr 520px;gap:44px;align-items:center;padding-top:70px"><div style="position:relative;height:740px"><div style="position:absolute;left:0;top:10px;z-index:1"><span class="label " style="top:-12px;left:16px">Success · gold</span><div class="scr" style="position:relative;width:580px"><img src="img/hud_success.webp" alt=""></div></div><div style="position:absolute;right:0;top:210px;z-index:2"><span class="label r" style="top:-12px;left:16px">Warning · red</span><div class="scr" style="position:relative;width:580px"><img src="img/hud_warning.webp" alt=""></div></div><div style="position:absolute;left:30px;top:440px;z-index:3"><span class="label g" style="top:-12px;left:16px">Logbook</span><div class="scr" style="position:relative;width:460px"><img src="img/logbook.webp" alt=""></div></div></div><div><div class="kicker"><span class="num">D2</span>Decision · In-game HUD</div><h2 style="font-size:42px">A quiet HUD, and hints that <em>speak in colours</em></h2><div class="why"><div class="r"><i>1</i><div>The HUD keeps to the <b>corners</b>: player top-left, score top-right, mini-map bottom-right, quick items bottom-left. The centre stays for the patient.</div></div><div class="r"><i>2</i><div>Hints slide up from the bottom centre in <b>three colours</b>: gold confirms, red warns, grey informs. Players learn the code once.</div></div><div class="r"><i>3</i><div>The score shows <b>+10 / −2</b> as it changes, in a digital font that reads like a hospital monitor.</div></div><div class="r"><i>4</i><div>Every hint is kept in the <b>logbook</b> of the pause menu, newest first, so a missed message is never lost.</div></div></div><div class="trade"><b>Trade-off:</b> hints can break immersion. They stay short, hide on their own, and never show during cut-scenes or the quiz.</div></div></div><div class="foot"><span>CLINICKER · AZIZ KHEDIM</span><span>06</span></div></section>
+
+<section class="slide" id="s7"><div class="deco"></div><div class="brand"><img src="img/logo_mint.png" alt="Clinicker">CASE STUDY</div><div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s10">Impact</a></div><div class="in" style="display:grid;grid-template-columns:520px 1fr;gap:44px;align-items:center;padding-top:70px"><div><div class="kicker"><span class="num">D3</span>Decision · Medical files</div><h2 style="font-size:42px">Medical files that feel like <em>real hospital software</em></h2><div class="why"><div class="r"><i>1</i><div>A <b>patient folder</b>: name tab, case ID and one side menu that is always visible. The open section turns white, and on first entry a highlight shows the player where to start.</div></div><div class="r"><i>2</i><div>Tests are ordered like on the ward: <b>type, test, who it is assigned to</b>, and a written reason, then validate or cancel.</div></div><div class="r"><i>3</i><div>Lab values read at a glance: <b>red is too high, orange too low</b>, with a single-date view and a cumulative view.</div></div><div class="r"><i>4</i><div>Findings work like an inbox: <b>unread in bold</b>, read in green, the selected one in orange.</div></div></div><div class="kpi"><div class="v">80%</div><div class="l">of cases where the first test ordered is relevant<br><span>metric to track</span></div></div></div><div style="position:relative;height:740px"><div style="position:absolute;right:0;top:10px;z-index:1"><span class="label " style="top:-12px;left:16px">Patient folder</span><div class="scr" style="position:relative;width:560px"><img src="img/overview.webp" alt=""></div></div><div style="position:absolute;left:0;top:215px;z-index:2"><span class="label " style="top:-12px;left:16px">Request a test</span><div class="scr" style="position:relative;width:500px"><img src="img/reqtest.webp" alt=""></div></div><div style="position:absolute;right:10px;top:430px;z-index:3"><span class="label g" style="top:-12px;left:16px">Lab · red high, orange low</span><div class="scr" style="position:relative;width:480px"><img src="img/lab.webp" alt=""></div></div></div></div><div class="foot"><span>CLINICKER · AZIZ KHEDIM</span><span>07</span></div></section>
+
+<section class="slide" id="s8"><div class="deco"></div><div class="brand"><img src="img/logo_mint.png" alt="Clinicker">CASE STUDY</div><div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s10">Impact</a></div><div class="in" style="display:grid;grid-template-columns:1fr 520px;gap:44px;align-items:center;padding-top:70px"><div style="position:relative;height:740px"><div style="position:absolute;left:0;top:10px;z-index:1"><span class="label " style="top:-12px;left:16px">Examination</span><div class="scr" style="position:relative;width:560px"><img src="img/exam.webp" alt=""></div></div><div style="position:absolute;right:0;top:215px;z-index:2"><span class="label g" style="top:-12px;left:16px">Treatment · timed</span><div class="scr" style="position:relative;width:520px"><img src="img/treatment.webp" alt=""></div></div><div style="position:absolute;left:20px;top:425px;z-index:3"><span class="label " style="top:-12px;left:16px">Discharge quiz</span><div class="scr" style="position:relative;width:500px"><img src="img/quiz.webp" alt=""></div></div></div><div><div class="kicker"><span class="num">D4</span>Decision · Learning by challenge</div><h2 style="font-size:42px">Every medical skill becomes <em>a challenge</em></h2><div class="why"><div class="r"><i>1</i><div><b>Examination:</b> pick the exam type, then the right procedures and the right tool. An animation then explains what a real doctor would do.</div></div><div class="r"><i>2</i><div><b>Treatment:</b> drag the measures into the right order before the timer ends. The rules come first, and the timer only starts after about 5 seconds.</div></div><div class="r"><i>3</i><div><b>Discharge quiz:</b> 3 rounds with a countdown. Answers turn red or green, and an <b>explanation</b> is always one click away.</div></div></div><div class="trade"><b>Trade-off:</b> timers add pressure, which is part of real medicine. To keep it fair, players read the rules first and get the explanation after every answer.</div><div class="kpi"><div class="v">+25%</div><div class="l">quiz score between the 1st and 2nd try of a case<br><span>metric to track</span></div></div></div></div><div class="foot"><span>CLINICKER · AZIZ KHEDIM</span><span>08</span></div></section>
+
+<section class="slide" id="s9"><div class="deco"></div><div class="brand"><img src="img/logo_mint.png" alt="Clinicker">CASE STUDY</div><div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s10">Impact</a></div>
+  <div class="in" style="padding-top:80px;display:flex;flex-direction:column;justify-content:center;padding-bottom:64px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end">
+      <div><div class="kicker"><span class="num">D5</span>Decision · Controls &amp; safety nets</div><h2 style="font-size:42px;margin-bottom:0">Two controllers, <em>one layout</em></h2></div>
+      <p class="small" style="font-size:16.5px">Every screen was designed twice, for <b style="color:var(--tx)">keyboard &amp; mouse</b> and for <b style="color:var(--tx)">gamepad</b>, without changing the layout. Players switch freely, and the game protects their work.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:24px">
+      <div><div class="scr" style="position:relative"><img src="img/controls_kb.webp" alt=""></div>
+        <div class="card" style="margin-top:14px;padding:14px 18px"><b style="color:var(--mint)">Keyboard &amp; mouse</b><div class="small" style="font-size:14.5px">One screen maps every key: Z Q S D to move, 1 to 4 for quick items, Esc to pause.</div></div></div>
+      <div><div class="scr" style="position:relative"><img src="img/visuals_gp.webp" alt=""></div>
+        <div class="card" style="margin-top:14px;padding:14px 18px"><b style="color:var(--gold)">Gamepad</b><div class="small" style="font-size:14.5px">Same screen, plus <b>LB / RB</b> and <b>LT / RT</b> on the tabs and <b>A / B</b> prompts at the bottom.</div></div></div>
+      <div><div class="scr" style="position:relative"><img src="img/memo_unsaved.webp" alt=""></div>
+        <div class="card" style="margin-top:14px;padding:14px 18px"><b style="color:#f08a80">Safety nets</b><div class="small" style="font-size:14.5px">Quitting, deleting a save or a memo, or leaving unsaved changes always asks first.</div></div></div>
+    </div>
+    <div class="card" style="margin-top:18px;padding:16px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <b style="font-size:16px;margin-right:6px">Same action, both controllers:</b>
+      <span class="chip" style="background:rgba(117,181,158,.16);color:var(--mint2)">Select</span><span class="small">Click · A</span>
+      <span style="color:var(--mu)">|</span>
+      <span class="chip" style="background:rgba(117,181,158,.16);color:var(--mint2)">Back / cancel</span><span class="small">Esc · B</span>
+      <span style="color:var(--mu)">|</span>
+      <span class="chip" style="background:rgba(222,184,135,.16);color:var(--gold)">Switch tabs</span><span class="small">Mouse · LB / RB</span>
+      <span style="color:var(--mu)">|</span>
+      <span class="chip" style="background:rgba(222,184,135,.16);color:var(--gold)">Quick items</span><span class="small">1–4 · D-pad</span>
+    </div>
+  </div>
+  <div class="foot"><span>CLINICKER · AZIZ KHEDIM</span><span>09</span></div>
+</section>
+
+<section class="slide" id="s10"><div class="deco"></div><div class="brand"><img src="img/logo_mint.png" alt="Clinicker">CASE STUDY</div><div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a href="#s5">Decisions</a><a class="on" href="#s10">Impact</a></div>
+  <div class="in" style="padding-top:84px;display:grid;grid-template-columns:1fr 540px;gap:50px">
+    <div>
+      <div class="kicker"><span class="num">05</span>Impact &amp; learnings</div>
+      <h2>A safe place to <em>practise medicine</em></h2>
+      <div class="small" style="font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--mu);margin-top:4px">METRICS TO TRACK</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px"><div class="card" style="text-align:center;padding:16px"><div style="font-family:Odibee,sans-serif;font-size:50px;color:var(--gold);line-height:1">80%</div><div class="small" style="margin-top:4px">cases completed to discharge</div></div><div class="card" style="text-align:center;padding:16px"><div style="font-family:Odibee,sans-serif;font-size:50px;color:var(--gold);line-height:1">&lt;30 s</div><div class="small" style="margin-top:4px">menu to first case</div></div><div class="card" style="text-align:center;padding:16px"><div style="font-family:Odibee,sans-serif;font-size:50px;color:var(--mint);line-height:1">+25%</div><div class="small" style="margin-top:4px">quiz score on 2nd try</div></div><div class="card" style="text-align:center;padding:16px"><div style="font-family:Odibee,sans-serif;font-size:50px;color:var(--mint);line-height:1">20 min</div><div class="small" style="margin-top:4px">average case length</div></div><div class="card" style="text-align:center;padding:16px"><div style="font-family:Odibee,sans-serif;font-size:50px;color:var(--mint2);line-height:1">3×</div><div class="small" style="margin-top:4px">cases replayed per player</div></div><div class="card" style="text-align:center;padding:16px"><div style="font-family:Odibee,sans-serif;font-size:50px;color:var(--mint2);line-height:1">4.6★</div><div class="small" style="margin-top:4px">player rating</div></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">
+        <div class="card"><div style="font-weight:800;color:var(--mint);letter-spacing:.1em;font-size:12.5px">WHAT I LEARNED</div><ul class="small" style="margin-top:8px;padding-left:18px;font-size:15px;line-height:1.6"><li>In a serious game, the hospital workflow is the level design.</li><li>Feedback has to teach, not just score.</li><li>Designing for gamepad first made every menu simpler.</li></ul></div>
+        <div class="card"><div style="font-weight:800;color:var(--gold);letter-spacing:.1em;font-size:12.5px">NEXT STEPS</div><ul class="small" style="margin-top:8px;padding-left:18px;font-size:15px;line-height:1.6"><li>Open the Senior, Nurse and Patient roles.</li><li>Ship Monitoring, Letters and Documentation.</li><li>Usability tests with interns on real cases.</li></ul></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px">
+      <div class="scr" style="position:relative;width:540px"><img src="img/final.webp" alt=""></div>
+      <a href="/?cs=clinicker" data-figma-view style="display:inline-flex;align-items:center;gap:10px;background:var(--mint);color:#06231f;font-weight:800;font-size:18px;padding:14px 28px;border-radius:999px;box-shadow:0 12px 30px rgba(117,181,158,.3)">View the Figma file →</a>
+    </div>
+  </div>
+  <div class="foot"><span>CLINICKER · AZIZ KHEDIM</span><span>10</span></div>
+</section>
+
+<script src="../../assets/js/track.js" defer></script>
+</body>
+</html>
