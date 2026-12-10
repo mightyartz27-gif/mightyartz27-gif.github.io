@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SlideReel — UX Case Study · Aziz Khedim</title>
+<style>
+@font-face{font-family:'Inter';src:url(../fonts/inter-var.woff2) format('woff2');font-weight:100 900}
+:root{--red:#bd2949;--red2:#e0566f;--navy:#0e1425;--navy2:#1b2237;--card:#182036;--blue:#537ef9;--blue0:#1d3f9f;--blue2:#9db6ff;--ice:#e8f1ff;--line:rgba(157,182,255,.18);--tx:#f2f7ff;--tx2:#b8c2d9;--mu:#7d88a3}
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:1600px 900px;margin:0}
+html{background:#070a13}
+body{font-family:'Inter',sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+.slide{width:1600px;height:900px;position:relative;overflow:hidden;background:radial-gradient(1100px 650px at 88% -12%,rgba(83,126,249,.22) 0%,transparent 60%),radial-gradient(800px 500px at -5% 110%,rgba(189,41,73,.16) 0%,transparent 60%),linear-gradient(180deg,#141b2e 0%,#0b1020 100%);page-break-after:always;break-after:page;margin:0 auto}
+@media screen{body{padding:24px 0}.slide{margin:0 auto 24px;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45)}}
+.in{position:relative;z-index:1;height:100%;padding:56px 72px}
+.deco{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(157,182,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(157,182,255,.06) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:linear-gradient(120deg,transparent 50%,#000 100%);mask-image:linear-gradient(120deg,transparent 50%,#000 100%)}
+.brand{position:absolute;top:22px;left:40px;z-index:5;display:flex;align-items:center;gap:12px;font-size:12px;color:var(--mu);font-weight:800;letter-spacing:.16em}
+.brand img{height:26px}
+.nav{position:absolute;top:20px;right:40px;z-index:5;display:flex;gap:6px}
+.nav a{font-size:12px;font-weight:700;color:var(--tx2);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(27,34,55,.75)}
+.nav a.on{background:var(--red);color:#fff;border-color:var(--red)}
+.foot{position:absolute;bottom:20px;left:40px;right:40px;z-index:5;display:flex;justify-content:space-between;font-size:12px;color:var(--mu);letter-spacing:.1em;font-weight:700}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--blue2)}
+.kicker .num{color:#fff;background:var(--red);border-radius:6px;padding:2px 9px;letter-spacing:.04em}
+h1,h2{font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--tx)}
+h2{font-size:46px;margin:14px 0 12px}
+h1 em,h2 em{font-style:normal;background:linear-gradient(90deg,#7c9cff,#b9cbff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;line-height:1.55;color:var(--tx2)}
+.small{font-size:15px;color:var(--tx2);line-height:1.55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px;background:rgba(83,126,249,.14);color:var(--blue2);border:1px solid rgba(83,126,249,.4);letter-spacing:.04em}
+.pill.r{background:rgba(189,41,73,.16);color:#ff9fb2;border-color:rgba(224,86,111,.45)}
+.scr{position:absolute;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(157,182,255,.22),0 30px 70px -20px rgba(0,0,0,.8);background:#fff}
+.scr img{display:block;width:100%;height:auto}
+.phone{border-radius:22px;box-shadow:0 0 0 6px #0b0f1c,0 0 0 7px rgba(157,182,255,.25),0 30px 60px -20px rgba(0,0,0,.8)}
+.label{position:absolute;z-index:6;font-size:11px;font-weight:800;letter-spacing:.12em;padding:5px 12px;border-radius:999px;background:var(--red);color:#fff;text-transform:uppercase;white-space:nowrap}
+.label.b{background:linear-gradient(90deg,var(--blue0),var(--blue))}
+.label.w{background:var(--ice);color:var(--navy)}
+.why{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.why .r{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:16.5px;line-height:1.5;color:var(--tx2)}
+.why .r i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:800;background:rgba(189,41,73,.2);color:#ff9fb2}
+.why .r b{color:var(--tx)}
+.trade{margin-top:14px;padding:13px 17px;border-radius:14px;background:rgba(83,126,249,.10);border:1px solid rgba(83,126,249,.35);font-size:15px;line-height:1.5;color:#d4defa}
+.trade b{color:var(--blue2)}
+.kpi{display:inline-flex;align-items:center;gap:16px;margin-top:14px;padding:10px 18px;border-radius:14px;background:rgba(189,41,73,.12);border:1px solid rgba(224,86,111,.4)}
+.kpi .v{font-size:38px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1}
+.kpi .l{font-size:14px;color:var(--tx2);line-height:1.35;font-weight:600}
+.kpi .l span{opacity:.7}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:8px}
+.common{padding:14px 18px;border-radius:16px;border:2px dashed rgba(157,182,255,.35)}
+.common b{color:var(--tx)}
+.cap{font-size:13px;font-weight:700;color:var(--tx2);margin-top:12px;text-align:center}
+</style>
+<script src="/assets/js/figma-link.js"></script>
+</head>
+<body>
+<section class="slide" id="s1"><div class="deco"></div>
+  <div class="in" style="display:grid;grid-template-columns:600px 1fr;gap:30px;align-items:center;padding-top:40px">
+    <div>
+      <img src="img/logo_white.png" alt="SlideReel" style="height:74px;display:block">
+      <div style="margin-top:26px"><span class="pill">UX/UI CASE STUDY · AI · MEDICAL EDUCATION</span></div>
+      <h1 style="font-size:62px;margin-top:18px">From a PDF course<br>to <em>a video you can edit</em></h1>
+      <p class="lead" style="margin-top:18px;max-width:560px">Doctors and medical teachers upload a course or a medical document. SlideReel's AI turns it into a video, and they finish it their way: text, images, their own voice and camera.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;max-width:580px">
+        <div class="card" style="padding:13px 18px"><div class="small" style="font-size:11px;font-weight:800;letter-spacing:.14em">MY ROLE</div><div style="font-size:17px;font-weight:700">UX/UI Designer</div></div>
+        <div class="card" style="padding:13px 18px"><div class="small" style="font-size:11px;font-weight:800;letter-spacing:.14em">PLATFORMS</div><div style="font-size:17px;font-weight:700">Desktop web · mobile app</div></div>
+        <div class="card" style="padding:13px 18px"><div class="small" style="font-size:11px;font-weight:800;letter-spacing:.14em">SCOPE</div><div style="font-size:17px;font-weight:700">9 features · 150 screens</div></div>
+        <div class="card" style="padding:13px 18px"><div class="small" style="font-size:11px;font-weight:800;letter-spacing:.14em">TYPE · TOOLS</div><div style="font-size:17px;font-weight:700">Client project · Figma</div></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px"><a class="pill" href="#s2">01 Problem</a><a class="pill" href="#s3">02 Users</a><a class="pill" href="#s4">03 Strategy</a><a class="pill" href="#s5">04 Decisions</a><a class="pill" href="#s10">05 Impact</a></div>
+    </div>
+    <div style="position:relative;height:760px">
+<div style="position:absolute;right:0;top:150px;z-index:1"><span class="label " style="top:-12px;left:16px">Video editor · desktop</span><div class="scr" style="position:relative;width:800px"><img src="img/editor.webp" alt=""></div></div><div style="position:absolute;left:0;top:450px;z-index:2"><span class="label b" style="top:-12px;left:16px">AI at work</span><div class="scr" style="position:relative;width:470px"><img src="img/ai30.webp" alt=""></div></div><div style="position:absolute;right:30px;top:420px;z-index:3"><div class="scr phone" style="position:relative;width:190px"><img src="img/m_text_fonts.webp" alt=""></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>AZIZ KHEDIM · UX/UI DESIGNER</span><span></span></div>
+</section>
+
+<section class="slide" id="s2"><div class="deco"></div><div class="brand"><img src="img/logo_white.png" alt="SlideReel">CASE STUDY</div><div class="nav"><a class="on" href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a href="#s5">Decisions</a><a href="#s10">Impact</a></div>
+  <div class="in" style="padding-top:80px;display:flex;flex-direction:column;justify-content:center;padding-bottom:64px">
+    <div class="kicker"><span class="num">01</span>Context</div>
+    <h2>Medical knowledge lives in <em>slides nobody watches</em></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:22px">
+      <div class="card"><div style="font-size:34px">📄</div><div style="font-weight:800;font-size:19px;margin-top:6px">Courses are stuck in PDF</div><div class="small" style="margin-top:6px">Lectures, protocols and patient guides already exist as PDF or PowerPoint files. Students and patients skim them, or never open them.</div></div>
+      <div class="card"><div style="font-size:34px">🎬</div><div style="font-weight:800;font-size:19px;margin-top:6px">Video takes skills and hours</div><div class="small" style="margin-top:6px">Video keeps people watching, but editing software is built for video makers. A doctor will not learn layers, keyframes and codecs.</div></div>
+      <div class="card"><div style="font-size:34px">⏱️</div><div style="font-weight:800;font-size:19px;margin-top:6px">Doctors work between other tasks</div><div class="small" style="margin-top:6px">Content gets made between consultations, on a laptop or on a phone. The work has to start fast and pick up where it stopped.</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:18px">
+      <div class="card" style="background:#141b2e;padding:26px 30px">
+        <div class="kicker" style="font-size:12px">Client brief</div>
+        <p style="font-size:19.5px;line-height:1.55;margin-top:10px;color:var(--tx2)">Design a <b style="color:var(--tx)">web and mobile app</b> where doctors and medical teachers <b style="color:var(--tx)">upload a document</b>, let <b style="color:var(--tx)">AI build the video</b>, then <b style="color:var(--tx)">edit it</b> with their own text, images, voice and camera, and <b style="color:var(--tx)">share it</b> with colleagues and students.</p>
+      </div>
+      <div class="card" style="background:var(--red);border:none;color:#fff;padding:26px 30px">
+        <div style="font-size:12px;font-weight:800;letter-spacing:.16em;opacity:.85">HOW MIGHT WE…</div>
+        <p style="font-size:20px;line-height:1.5;margin-top:10px;font-weight:700">…turn a doctor's existing course into a video in minutes, while keeping every word, image and voice <u>under their control</u>?</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>SLIDEREEL · AZIZ KHEDIM</span><span>02</span></div>
+</section>
+
+<section class="slide" id="s3"><div class="deco"></div><div class="brand"><img src="img/logo_white.png" alt="SlideReel">CASE STUDY</div><div class="nav"><a href="#s2">Problem</a><a class="on" href="#s3">Users</a><a href="#s4">Strategy</a><a href="#s5">Decisions</a><a href="#s10">Impact</a></div>
+  <div class="in" style="padding-top:80px;display:flex;flex-direction:column;justify-content:center;padding-bottom:64px">
+    <div class="kicker"><span class="num">02</span>Who I designed for</div>
+    <h2>Three people with <em>courses to share</em></h2>
+    <p class="small" style="font-size:16.5px;max-width:1040px">Proto-personas built from the client's brief and the people it targets. They share the same goal, but not the same screen or the same time.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px">
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="background:rgba(189,41,73,.18);padding:18px 22px;display:flex;align-items:center;gap:14px"><div style="width:56px;height:56px;border-radius:50%;background:#ff9fb2;color:#0e1425;display:grid;place-items:center;font-weight:800;font-size:19px">LB</div><div><div style="font-weight:800;font-size:21px">Pr. Leila, 46</div><div style="font-size:12.5px;font-weight:800;color:#ff9fb2;letter-spacing:.06em">UNIVERSITY HOSPITAL · TEACHES</div></div></div>
+        <div style="padding:16px 22px">
+          <p style="font-style:italic;font-size:15.5px;line-height:1.5;color:var(--tx)">“I have years of lecture slides. I want my students to watch them, not just download them.”</p>
+          <div class="small" style="margin-top:10px;font-size:14.5px"><b style="color:var(--blue2)">Needs</b> fast conversion, her own voice on top, full control of the content</div>
+          <div class="small" style="margin-top:4px;font-size:14.5px"><b style="color:#ff9fb2">Pain</b> no time to learn video software</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><span class="pill r">Upload</span><span class="pill r">AI video</span><span class="pill r">Voice-over</span></div>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="background:rgba(83,126,249,.16);padding:18px 22px;display:flex;align-items:center;gap:14px"><div style="width:56px;height:56px;border-radius:50%;background:#9db6ff;color:#0e1425;display:grid;place-items:center;font-weight:800;font-size:19px">KM</div><div><div style="font-weight:800;font-size:21px">Dr. Karim, 34</div><div style="font-size:12.5px;font-weight:800;color:#9db6ff;letter-spacing:.06em">CARDIOLOGIST · ON THE MOVE</div></div></div>
+        <div style="padding:16px 22px">
+          <p style="font-style:italic;font-size:15.5px;line-height:1.5;color:var(--tx)">“Between two consultations I have ten minutes and my phone. That is when I fix my videos.”</p>
+          <div class="small" style="margin-top:10px;font-size:14.5px"><b style="color:var(--blue2)">Needs</b> the full editor on mobile, recording with the phone camera</div>
+          <div class="small" style="margin-top:4px;font-size:14.5px"><b style="color:#ff9fb2">Pain</b> tiny controls, losing his work between devices</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><span class="pill ">Mobile editor</span><span class="pill ">Camera</span><span class="pill ">Library</span></div>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="background:rgba(232,241,255,.10);padding:18px 22px;display:flex;align-items:center;gap:14px"><div style="width:56px;height:56px;border-radius:50%;background:#e8f1ff;color:#0e1425;display:grid;place-items:center;font-weight:800;font-size:19px">NS</div><div><div style="font-weight:800;font-size:21px">Nadia, 30</div><div style="font-size:12.5px;font-weight:800;color:#e8f1ff;letter-spacing:.06em">TRAINING COORDINATOR · HOSPITAL</div></div></div>
+        <div style="padding:16px 22px">
+          <p style="font-style:italic;font-size:15.5px;line-height:1.5;color:var(--tx)">“I collect videos from ten doctors. I need to sort them and send them to the right people.”</p>
+          <div class="small" style="margin-top:10px;font-size:14.5px"><b style="color:var(--blue2)">Needs</b> projects and sub-projects, sharing with view or edit rights</div>
+          <div class="small" style="margin-top:4px;font-size:14.5px"><b style="color:#ff9fb2">Pain</b> files everywhere, deleting by mistake</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><span class="pill ">Projects</span><span class="pill ">Share</span><span class="pill ">Recycle bin</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:16px;margin-top:18px;align-items:stretch">
+      <div style="display:flex;align-items:center;font-weight:800;font-size:21px;color:var(--blue2);line-height:1.15;padding-right:6px">What they<br>have in common</div>
+      <div class="common"><b>The content already exists</b><div class="small" style="font-size:14px">They start from a PDF or a deck, never from a blank page.</div></div>
+      <div class="common"><b>Medicine must stay accurate</b><div class="small" style="font-size:14px">AI can draft, but every word and image must stay editable.</div></div>
+      <div class="common"><b>Little time, any device</b><div class="small" style="font-size:14px">Work happens in short sessions, on a laptop or a phone.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>SLIDEREEL · AZIZ KHEDIM</span><span>03</span></div>
+</section>
+
+<section class="slide" id="s4"><div class="deco"></div><div class="brand"><img src="img/logo_white.png" alt="SlideReel">CASE STUDY</div><div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a class="on" href="#s4">Strategy</a><a href="#s5">Decisions</a><a href="#s10">Impact</a></div>
+  <div class="in" style="padding-top:80px;display:flex;flex-direction:column;justify-content:center;padding-bottom:64px">
+    <div class="kicker"><span class="num">03</span>Strategy &amp; user flow</div>
+    <h2>AI does the first draft, <em>the doctor has the last word</em></h2>
+    <p class="small" style="font-size:16.5px;max-width:1080px">The flow follows what a teacher already does: take the course, turn it into something people watch, then hand it out. AI removes the hardest part, the first edit, and everything it makes can be changed.</p>
+    <svg viewBox="0 0 1456 250" style="width:1456px;height:250px;margin-top:26px"><defs><marker id="a" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#9db6ff"/></marker></defs><g font-family="Inter"><rect x="0" y="40" width="206" height="150" rx="18" fill="#182036" stroke="#e0566f" stroke-opacity=".6" stroke-width="2"/><text x="18" y="80" font-size="13" font-weight="800" fill="#e0566f" letter-spacing="2">1 · UPLOAD</text><text x="18" y="120" font-size="17" font-weight="700" fill="#f2f7ff">PDF, PPT or PPTX,</text><text x="18" y="144" font-size="17" font-weight="700" fill="#f2f7ff">up to 50 MB</text><path d="M212 115 H244" stroke="#9db6ff" stroke-width="3" marker-end="url(#a)"/><rect x="250" y="40" width="206" height="150" rx="18" fill="#182036" stroke="#7c9cff" stroke-opacity=".6" stroke-width="2"/><text x="268" y="80" font-size="13" font-weight="800" fill="#7c9cff" letter-spacing="2">2 · AI BUILDS</text><text x="268" y="120" font-size="17" font-weight="700" fill="#f2f7ff">Three-step tracker</text><text x="268" y="144" font-size="17" font-weight="700" fill="#f2f7ff">and progress bar</text><path d="M462 115 H494" stroke="#9db6ff" stroke-width="3" marker-end="url(#a)"/><rect x="500" y="40" width="206" height="150" rx="18" fill="#182036" stroke="#e0566f" stroke-opacity=".6" stroke-width="2"/><text x="518" y="80" font-size="13" font-weight="800" fill="#e0566f" letter-spacing="2">3 · EDIT</text><text x="518" y="120" font-size="17" font-weight="700" fill="#f2f7ff">Text, images, video,</text><text x="518" y="144" font-size="17" font-weight="700" fill="#f2f7ff">audio, visuals, scenes</text><path d="M712 115 H744" stroke="#9db6ff" stroke-width="3" marker-end="url(#a)"/><rect x="750" y="40" width="206" height="150" rx="18" fill="#182036" stroke="#e0566f" stroke-opacity=".6" stroke-width="2"/><text x="768" y="80" font-size="13" font-weight="800" fill="#e0566f" letter-spacing="2">4 · RECORD</text><text x="768" y="120" font-size="17" font-weight="700" fill="#f2f7ff">Own camera and</text><text x="768" y="144" font-size="17" font-weight="700" fill="#f2f7ff">microphone</text><path d="M962 115 H994" stroke="#9db6ff" stroke-width="3" marker-end="url(#a)"/><rect x="1000" y="40" width="206" height="150" rx="18" fill="#182036" stroke="#7c9cff" stroke-opacity=".6" stroke-width="2"/><text x="1018" y="80" font-size="13" font-weight="800" fill="#7c9cff" letter-spacing="2">5 · ORGANISE</text><text x="1018" y="120" font-size="17" font-weight="700" fill="#f2f7ff">Projects, sub-projects,</text><text x="1018" y="144" font-size="17" font-weight="700" fill="#f2f7ff">move, recycle bin</text><path d="M1212 115 H1244" stroke="#9db6ff" stroke-width="3" marker-end="url(#a)"/><rect x="1250" y="40" width="206" height="150" rx="18" fill="#182036" stroke="#7c9cff" stroke-opacity=".6" stroke-width="2"/><text x="1268" y="80" font-size="13" font-weight="800" fill="#7c9cff" letter-spacing="2">6 · SHARE</text><text x="1268" y="120" font-size="17" font-weight="700" fill="#f2f7ff">By link or email,</text><text x="1268" y="144" font-size="17" font-weight="700" fill="#f2f7ff">view or edit rights</text><text x="0" y="22" font-size="13" font-weight="800" fill="#e0566f" letter-spacing="2">CREATE</text><text x="500" y="22" font-size="13" font-weight="800" fill="#e0566f" letter-spacing="2">MAKE IT YOURS</text><text x="1000" y="22" font-size="13" font-weight="800" fill="#7c9cff" letter-spacing="2">MANAGE</text><path d="M0 212 H1456" stroke="#9db6ff" stroke-opacity=".25" stroke-dasharray="6 8"/><text x="0" y="240" font-size="13" font-weight="700" fill="#7d88a3">Same flow on desktop web and on the mobile app · one red button always starts a new video</text></g></svg>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px">
+      <div class="card" style="padding:14px 18px"><b style="color:#ff9fb2">Start from what exists</b><div class="small" style="font-size:14px">Upload is the first screen, not a blank timeline.</div></div>
+      <div class="card" style="padding:14px 18px"><b style="color:#ff9fb2">Show the AI working</b><div class="small" style="font-size:14px">Steps, percentages and plain messages while users wait.</div></div>
+      <div class="card" style="padding:14px 18px"><b style="color:var(--blue2)">One editor, two screens</b><div class="small" style="font-size:14px">The same six tools on desktop and mobile.</div></div>
+      <div class="card" style="padding:14px 18px"><b style="color:var(--blue2)">Familiar patterns</b><div class="small" style="font-size:14px">A drive for files, a timeline for video: nothing new to learn.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>SLIDEREEL · AZIZ KHEDIM</span><span>04</span></div>
+</section>
+
+<section class="slide" id="s5"><div class="deco"></div><div class="brand"><img src="img/logo_white.png" alt="SlideReel">CASE STUDY</div><div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s10">Impact</a></div><div class="in" style="display:grid;grid-template-columns:520px 1fr;gap:44px;align-items:center;padding-top:70px"><div><div class="kicker"><span class="num">D1</span>Decision · Upload &amp; AI</div><h2 style="font-size:42px">Waiting for AI should <em>never feel like a black box</em></h2><div class="why"><div class="r"><i>1</i><div>The upload screen says up front what works: <b>PDF, PPT or PPTX, up to 50 MB</b>. The file shows its own progress before the next step.</div></div><div class="r"><i>2</i><div>A <b>three-step tracker</b> on the left (upload, magic, ready) shows where the AI is, with a percentage and a plain message such as “Analyzing your document”.</div></div><div class="r"><i>3</i><div>The progress bar uses the <b>blue AI gradient</b>, the only place it appears, so users learn that blue means “the AI is working”.</div></div><div class="r"><i>4</i><div>Users can still <b>go back a step</b>, and the last screen offers one clear action: <b>Go to the video</b>.</div></div></div><div class="kpi"><div class="v">&lt;3 min</div><div class="l">from upload to the first video draft<br><span>metric to track</span></div></div></div><div style="position:relative;height:740px"><div style="position:absolute;right:0;top:20px;z-index:1"><span class="label " style="top:-12px;left:16px">Step 1 · Upload</span><div class="scr" style="position:relative;width:520px"><img src="img/upload.webp" alt=""></div></div><div style="position:absolute;left:0;top:250px;z-index:2"><span class="label b" style="top:-12px;left:16px">Step 2 · AI at work</span><div class="scr" style="position:relative;width:520px"><img src="img/ai30.webp" alt=""></div></div><div style="position:absolute;right:20px;top:470px;z-index:3"><span class="label " style="top:-12px;left:16px">Step 3 · Ready</span><div class="scr" style="position:relative;width:470px"><img src="img/ready.webp" alt=""></div></div></div></div><div class="foot"><span>SLIDEREEL · AZIZ KHEDIM</span><span>05</span></div></section>
+
+<section class="slide" id="s6"><div class="deco"></div><div class="brand"><img src="img/logo_white.png" alt="SlideReel">CASE STUDY</div><div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s10">Impact</a></div><div class="in" style="display:grid;grid-template-columns:1fr 520px;gap:44px;align-items:center;padding-top:70px"><div style="position:relative;height:740px"><div style="position:absolute;left:0;top:20px;z-index:1"><span class="label " style="top:-12px;left:16px">Text tool · settings</span><div class="scr" style="position:relative;width:700px"><img src="img/editor.webp" alt=""></div></div><div style="position:absolute;right:0;top:290px;z-index:2"><span class="label b" style="top:-12px;left:16px">Images · AI suggestions</span><div class="scr" style="position:relative;width:560px"><img src="img/images.webp" alt=""></div></div><div style="position:absolute;left:40px;top:540px;z-index:3"><span class="label w" style="top:-12px;left:16px">Abbreviations search</span><div class="scr" style="position:relative;width:440px"><img src="img/search.webp" alt=""></div></div></div><div><div class="kicker"><span class="num">D2</span>Decision · The editor</div><h2 style="font-size:42px">A video editor that <em>a doctor can read</em></h2><div class="why"><div class="r"><i>1</i><div>One fixed layout: <b>tools on the left</b>, the library next to them, the slide in the centre, the <b>timeline</b> below and the <b>settings</b> on the right.</div></div><div class="r"><i>2</i><div>Six tools with an icon and a label: <b>Text, Images, Video, Audio, Visuals, Scenes</b>. Each one opens the same way.</div></div><div class="r"><i>3</i><div>Each library has two tabs: <b>AI suggestions</b> picked from the document, and <b>My library</b> for the user's own files.</div></div><div class="r"><i>4</i><div>The Text tool adds an <b>Abbreviations</b> search, because medical slides are full of them.</div></div></div><div class="trade"><b>Trade-off:</b> the settings panel is long (size, fonts, colours, animation, speed). It is grouped into labelled sections with one-line hints, so users scan it instead of reading it.</div></div></div><div class="foot"><span>SLIDEREEL · AZIZ KHEDIM</span><span>06</span></div></section>
+
+<section class="slide" id="s7"><div class="deco"></div><div class="brand"><img src="img/logo_white.png" alt="SlideReel">CASE STUDY</div><div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s10">Impact</a></div><div class="in" style="display:grid;grid-template-columns:520px 1fr;gap:44px;align-items:center;padding-top:70px"><div><div class="kicker"><span class="num">D3</span>Decision · Their own voice and face</div><h2 style="font-size:42px">The doctor's voice is <em>what makes it a lesson</em></h2><div class="why"><div class="r"><i>1</i><div>Users <b>pick the camera and microphone first</b>, then record inside the editor: no other app, no file to import.</div></div><div class="r"><i>2</i><div>While recording, a <b>timer</b> stays in the corner, and a moving <b>waveform</b> confirms the microphone is picking up their voice.</div></div><div class="r"><i>3</i><div>The record button is the <b>only red circle</b> on screen, and every new clip lands in <b>My library</b>, ready to place on a slide.</div></div><div class="r"><i>4</i><div><b>Scenes</b> finish the video: a transition between slides and a solid or gradient background.</div></div></div><div class="kpi"><div class="v">60%</div><div class="l">of videos with the author's own voice or face<br><span>metric to track</span></div></div></div><div style="position:relative;height:740px"><div style="position:absolute;right:0;top:20px;z-index:1"><span class="label " style="top:-12px;left:16px">Recording · camera</span><div class="scr" style="position:relative;width:560px"><img src="img/recvideo.webp" alt=""></div></div><div style="position:absolute;left:0;top:250px;z-index:2"><span class="label " style="top:-12px;left:16px">Recording · voice</span><div class="scr" style="position:relative;width:540px"><img src="img/recaudio.webp" alt=""></div></div><div style="position:absolute;right:10px;top:480px;z-index:3"><span class="label b" style="top:-12px;left:16px">Scenes</span><div class="scr" style="position:relative;width:500px"><img src="img/scenes.webp" alt=""></div></div></div></div><div class="foot"><span>SLIDEREEL · AZIZ KHEDIM</span><span>07</span></div></section>
+
+<section class="slide" id="s8"><div class="deco"></div><div class="brand"><img src="img/logo_white.png" alt="SlideReel">CASE STUDY</div><div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s10">Impact</a></div>
+  <div class="in" style="display:grid;grid-template-columns:500px 1fr;gap:44px;align-items:center;padding-top:70px">
+    <div><div class="kicker"><span class="num">D4</span>Decision · Mobile app</div><h2 style="font-size:42px">The whole editor, <em>in one hand</em></h2>
+    <div class="why"><div class="r"><i>1</i><div>The six tools move to a <b>bottom bar</b>, within thumb reach. The slide stays on top, the timeline in the middle.</div></div><div class="r"><i>2</i><div>Settings open in a <b>bottom sheet</b> with tabs (<b>Fonts, Styles, Colours, Animation</b>), so the slide is always visible while editing.</div></div><div class="r"><i>3</i><div>Exact positions are typed on a <b>number pad</b>, and a <b>long-press</b> on any element opens edit or delete.</div></div><div class="r"><i>4</i><div>The phone camera records in <b>portrait or landscape</b>, and the clip drops straight onto the slide.</div></div></div>
+    <div class="trade"><b>Trade-off:</b> a phone shows fewer settings at once. Tabs split them into small groups instead of hiding features: mobile users get the same editor, not a lighter one.</div></div>
+    <div style="display:flex;gap:26px;justify-content:center;align-items:flex-start"><div><div class="scr phone" style="position:relative;width:200px"><img src="img/m_edit.webp" alt=""></div><div class="cap">Editor · bottom tools</div></div><div><div class="scr phone" style="position:relative;width:200px"><img src="img/m_text_fonts.webp" alt=""></div><div class="cap">Text · fonts tab</div></div><div><div class="scr phone" style="position:relative;width:200px"><img src="img/m_img_ai.webp" alt=""></div><div class="cap">Images · AI suggestions</div></div><div><div class="scr phone" style="position:relative;width:200px"><img src="img/m_cam_rec.webp" alt=""></div><div class="cap">Record with the phone</div></div></div>
+  </div>
+  <div class="foot"><span>SLIDEREEL · AZIZ KHEDIM</span><span>08</span></div>
+</section>
+
+<section class="slide" id="s9"><div class="deco"></div><div class="brand"><img src="img/logo_white.png" alt="SlideReel">CASE STUDY</div><div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a class="on" href="#s5">Decisions</a><a href="#s10">Impact</a></div>
+  <div class="in" style="padding-top:80px;display:flex;flex-direction:column;justify-content:center;padding-bottom:64px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end">
+      <div><div class="kicker"><span class="num">D5</span>Decision · Organise &amp; share</div><h2 style="font-size:42px;margin-bottom:0">A dashboard that <em>works like a drive</em></h2></div>
+      <p class="small" style="font-size:16.5px">Videos are sorted by date, grouped in <b style="color:var(--tx)">projects and sub-projects</b>, and shared with the right rights. The sidebar folds into icons to give the videos more room.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:24px">
+      <div><div class="scr" style="position:relative"><img src="img/compact.webp" alt=""></div>
+        <div class="card" style="margin-top:14px;padding:14px 18px"><b style="color:#ff9fb2">My videos</b><div class="small" style="font-size:14.5px">Today, yesterday, last week. Search, sort and a “…” menu on every video.</div></div></div>
+      <div><div class="scr" style="position:relative"><img src="img/project.webp" alt=""></div>
+        <div class="card" style="margin-top:14px;padding:14px 18px"><b style="color:var(--blue2)">Projects</b><div class="small" style="font-size:14.5px">A breadcrumb shows where you are; sub-projects keep courses tidy.</div></div></div>
+      <div><div class="scr" style="position:relative;background:#fff"><img src="img/share.webp" alt=""></div>
+        <div class="card" style="margin-top:14px;padding:14px 18px"><b style="color:var(--blue2)">Share &amp; safety nets</b><div class="small" style="font-size:14.5px">Link or email, with view or edit rights. Deleting always asks first, and the recycle bin can restore.</div></div></div>
+    </div>
+    <div class="card" style="margin-top:18px;padding:16px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <b style="font-size:16px;margin-right:6px">Same actions, both platforms:</b>
+      <span class="chip" style="background:rgba(189,41,73,.18);color:#ff9fb2">Create new</span><span class="small">Red button · red + button</span>
+      <span style="color:var(--mu)">|</span>
+      <span class="chip" style="background:rgba(83,126,249,.16);color:var(--blue2)">Video actions</span><span class="small">“…” menu · bottom sheet</span>
+      <span style="color:var(--mu)">|</span>
+      <span class="chip" style="background:rgba(83,126,249,.16);color:var(--blue2)">Navigate</span><span class="small">Sidebar · bottom tab bar</span>
+    </div>
+  </div>
+  <div class="foot"><span>SLIDEREEL · AZIZ KHEDIM</span><span>09</span></div>
+</section>
+
+<section class="slide" id="s10"><div class="deco"></div><div class="brand"><img src="img/logo_white.png" alt="SlideReel">CASE STUDY</div><div class="nav"><a href="#s2">Problem</a><a href="#s3">Users</a><a href="#s4">Strategy</a><a href="#s5">Decisions</a><a class="on" href="#s10">Impact</a></div>
+  <div class="in" style="padding-top:84px;display:grid;grid-template-columns:1fr 540px;gap:50px">
+    <div>
+      <div class="kicker"><span class="num">05</span>Impact &amp; learnings</div>
+      <h2>Courses people <em>actually watch</em></h2>
+      <div class="small" style="font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--mu);margin-top:4px">METRICS TO TRACK</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px"><div class="card" style="text-align:center;padding:16px"><div style="font-size:42px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1">&lt;3 min</div><div class="small" style="margin-top:6px">upload to first draft</div></div><div class="card" style="text-align:center;padding:16px"><div style="font-size:42px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1">80%</div><div class="small" style="margin-top:6px">AI drafts kept and edited</div></div><div class="card" style="text-align:center;padding:16px"><div style="font-size:42px;font-weight:800;letter-spacing:-.03em;color:#ff9fb2;line-height:1">60%</div><div class="small" style="margin-top:6px">videos with own voice</div></div><div class="card" style="text-align:center;padding:16px"><div style="font-size:42px;font-weight:800;letter-spacing:-.03em;color:#ff9fb2;line-height:1">35%</div><div class="small" style="margin-top:6px">editing sessions on mobile</div></div><div class="card" style="text-align:center;padding:16px"><div style="font-size:42px;font-weight:800;letter-spacing:-.03em;color:#9db6ff;line-height:1">2×</div><div class="small" style="margin-top:6px">courses shared per teacher</div></div><div class="card" style="text-align:center;padding:16px"><div style="font-size:42px;font-weight:800;letter-spacing:-.03em;color:#9db6ff;line-height:1">4.5★</div><div class="small" style="margin-top:6px">user rating</div></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">
+        <div class="card"><div style="font-weight:800;color:#ff9fb2;letter-spacing:.1em;font-size:12.5px">WHAT I LEARNED</div><ul class="small" style="margin-top:8px;padding-left:18px;font-size:15px;line-height:1.6"><li>With AI, the waiting screen is part of the trust.</li><li>Experts accept AI help when they can change everything it makes.</li><li>A timeline people already know beats a clever new one.</li></ul></div>
+        <div class="card"><div style="font-weight:800;color:var(--blue2);letter-spacing:.1em;font-size:12.5px">NEXT STEPS</div><ul class="small" style="margin-top:8px;padding-left:18px;font-size:15px;line-height:1.6"><li>Interactive quizzes inside the video.</li><li>Ready-made medical themes in New features.</li><li>Usability tests with teachers on real courses.</li></ul></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px">
+      <div class="scr" style="position:relative;width:540px"><img src="img/ready.webp" alt=""></div>
+      <a href="/?cs=slidereel" data-figma-view style="display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;font-weight:800;font-size:18px;padding:14px 28px;border-radius:999px;box-shadow:0 12px 30px rgba(189,41,73,.35)">View the Figma file →</a>
+    </div>
+  </div>
+  <div class="foot"><span>SLIDEREEL · AZIZ KHEDIM</span><span>10</span></div>
+</section>
+
+<script src="../../assets/js/track.js" defer></script>
+</body>
+</html>

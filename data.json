@@ -694,6 +694,81 @@
       "results": ""
     },
     {
+      "id": 24,
+      "type": "collection",
+      "title": "SlideReel",
+      "desc": "An AI app where doctors and medical teachers turn a PDF course into a video they can edit, on web and mobile.",
+      "url": "",
+      "cover": "assets/covers/slidereel.jpg",
+      "coverFrame": null,
+      "emoji": "🎞️",
+      "date": "",
+      "featured": false,
+      "tags": [
+        "Web",
+        "Mobile",
+        "AI",
+        "Healthcare"
+      ],
+      "subs": [
+        {
+          "id": 128,
+          "type": "casestudy",
+          "title": "Case study",
+          "desc": "From a PDF course to a video you can edit.",
+          "url": "case-studies/slidereel/",
+          "cover": "assets/covers/slidereel-casestudy.jpg",
+          "coverFrame": null,
+          "emoji": "",
+          "date": "",
+          "featured": false,
+          "tags": [],
+          "subs": []
+        },
+        {
+          "id": 129,
+          "type": "figma",
+          "title": "Figma · Desktop web",
+          "desc": "5 features, 49 screens, in user-flow order.",
+          "url": "https://www.figma.com/design/J3fi7atwrGmytgvBG3qAly/ReelSlide?node-id=4002-108795",
+          "cover": "assets/covers/slidereel-figma.jpg",
+          "coverFrame": null,
+          "emoji": "",
+          "date": "",
+          "featured": false,
+          "tags": [],
+          "subs": [],
+          "figmaOpen": "",
+          "figmaScaling": "contain"
+        },
+        {
+          "id": 130,
+          "type": "figma",
+          "title": "Figma · Mobile app",
+          "desc": "4 features, 101 screens, tool by tool.",
+          "url": "https://www.figma.com/design/J3fi7atwrGmytgvBG3qAly/ReelSlide?node-id=4002-109368",
+          "cover": "assets/covers/slidereel-figma-mobile.jpg",
+          "coverFrame": null,
+          "emoji": "",
+          "date": "",
+          "featured": false,
+          "tags": [],
+          "subs": [],
+          "figmaOpen": "",
+          "figmaScaling": "contain"
+        }
+      ],
+      "role": "UX/UI Designer",
+      "timeline": "",
+      "team": "",
+      "tools": "Figma",
+      "overview": "",
+      "problem": "",
+      "process": "",
+      "solution": "",
+      "results": ""
+    },
+    {
       "id": 15,
       "type": "collection",
       "title": "Muscle Meet",
@@ -927,8 +1002,8 @@
       "stars": 5
     }
   ],
-  "nextId": 24,
-  "nextSubId": 128,
+  "nextId": 25,
+  "nextSubId": 131,
   "nextTId": 205,
   "nextExpId": 300,
   "creative": {
