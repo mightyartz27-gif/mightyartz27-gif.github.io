@@ -6,8 +6,13 @@
     "location": "BASED IN TUNISIA · WORLDWIDE",
     "navlogo": "AK_PORTFOLIO",
     "exp": 4,
-    "heroImg": "https://lh3.googleusercontent.com/d/1d92mZXHKJ4ekhNXUiisCLMvniH8x0TM9",
-    "heroImgFrame": null,
+    "heroImg": "assets/profile/20261210-115552-aziz.webp",
+    "heroImgFrame": {
+      "mode": "cover",
+      "z": 1,
+      "x": 50,
+      "y": 50
+    },
     "aboutImg": "https://lh3.googleusercontent.com/d/1d92mZXHKJ4ekhNXUiisCLMvniH8x0TM9",
     "aboutImgFrame": null,
     "footerCopy": "// © 2026 AZIZ_KHEDIM. DESIGNED_AND_BUILT_BY_ME.",
